@@ -206,7 +206,10 @@ class JobRunner
         return 'next';
     }
 
-    /** Works out what to search: the area's own OSM polygon, else its district's, else fail honestly. */
+    /**
+     * Works out what to search: the area's own OSM polygon, else its district's, else fail honestly.
+     * @param array<string,mixed> $state
+     */
     private function prepare(int $areaId, array &$state): string
     {
         $area = $this->area($areaId);
