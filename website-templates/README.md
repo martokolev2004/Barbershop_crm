@@ -1,7 +1,7 @@
 # Website templates for barbershops
 
 Showcase of Bulgarian men's-barbershop website templates, live at https://testvane.org.
-Copied from the local `shabloni` working repo (commit 6ee56f4).
+Copied from the local `shabloni` working repo (kept in sync).
 
 - `index.html` — catalog page (built by `build.py` from `_kit/approved.json`)
 - `barber/bXX/` — one static template per folder (HTML/CSS/JS, some with Three.js 3D)
@@ -10,6 +10,6 @@ Copied from the local `shabloni` working repo (commit 6ee56f4).
 - `_src/` — sources for generated templates
 - `rejected/` — rejected templates (kept, not deleted)
 
-Approved: 16 (B01–B12, B14, B15, B16, B18). Goal: 30.
+Approved: 20 (B01–B12, B14–B21). B22 in review.
 
 Deploy: Bulinfo hosting, service 720, `public_html`.

@@ -258,9 +258,10 @@ section{position:relative}
 .chip input:disabled+span{opacity:.32;text-decoration:line-through;cursor:not-allowed}
 .chip input:disabled{cursor:not-allowed}
 .days .chip span{flex-direction:column;gap:2px;min-width:58px;padding:8px 6px;text-align:center;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
-.days .chip.off span{font-size:9.5px;letter-spacing:.02em;text-transform:none;max-width:66px;line-height:1.1;background:#141619;box-shadow:inset 0 0 0 1px #2a2f33}
-.days .chip.off input:disabled+span{opacity:.62;text-decoration:none}
-.days .chip.off span b{text-decoration:line-through;color:#8d959b}
+.days .chip.off span{font-size:11px;color:#c3c9cd;letter-spacing:.02em;text-transform:none;max-width:66px;line-height:1.1;background:#141619;box-shadow:inset 0 0 0 1px #2a2f33}
+.days .chip.off input:disabled+span{opacity:1;text-decoration:none}
+.days .chip.off span em{font-style:normal;text-transform:uppercase;letter-spacing:.08em;color:#8d959b}
+.days .chip.off span b{text-decoration:line-through;color:#6b7378}
 .days .chip span b{font:400 20px/1 "Russo One";letter-spacing:0}
 .times .chip span{font-variant-numeric:tabular-nums;min-width:68px;justify-content:center}
 .times-note{color:var(--mut);font-size:14.5px;margin:0}
@@ -556,7 +557,6 @@ section{position:relative}
         <rect x="114" y="146" width="18" height="26" rx="4" fill="#e6e2da" stroke="#6d757a"/>
       </g>
     </svg>
-    <p class="hint" aria-hidden="true"><b>Посочете машинката</b>и тя ще се включи</p>
   </div>
 
   <div class="tach" aria-hidden="true">
@@ -589,11 +589,11 @@ section{position:relative}
     </div>
     <div class="grid">
       <div class="tower reveal" role="table" aria-label="Услуги и цени">
-        <div class="head" role="row"><span class="t" role="columnheader">Поз.</span><span role="columnheader">Услуга</span><span class="c-lap" role="columnheader">Време</span><span role="columnheader" style="text-align:right">Цена</span></div>
+        <div class="head" role="row"><span class="t" role="columnheader">№</span><span role="columnheader">Услуга</span><span class="c-lap" role="columnheader">Време</span><span role="columnheader" style="text-align:right">Цена</span></div>
         <ol>
           <li role="row"><span class="pos" role="cell">1</span><span class="nm" role="cell">Skin Fade<small>преход от кожа, контур с бръснач</small></span><span class="lap" role="cell">45 мин</span><span class="pr" role="cell">26 €</span></li>
           <li role="row"><span class="pos" role="cell">2</span><span class="nm" role="cell">Класическо подстригване<small>ножица и машинка, измиване</small></span><span class="lap" role="cell">35 мин</span><span class="pr" role="cell">22 €</span></li>
-          <li role="row"><span class="pos" role="cell">3</span><span class="nm" role="cell">„Пълен сервиз“: коса и брада<small>подстригване, брада, гореща кърпа</small></span><span class="lap" role="cell">70 мин</span><span class="pr" role="cell">38 €</span></li>
+          <li role="row"><span class="pos" role="cell">3</span><span class="nm" role="cell">Подстригване и брада<small>подстригване, брада, гореща кърпа</small></span><span class="lap" role="cell">70 мин</span><span class="pr" role="cell">38 €</span></li>
           <li role="row"><span class="pos" role="cell">4</span><span class="nm" role="cell">Бръснене с гореща кърпа<small>бръснач, пара, балсам след бръснене</small></span><span class="lap" role="cell">40 мин</span><span class="pr" role="cell">28 €</span></li>
           <li role="row"><span class="pos" role="cell">5</span><span class="nm" role="cell">Оформяне на брада<small>машинка, ножица и контур</small></span><span class="lap" role="cell">25 мин</span><span class="pr" role="cell">16 €</span></li>
           <li role="row"><span class="pos" role="cell">6</span><span class="nm" role="cell">Машинка на една дължина<small>бързо и чисто, с изчистен врат</small></span><span class="lap" role="cell">20 мин</span><span class="pr" role="cell">15 €</span></li>
@@ -778,6 +778,7 @@ section{position:relative}
         <h3>Контакти</h3>
         <p class="big">ул. „Примерна“ 12, София</p>
         <p><a href="tel:+359888000000">0888 000 000</a></p>
+        <p><a href="https://maps.google.com/?q=%D1%83%D0%BB.+%D0%9F%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D0%BD%D0%B0+12,+%D0%A1%D0%BE%D1%84%D0%B8%D1%8F" target="_blank" rel="noopener">Упътване до нас (карта) →</a></p>
         <p>Входът е през широката врата на бившата работилница. За кола най-лесно се паркира на съседните улици.</p>
       </div>
     </div>
@@ -803,7 +804,7 @@ section{position:relative}
   <div class="checker" aria-hidden="true"></div>
   <div class="wrap foot">
     <span>© <span id="yr">2026</span> Обороти · бръснарски гараж · ул. „Примерна“ 12, София · <a href="tel:+359888000000">0888 000 000</a></span>
-    <nav aria-label="Долна навигация"><a href="#ceni">Цени</a><a href="#ekip">Екипът</a><a href="#chas">Запази час</a><a href="#начало">Нагоре ↑</a></nav>
+    <nav aria-label="Долна навигация"><a href="#ceni">Цени</a><a href="#ekip">Екипът</a><a href="#chas">Запази час</a><a href="#kontakti">Контакти</a><a href="#начало">Нагоре ↑</a></nav>
   </div>
 </footer>
 
@@ -849,7 +850,7 @@ section{position:relative}
   document.getElementById('heroHours').textContent = d===0 ? 'почивка' : (d===6 ? '10:00–18:00' : '10:00–20:00');
 
   // ---------- booking demo ----------
-  var SVC=[['Skin Fade',26],['Класическо подстригване',22],['Пълен сервиз: коса и брада',38],['Бръснене с гореща кърпа',28],['Оформяне на брада',16],['Машинка на една дължина',15],['Момчешко подстригване',15],['Оформяне на врат и контур',10]];
+  var SVC=[['Skin Fade',26],['Класическо подстригване',22],['Подстригване и брада',38],['Бръснене с гореща кърпа',28],['Оформяне на брада',16],['Машинка на една дължина',15],['Момчешко подстригване',15],['Оформяне на врат и контур',10]];
   var BAR=['Който е свободен','Здравко','Благой','Мирко','Филип'];
   var DN=['нд','пн','вт','ср','чт','пт','сб'], MN=['яну','фев','мар','апр','май','юни','юли','авг','сеп','окт','ное','дек'];
   var DL=['неделя','понеделник','вторник','сряда','четвъртък','петък','събота'], ML=['януари','февруари','март','април','май','юни','юли','август','септември','октомври','ноември','декември'];
@@ -863,7 +864,7 @@ section{position:relative}
     var e=easter(y), gf=new Date(e), em=new Date(e); gf.setDate(e.getDate()-2); em.setDate(e.getDate()+1);
     return dt.getTime()===gf.getTime() || dt.getTime()===em.getTime(); }
   for(var i2=0, n=0; n<12 && i2<40; i2++){ var dt=new Date(t0); dt.setDate(t0.getDate()+i2); if(dt.getDay()===0) continue;
-    if(holiday(dt)){ var hc=chip('dayoff','x',DN[dt.getDay()]+'<b>'+dt.getDate()+'</b>почивен ден',true); hc.classList.add('off'); hc.title='Официален празник — затворено'; dc.appendChild(hc); continue; }
+    if(holiday(dt)){ var hc=chip('dayoff','x','<em>'+DN[dt.getDay()]+'</em><b>'+dt.getDate()+'</b>почивен',true); hc.classList.add('off'); hc.title='Официален празник — затворено'; dc.appendChild(hc); continue; }
     days.push(dt); dc.appendChild(chip('day',n,DN[dt.getDay()]+'<b>'+dt.getDate()+'</b>'+MN[dt.getMonth()])); n++; }
   var tc=document.getElementById('timeChips');
   function busy(di,ti){ return ((di*5+ti*7)%8)===0 || ((di+ti*3)%13)===5; }

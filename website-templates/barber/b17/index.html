@@ -8,7 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Manrope:wght@400;500;600;700&family=Martian+Mono:wght@400;600&family=Pattaya&display=swap&subset=cyrillic" rel="stylesheet">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<script>/* modulepreload the 3D (same three.js version the scene imports) - except on weak devices and data saver, which keep the poster and never download three.js */
+(function(n,c){if((c&&c.saveData)||(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2))return;
+['https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js','station.js'].forEach(function(h){var l=document.createElement('link');l.rel='modulepreload';l.href=h;document.head.appendChild(l);});})(navigator,navigator.connection);</script>
 <style>
 :root{
   --night:#130e0a; --walnut:#1f150e; --walnut2:#2a1c12; --teak:#7a3f1c; --teakL:#a5602f;
@@ -76,8 +79,10 @@ section{position:relative}
 .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px;max-width:none}
 .stage{position:absolute;right:0;width:58%;top:104px;bottom:62px;z-index:1}
 .stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;touch-action:pan-y}
-.stage .fallback{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center}
+.stage [data-poster]{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 50%}
+.stage .fallback{position:absolute;inset:0;display:none;align-items:flex-end;justify-content:center}
 .stage .fallback svg{width:100%;height:100%}
+.stage.no-poster .fallback{display:flex}
 .stage.is-3d .fallback{display:none}
 .stage-cap{position:absolute;right:4%;top:6%;text-align:right;color:var(--muted);font-size:10.5px}
 .stage-cap b{display:block;color:var(--cream);font:700 italic 15px var(--display);letter-spacing:0;text-transform:none;margin-top:4px}
@@ -90,7 +95,7 @@ section{position:relative}
 @keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
 .board{background:linear-gradient(180deg,#26221d,#151310);border:1px solid #3b3127;border-radius:10px;padding:14px 16px 12px;box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05);width:max-content;max-width:100%}
 .board-h{display:flex;justify-content:space-between;gap:18px;color:var(--mustard);font:600 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
-.board-row{display:grid;grid-template-columns:8px auto 96px auto;align-items:center;gap:12px;padding:5px 0;border-top:1px solid rgba(255,255,255,.06)}
+.board-row{display:grid;grid-template-columns:8px auto auto 1fr;align-items:center;gap:12px;padding:5px 0;border-top:1px solid rgba(255,255,255,.06)}
 .board-row .who{font:500 12px var(--body);color:var(--muted);min-width:76px}
 .hero .board{position:relative;margin-top:26px;z-index:3}
 .dot{width:8px;height:8px;border-radius:50%;background:#7bd07a;box-shadow:0 0 8px #7bd07a;flex:none}
@@ -109,7 +114,7 @@ section{position:relative}
 .item h3{font:700 19px/1.25 var(--display)}
 .item .pr{font:800 italic 24px var(--display);color:var(--mustard);white-space:nowrap}
 .item p{grid-column:2/4;color:#d4c4a6;font-size:14.5px;line-height:1.5}
-.item .min{font:400 10.5px var(--mono);letter-spacing:.1em;color:var(--brass);margin-left:6px;white-space:nowrap}
+.item .min,.transit .min{font:400 10.5px var(--mono);letter-spacing:.1em;color:var(--brass);margin-left:6px;white-space:nowrap}
 .transit{margin:30px 0 -26px;display:flex;align-items:center;gap:22px;flex-wrap:wrap;background:var(--teal);border-radius:18px 18px 18px 60px;padding:20px 30px 20px 34px;box-shadow:inset 0 0 0 1px rgba(201,161,90,.4)}
 .transit .badge{width:74px;height:74px;border-radius:50%;background:var(--mustard);color:#1b120b;display:grid;place-items:center;font:800 italic 13px/1.05 var(--display);text-align:center;flex:none}
 .transit div{flex:1;min-width:220px}
@@ -125,7 +130,7 @@ section{position:relative}
 .tv::after{content:"";position:absolute;left:22%;right:22%;bottom:-34px;height:34px;background:linear-gradient(90deg,transparent 0 8%,#2a170b 8% 12%,transparent 12% 88%,#2a170b 88% 92%,transparent 92%);clip-path:polygon(6% 0,14% 0,4% 100%,0 100%,86% 0,94% 0,100% 100%,96% 100%)}
 .tv-cap{position:absolute;left:28px;bottom:30px;background:rgba(19,14,10,.8);padding:8px 12px;border-radius:6px;color:var(--mustard)}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
-.fact{position:relative;padding:22px 14px 16px;text-align:left;isolation:isolate}
+.fact{position:relative;padding:22px 22px 16px 14px;text-align:left;isolation:isolate}
 .fact svg.boom{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .fact b{display:block;font:800 italic 34px/1 var(--display);color:var(--mustard)}
 .fact span{display:block;font-size:13.5px;color:#d9cdb3;margin-top:8px;line-height:1.35}
@@ -170,7 +175,8 @@ section{position:relative}
 .tag blockquote{font:500 15.5px/1.55 var(--body)}
 .tag cite{display:block;margin-top:14px;font:800 italic 16px var(--display);font-style:italic}
 .tag cite small{display:block;font:400 10px var(--mono);letter-spacing:.1em;color:#6b4a31;margin-top:2px;font-style:normal}
-.tag .stars{color:#b5780f;letter-spacing:4px;font-size:22px;line-height:1}
+.tag .stars{display:inline-flex;gap:3px;color:#b5780f;line-height:1}
+.tag .stars svg{width:16px;height:16px;display:block}
 .strap{position:absolute;left:0;right:0;top:-30px;height:50px;pointer-events:none}
 
 /* ---------- booking: check-in desk ---------- */
@@ -293,6 +299,7 @@ section{position:relative}
   .desk{border-radius:24px 24px 24px 80px}
 }
 @media (max-width:600px){
+  .sunclock{display:none}
   body{font-size:16px}
   .wrap{padding-left:18px;padding-right:18px}
   .transit{border-radius:18px 18px 18px 40px;padding:18px 20px;gap:8px}
@@ -309,7 +316,7 @@ section{position:relative}
   .hero-copy p{font-size:16px}
   .btn{padding:14px 20px;font-size:14px}
   .stage{height:350px}
-  .board-row{grid-template-columns:8px auto 80px auto;gap:10px}.board-row .who{font-size:11px}
+  .board-row{grid-template-columns:8px auto auto 1fr;gap:10px}.board-row .who{font-size:11px}
   .flap i{width:14px;height:21px;line-height:21px;font-size:11px}
   .services,.about,.gallery,.team,.reviews,.booking,.depart{padding:40px 0 40px;padding:18px}
   .facts{grid-template-columns:1fr;gap:10px}
@@ -353,6 +360,7 @@ section{position:relative}
   <defs>
     <symbol id="star" viewBox="0 0 40 40"><g fill="currentColor"><path d="M20 0l2.2 15.4L32 4l-9.4 13.2L40 20l-17.4 2.8L32 36l-9.8-11.4L20 40l-2.2-15.4L8 36l9.4-13.2L0 20l17.4-2.8L8 4l9.8 11.4z"/></g></symbol>
     <symbol id="wings" viewBox="0 0 120 30"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M50 15 C38 6 18 4 2 6 C14 9 22 11 28 13 C18 13 10 14 4 17 C18 17 30 18 40 19 C32 20 26 22 20 25 C32 25 42 22 50 18"/><path d="M70 15 C82 6 102 4 118 6 C106 9 98 11 92 13 C102 13 110 14 116 17 C102 17 90 18 80 19 C88 20 94 22 100 25 C88 25 78 22 70 18"/></g><g fill="currentColor"><circle cx="54" cy="21" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="66" cy="21" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M57 17.5 L64 3 L65.6 3.8 L59.6 18.6z"/><path d="M63 17.5 L56 3 L54.4 3.8 L60.4 18.6z"/></g></symbol>
+    <symbol id="rate" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.6l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.7l-6.4 3.5L7 14.1l-5.3-5 7.2-.9z"/></symbol>
     <symbol id="arrow" viewBox="0 0 44 24"><path d="M2 14 C14 14 26 12 40 6 M30 3 L40 6 L35 15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </defs>
 </svg>
@@ -430,13 +438,14 @@ section{position:relative}
       <a class="btn btn-fill" href="#chas">Запази час <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       <a class="btn btn-line" href="tel:0888000000">Обади се · 0888 000 000</a>
     </div>
-    <div class="board" aria-label="Следващи свободни часове днес">
-        <div class="board-h"><span>Свободни часове днес</span><span id="clock">—</span></div>
-        <div class="board-row"><span class="dot"></span><span class="flap" data-flap="10:30"></span><span class="flap" data-flap="FADE"></span><span class="who">Лазар</span></div>
-        <div class="board-row"><span class="dot"></span><span class="flap" data-flap="12:00"></span><span class="flap" data-flap="БРАДА"></span><span class="who">Жельо</span></div>
-        <div class="board-row"><span class="dot busy"></span><span class="flap" data-flap="13:30"></span><span class="flap" data-flap="ЗАЕТО"></span><span class="who">Найден</span></div>
+    <div class="board" aria-label="Бръснарите и дните им">
+        <div class="board-h"><span>Бръснарите на смяна</span><span id="clock">—</span></div>
+        <div class="board-row"><span class="dot"></span><span class="flap" data-flap="ПОН-ПЕТ"></span><span class="flap" data-flap="НОЖИЦА"></span><span class="who">Лазар</span></div>
+        <div class="board-row"><span class="dot"></span><span class="flap" data-flap="ВТО-СЪБ"></span><span class="flap" data-flap="FADE"></span><span class="who">Желко</span></div>
+        <div class="board-row"><span class="dot"></span><span class="flap" data-flap="ПОН-ПЕТ"></span><span class="flap" data-flap="БРАДА"></span><span class="who">Найден</span></div>
     </div>
     <div class="stage" id="stage" role="img" aria-label="Тиков бръснарски пулт от 60-те с кръгло въртящо се огледало, машинка, гребен, ножица и четка за бръснене">
+      <picture><source media="(max-width:600px)" srcset="poster-m.webp" width="700" height="700"><img data-poster src="poster.webp" width="960" height="960" alt="" fetchpriority="high" onerror="this.closest('.stage').classList.add('no-poster')"></picture>
       <div class="fallback" aria-hidden="true">
         <svg viewBox="0 0 600 640" preserveAspectRatio="xMidYMax meet">
           <defs>
@@ -477,7 +486,7 @@ section{position:relative}
           <g transform="translate(160 318)"><rect x="-22" y="0" width="44" height="64" rx="5" fill="#cfe7e2" opacity=".35" stroke="#e7f2ef" stroke-width="2"/><rect x="-19" y="20" width="38" height="42" rx="3" fill="#2aa6a0" opacity=".8"/><rect x="-4" y="-12" width="5" height="60" fill="#2b1d14" transform="rotate(8)"/><rect x="4" y="-8" width="5" height="56" fill="#2f8a85" transform="rotate(-10)"/></g>
           <g transform="translate(232 372)"><ellipse cx="0" cy="4" rx="22" ry="5" fill="url(#fChrome)"/><ellipse cx="0" cy="2" rx="15" ry="3" fill="#b87812"/></g>
           <g transform="translate(330 376)"><rect x="0" y="-3" width="90" height="6" rx="2" fill="#2b1d14"/><g stroke="#2b1d14" stroke-width="2"><line x1="6" y1="0" x2="6" y2="-8"/><line x1="16" y1="0" x2="16" y2="-8"/><line x1="26" y1="0" x2="26" y2="-8"/><line x1="36" y1="0" x2="36" y2="-8"/><line x1="46" y1="0" x2="46" y2="-8"/><line x1="56" y1="0" x2="56" y2="-8"/><line x1="66" y1="0" x2="66" y2="-8"/><line x1="76" y1="0" x2="76" y2="-8"/></g></g>
-          <g transform="translate(450 366) rotate(-8)"><rect x="0" y="-11" width="80" height="22" rx="11" fill="#ece0c8"/><rect x="62" y="-12" width="6" height="24" fill="url(#fChrome)"/><rect x="68" y="-13" width="20" height="26" rx="3" fill="url(#fChrome)"/><rect x="30" y="-14" width="12" height="6" rx="3" fill="#b87812"/><path d="M0 0 C-20 4 -30 20 -10 30" stroke="#2b1d14" stroke-width="3" fill="none"/></g>
+          <g transform="translate(424 358) rotate(14)"><path d="M0 -7 C30 -11 60 -14 84 -14 L84 12 C60 12 30 10 0 7 Q-5 0 0 -7z" fill="#3a2619"/><path d="M4 -6 C30 -9 60 -12 82 -12" stroke="#6b4a33" stroke-width="2" fill="none"/><rect x="40" y="-10" width="12" height="7" rx="2" fill="#c9861a"/><rect x="84" y="-16" width="22" height="30" rx="4" fill="url(#fChrome)"/><path d="M106 -15 V13" stroke="#f4f4f0" stroke-width="3" stroke-dasharray="1.6 1.4"/><path d="M0 0 C-14 2 -18 14 -6 22 C8 30 40 26 70 30" stroke="#8a5a2b" stroke-width="3" fill="none"/></g>
           <!-- body -->
           <rect x="62" y="404" width="476" height="132" rx="14" fill="url(#fTeak)"/>
           <rect x="62" y="404" width="476" height="132" rx="14" fill="url(#fGrain)"/>
@@ -511,7 +520,7 @@ section{position:relative}
       <div class="menu">
         <div class="item"><svg aria-hidden="true"><use href="#star"/></svg><h3>Класическо подстригване <span class="min">40 мин</span></h3><span class="pr">25 €</span><p>Ножица и машинка, измиване, оформяне с помада и прав път.</p></div>
         <div class="item"><svg aria-hidden="true"><use href="#star"/></svg><h3>Skin Fade <span class="min">45 мин</span></h3><span class="pr">28 €</span><p>Преход до кожата, остра линия с бръснач и контур на врата.</p></div>
-        <div class="item"><svg aria-hidden="true"><use href="#star"/></svg><h3>Машинка навсякъде <span class="min">20 мин</span></h3><span class="pr">17 €</span><p>Една дължина от челото до тила, чисти уши и врат.</p></div>
+        <div class="item"><svg aria-hidden="true"><use href="#star"/></svg><h3>Подстригване с машинка <span class="min">20 мин</span></h3><span class="pr">17 €</span><p>Една дължина от челото до тила, чисти уши и врат.</p></div>
         <div class="item"><svg aria-hidden="true"><use href="#star"/></svg><h3>Оформяне на брада <span class="min">25 мин</span></h3><span class="pr">16 €</span><p>Скъсяване, симетрия, линия по бузата с бръснач и масло.</p></div>
         <div class="item"><svg aria-hidden="true"><use href="#star"/></svg><h3>Бръснене с гореща кърпа <span class="min">40 мин</span></h3><span class="pr">32 €</span><p>Две горещи кърпи, пяна с четка, бръснач и студен компрес.</p></div>
         <div class="item"><svg aria-hidden="true"><use href="#star"/></svg><h3>Подстригване и брада <span class="min">60 мин</span></h3><span class="pr">38 €</span><p>Пълното обслужване: коса, брада и топла кърпа накрая.</p></div>
@@ -538,7 +547,7 @@ section{position:relative}
     <div class="rv">
       <span class="kicker mono"><svg aria-hidden="true"><use href="#star"/></svg>За нас</span>
       <h2 id="ab-t">Бръснарница <em>в духа на 60-те</em></h2>
-      <p class="lead">Салонът е подреден в духа на 60-те: тикови пултове, кръгли огледала, хром и меки лампи. Работата е съвременна — Fade, текстура, брада по мярка и бръснене с бръснач.</p>
+      <p class="lead">Бръснарницата е подредена в духа на 60-те: тикови пултове, кръгли огледала, хром и меки лампи. Работата е съвременна — Fade, текстура, брада по мярка и бръснене с бръснач.</p>
       <p class="lead">Трима бръснари, три стола и час, който спазваме. Гореща кърпа и кафе получавате, без да ги искате.</p>
       <div class="facts">
         <div class="fact"><svg class="boom" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M8 26 C60 2 130 2 192 18 C170 50 150 90 160 116 C110 96 60 96 10 112 C30 84 30 52 8 26z" fill="#164546"/></svg><b>3</b><span>бръснари и три стола</span></div>
@@ -555,14 +564,14 @@ section{position:relative}
     <div class="gal-head rv">
       <div>
         <span class="kicker mono"><svg aria-hidden="true"><use href="#star"/></svg>Галерия</span>
-        <h2 id="gal-t">Работа <em>от салона</em></h2>
+        <h2 id="gal-t">Работа <em>от стола</em></h2>
       </div>
       <p class="lead" style="max-width:38ch">Fade, бради, бръснене с пяна и инструментите, с които работим всеки ден.</p>
     </div>
     <div class="glass rv">
       <figure class="pane"><div class="duo"><img src="https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5?w=700&h=900&q=72&auto=format&fit=crop&crop=entropy" alt="Fade с машинка" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><figcaption>Fade с машинка</figcaption></figure>
       <figure class="pane"><div class="duo"><img src="https://images.unsplash.com/photo-1532710093739-9470acff878f?w=700&h=900&q=72&auto=format&fit=crop" alt="Пяна с четка за бръснене" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><figcaption>Пяна с четка</figcaption></figure>
-      <figure class="pane"><div class="duo"><img src="https://images.unsplash.com/photo-1599351431613-18ef1fdd27e1?w=700&h=900&q=72&auto=format&fit=crop" alt="Редици машинки и тримери на плота" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><figcaption>Машинките на смяната</figcaption></figure>
+      <figure class="pane"><div class="duo"><img src="https://images.unsplash.com/photo-1599351431613-18ef1fdd27e1?w=700&h=900&q=72&auto=format&fit=crop" alt="Редици машинки и тримери на плота" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><figcaption>Машинките</figcaption></figure>
       <figure class="pane"><div class="duo"><img src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=700&h=900&q=72&auto=format&fit=crop" alt="Брада, оформяна с ножица" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><figcaption>Брада с ножица</figcaption></figure>
       <figure class="pane"><div class="duo"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=700&h=900&q=72&auto=format&fit=crop" alt="Машинки, гребен, ножица и помади на дървен плот" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><figcaption>Инструментите</figcaption></figure>
       <figure class="pane"><div class="duo"><img src="https://images.unsplash.com/photo-1521490683712-35a1cb235d1c?w=700&h=900&q=72&auto=format&fit=crop" alt="Момчешко подстригване" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><figcaption>Момчешко подстригване</figcaption></figure>
@@ -580,7 +589,7 @@ section{position:relative}
     </div>
     <div class="crew">
       <article class="card rv"><div class="duo"><img src="https://images.unsplash.com/photo-1567894340315-735d7c361db0?w=600&h=660&q=72&auto=format&fit=crop" alt="Лазар подстригва къдрава коса с машинка" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><svg class="wings" aria-hidden="true"><use href="#wings"/></svg><div class="rank mono">24 години опит</div><h3>Лазар Митев</h3><p>Класическо подстригване с ножица, момчешки подстригвания и бръснене.</p><div class="hrs mono"><span>Пон–Пет</span></div></article>
-      <article class="card rv"><div class="duo"><img src="https://images.unsplash.com/photo-1622287162716-f311baa1a2b8?w=900&h=660&q=72&auto=format&fit=crop" style="object-position:42% 50%" alt="Жельо подстригва клиент в салона" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><svg class="wings" aria-hidden="true"><use href="#wings"/></svg><div class="rank mono">11 години опит</div><h3>Жельо Кънчев</h3><p>Fade, Skin Fade и текстурирани прически с машинка и ножица.</p><div class="hrs mono"><span>Вт–Съб</span></div></article>
+      <article class="card rv"><div class="duo"><img src="https://images.unsplash.com/photo-1622287162716-f311baa1a2b8?w=900&h=660&q=72&auto=format&fit=crop" style="object-position:42% 50%" alt="Желко подстригва клиент в бръснарницата" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><svg class="wings" aria-hidden="true"><use href="#wings"/></svg><div class="rank mono">11 години опит</div><h3>Желко Кънчев</h3><p>Fade, Skin Fade и текстурирани прически с машинка и ножица.</p><div class="hrs mono"><span>Вт–Съб</span></div></article>
       <article class="card rv"><div class="duo"><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&h=660&q=72&auto=format&fit=crop&crop=entropy" alt="Найден оформя линия на брада с бръснач" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><svg class="wings" aria-hidden="true"><use href="#wings"/></svg><div class="rank mono">8 години опит</div><h3>Найден Пеев</h3><p>Оформяне на брада, контури и бръснене с гореща кърпа.</p><div class="hrs mono"><span>Пон–Пет</span></div></article>
     </div>
   </div>
@@ -594,10 +603,10 @@ section{position:relative}
       <h2 id="rv-t">Какво казват <em>клиентите</em></h2>
     </div>
     <div class="tags">
-      <article class="tag rv"><div class="code"><span class="stars" aria-label="5 от 5">★★★★★</span></div><blockquote>Влязох в обедната почивка и излязох с най-чистия Fade от години. Жельо дори ми подаде кафе, докато чаках.</blockquote><cite>Страхил Н.<small>Skin Fade при Жельо</small></cite></article>
-      <article class="tag rv"><div class="code"><span class="stars" aria-label="5 от 5">★★★★★</span></div><blockquote>Бръсненето с гореща кърпа е ритуал. Найден не бърза, а кожата ми не помни такова отношение.</blockquote><cite>Орлин К.<small>Бръснене с гореща кърпа</small></cite></article>
-      <article class="tag rv"><div class="code"><span class="stars" aria-label="5 от 5">★★★★★</span></div><blockquote>Водя сина си при Лазар от четиригодишен. Седи на възглавничката като голям и вече сам си избира прическата.</blockquote><cite>Захари Д.<small>Момчешко подстригване</small></cite></article>
-      <article class="tag rv"><div class="code"><span class="stars" aria-label="5 от 5">★★★★★</span></div><blockquote>Тикът, огледалата, звукът на машинката — все едно съм в стар филм. А цената е точно колкото пише на табелата.</blockquote><cite>Ясен Б.<small>Подстригване и брада</small></cite></article>
+      <article class="tag rv"><div class="code"><span class="stars" role="img" aria-label="5 от 5"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rate"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rate"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rate"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rate"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rate"/></svg></span></div><blockquote>Влязох в обедната почивка и излязох с най-чистия Fade от години. Желко дори ми подаде кафе, докато чаках.</blockquote><cite>Страхил Н.<small>Skin Fade при Желко</small></cite></article>
+      <article class="tag rv"><div class="code"><span class="stars" role="img" aria-label="5 от 5"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rate"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rate"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rate"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rate"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rate"/></svg></span></div><blockquote>След бръсненето с гореща кърпа при Найден кожата ми е гладка цял ден. Никой не бърза, никой не те притиска.</blockquote><cite>Орлин К.<small>Бръснене с гореща кърпа</small></cite></article>
+      <article class="tag rv"><div class="code"><span class="stars" role="img" aria-label="5 от 5"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rate"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rate"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rate"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rate"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rate"/></svg></span></div><blockquote>Водя сина си при Лазар от четиригодишен. Седи на възглавничката като голям и вече сам си избира прическата.</blockquote><cite>Захари Д.<small>Момчешко подстригване</small></cite></article>
+      <article class="tag rv"><div class="code"><span class="stars" role="img" aria-label="5 от 5"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rate"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rate"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rate"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rate"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rate"/></svg></span></div><blockquote>Тикът, огледалата, звукът на машинката — все едно съм в стар филм. А цената е точно колкото пише на табелата.</blockquote><cite>Ясен Б.<small>Подстригване и брада</small></cite></article>
     </div>
   </div>
 </section>
@@ -701,7 +710,7 @@ section{position:relative}
     </svg>
     <div class="foot-row">
       <span>ул. „Примерна“ 12, София · <a href="tel:0888000000">0888 000 000</a></span>
-      <nav aria-label="Долно меню"><a href="#uslugi">Услуги</a><a href="#ekipazh">Екипът</a><a href="#chas">Запази час</a><a href="#kontakti">Контакти</a></nav>
+      <nav aria-label="Долно меню"><a href="#uslugi">Услуги</a><a href="#lobi">За нас</a><a href="#galeria">Галерия</a><a href="#ekipazh">Екипът</a><a href="#otzivi">Отзиви</a><a href="#chas">Запази час</a><a href="#kontakti">Контакти</a></nav>
       <span>© 2026 Комета</span>
     </div>
   </div>
@@ -736,8 +745,8 @@ section{position:relative}
   document.querySelectorAll('.rv').forEach(el => reduced ? el.classList.add('in') : rio.observe(el));
 
   /* booking */
-  const SVC = [['Класическо подстригване', 25], ['Skin Fade', 28], ['Машинка навсякъде', 17], ['Оформяне на брада', 16], ['Бръснене с гореща кърпа', 32], ['Подстригване и брада', 38], ['Момчешко подстригване', 18], ['Контур и врат', 10], ['Пълен пакет', 55]];
-  const BRB = [['Лазар', 1, [1, 2, 3, 4, 5]], ['Жельо', 2, [2, 3, 4, 5, 6]], ['Найден', 3, [1, 2, 3, 4, 5]], ['Първият свободен', 0, [1, 2, 3, 4, 5, 6]]];
+  const SVC = [['Класическо подстригване', 25], ['Skin Fade', 28], ['Подстригване с машинка', 17], ['Оформяне на брада', 16], ['Бръснене с гореща кърпа', 32], ['Подстригване и брада', 38], ['Момчешко подстригване', 18], ['Контур и врат', 10], ['Пълен пакет', 55]];
+  const BRB = [['Лазар', 1, [1, 2, 3, 4, 5]], ['Желко', 2, [2, 3, 4, 5, 6]], ['Найден', 3, [1, 2, 3, 4, 5]], ['Първият свободен', 0, [1, 2, 3, 4, 5, 6]]];
   const DN = ['нед', 'пон', 'вто', 'сря', 'чет', 'пет', 'съб'], MN = ['яну', 'фев', 'мар', 'апр', 'май', 'юни', 'юли', 'авг', 'сеп', 'окт', 'ное', 'дек'];
   const MF = ['януари', 'февруари', 'март', 'април', 'май', 'юни', 'юли', 'август', 'септември', 'октомври', 'ноември', 'декември'];
   const state = {};
@@ -802,14 +811,32 @@ section{position:relative}
   const setFloor = () => { const h = document.getElementById('hero').getBoundingClientRect(), s = stage.getBoundingClientRect(); document.querySelector('.hero-floor').style.setProperty('--floorTop', (s.bottom - h.top - s.height * .16) + 'px'); };
   setFloor(); addEventListener('resize', setFloor);
 
-  /* 3D station: test for a WebGL context first, keep the SVG illustration otherwise */
-  const test = document.createElement('canvas');
-  let gl = null; try { gl = test.getContext('webgl2') || test.getContext('webgl'); } catch (e) { gl = null; }
-  if (gl) {
-    gl.getExtension('WEBGL_lose_context')?.loseContext();
-    import('./station.js').then(m => m.initStation(stage, { reduced })).catch(() => {});
-  }
 })();
+</script>
+<script type="module">
+  // 3D opens after the page has painted: load -> idle -> hero near the viewport -> station.js.
+  // Weak devices, data saver and no WebGL keep the poster (three.js is never downloaded).
+  const host = document.getElementById('stage'), root = document.documentElement;
+  const nc = navigator.connection, nav = navigator;
+  const weak = !!(nc && nc.saveData) || (nav.deviceMemory && nav.deviceMemory <= 2) || (nav.hardwareConcurrency && nav.hardwareConcurrency <= 2);
+  const poster = () => { root.dataset.three = 'poster'; };
+  if (weak) poster();
+  else {
+    const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise(r => addEventListener('load', r, { once: true }));
+    const idle = () => new Promise(r => window.requestIdleCallback ? requestIdleCallback(r, { timeout: 1200 }) : setTimeout(r, 300));
+    const near = () => new Promise(r => {
+      if (!('IntersectionObserver' in window)) return r();
+      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); r(); } }, { rootMargin: '300px 0px' });
+      io.observe(host);
+    });
+    loaded.then(idle).then(near).then(() => {
+      const c = document.createElement('canvas');
+      let gl = null; try { gl = c.getContext('webgl2') || c.getContext('webgl'); } catch (e) { gl = null; }
+      if (!gl) return poster();
+      const lose = gl.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext();
+      return import('./station.js').then(m => m.mountStation(host)).then(ok => { if (!ok) poster(); });
+    }).catch(poster);
+  }
 </script>
 <!--TVBAR-->
 <style>

@@ -12,3 +12,8 @@ B12: customer round DONE — critic re-check 8/10 APPROVED (+ 4 polish)
 B11: customer round DONE — critic re-check 8/10 APPROVED (polish TODO in verdicts/b11-4.md)
 B16: customer round DONE — critic re-check 8/10 APPROVED (polish TODO in verdicts/b16-4.md)
 B15: customer round DONE — critic re-check 8/10 APPROVED (polish TODO in verdicts/b15-4.md)
+B17: customer round DONE — 8 notes accepted, fixed
+B18: customer round DONE — 6 notes accepted, fixed
+B19: customer round DONE — 4 notes accepted, fixed
+B21: customer round DONE — 2 notes accepted, fixed
+B20: customer round DONE — 3 notes accepted, fixed
