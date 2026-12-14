@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<defs>
+<!-- palette: ink #0b0d12 bone #ece6d6 jade #1f9e7a rose #b23a3a navy #14233f steel #cfd6da -->
+<symbol id="f-anchor" viewBox="0 0 240 260">
+  <!-- crossed scissors behind -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 40 L176 196" stroke="#0b0d12" stroke-width="22"/><path d="M40 40 L176 196" stroke="#cfd6da" stroke-width="12"/>
+    <path d="M200 40 L64 196" stroke="#0b0d12" stroke-width="22"/><path d="M200 40 L64 196" stroke="#cfd6da" stroke-width="12"/>
+    <path d="M44 46 L120 133" stroke="#ffffff" stroke-width="3"/><path d="M196 46 L134 117" stroke="#ffffff" stroke-width="3"/>
+    <circle cx="190" cy="214" r="20" fill="#b23a3a" stroke="#0b0d12" stroke-width="7"/><circle cx="190" cy="214" r="8" fill="#14233f" stroke="#0b0d12" stroke-width="5"/>
+    <circle cx="50" cy="214" r="20" fill="#b23a3a" stroke="#0b0d12" stroke-width="7"/><circle cx="50" cy="214" r="8" fill="#14233f" stroke="#0b0d12" stroke-width="5"/>
+  </g>
+  <!-- anchor -->
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <circle cx="120" cy="34" r="16" stroke="#0b0d12" stroke-width="20"/><circle cx="120" cy="34" r="16" stroke="#1f9e7a" stroke-width="10"/>
+    <path d="M120 52 V222" stroke="#0b0d12" stroke-width="26"/><path d="M120 52 V222" stroke="#1f9e7a" stroke-width="16"/>
+    <path d="M78 76 H162" stroke="#0b0d12" stroke-width="22"/><path d="M78 76 H162" stroke="#1f9e7a" stroke-width="12"/>
+    <path d="M52 170 C58 214 92 234 120 234 C148 234 182 214 188 170" stroke="#0b0d12" stroke-width="24"/>
+    <path d="M52 170 C58 214 92 234 120 234 C148 234 182 214 188 170" stroke="#1f9e7a" stroke-width="14"/>
+    <path d="M114 60 V214" stroke="#9fe0c9" stroke-width="4"/>
+  </g>
+  <path d="M34 178 L52 146 L70 180 Z" fill="#1f9e7a" stroke="#0b0d12" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M206 178 L188 146 L170 180 Z" fill="#1f9e7a" stroke="#0b0d12" stroke-width="7" stroke-linejoin="round"/>
+  <circle cx="72" cy="76" r="10" fill="#1f9e7a" stroke="#0b0d12" stroke-width="6"/><circle cx="168" cy="76" r="10" fill="#1f9e7a" stroke="#0b0d12" stroke-width="6"/>
+  <!-- rope -->
+  <path d="M120 92 C150 100 150 124 120 128 C90 132 90 154 120 160 C150 166 150 188 124 196" fill="none" stroke="#0b0d12" stroke-width="13" stroke-linecap="round"/>
+  <path d="M120 92 C150 100 150 124 120 128 C90 132 90 154 120 160 C150 166 150 188 124 196" fill="none" stroke="#ece6d6" stroke-width="6" stroke-linecap="round" stroke-dasharray="7 4"/>
+</symbol>
+
+<symbol id="f-comb" viewBox="0 0 220 180">
+  <g transform="rotate(-12 110 100)">
+    <g fill="#14233f" stroke="#0b0d12" stroke-width="4.5" stroke-linejoin="round"><rect x="30" y="80" width="6" height="52" rx="3"/><rect x="40" y="80" width="6" height="52" rx="3"/><rect x="50" y="80" width="6" height="52" rx="3"/><rect x="60" y="80" width="6" height="52" rx="3"/><rect x="70" y="80" width="6" height="52" rx="3"/><rect x="80" y="80" width="6" height="52" rx="3"/><rect x="90" y="80" width="6" height="52" rx="3"/><rect x="100" y="80" width="6" height="52" rx="3"/><rect x="110" y="80" width="8" height="64" rx="3"/><rect x="124" y="80" width="8" height="64" rx="3"/><rect x="138" y="80" width="8" height="64" rx="3"/><rect x="152" y="80" width="8" height="64" rx="3"/><rect x="166" y="80" width="8" height="64" rx="3"/><rect x="180" y="80" width="8" height="64" rx="3"/></g>
+    <path d="M22 70 C22 62 28 58 36 58 H190 C200 58 206 64 206 74 C206 82 200 86 192 86 H28 C24 86 22 84 22 80 Z" fill="#14233f" stroke="#0b0d12" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M34 67 H190" stroke="#5d7bb0" stroke-width="4" stroke-linecap="round"/>
+    <path d="M116 94 V128 M130 94 V126" stroke="#5d7bb0" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="194" cy="72" r="5" fill="#ece6d6" stroke="#0b0d12" stroke-width="3"/>
+  </g>
+</symbol>
+
+<symbol id="f-brush" viewBox="0 0 200 210">
+  <g stroke="#0b0d12" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M56 112 C40 84 52 46 76 34 C92 26 108 26 124 34 C148 46 160 84 144 112 Z" fill="#c9a476"/>
+    <path d="M60 112 C52 92 56 70 66 56 M80 112 C74 90 76 64 84 46 M100 112 V40 M120 112 C126 90 124 64 116 46 M140 112 C148 92 144 70 134 56" fill="none" stroke-width="3"/>
+    <path d="M52 50 C40 40 52 20 70 26 C76 8 104 6 112 22 C126 10 152 20 146 40 C162 44 158 66 142 64 C132 74 114 70 108 62 C96 72 74 70 70 60 C56 66 42 60 52 50 Z" fill="#ffffff"/>
+    <rect x="52" y="108" width="96" height="24" rx="5" fill="#cfd6da"/>
+    <path d="M60 132 H140 C140 148 124 154 124 166 C124 176 144 180 144 192 C144 200 138 202 130 202 H70 C62 202 56 200 56 192 C56 180 76 176 76 166 C76 154 60 148 60 132 Z" fill="#b23a3a"/>
+    <path d="M64 186 H136" stroke-width="5"/>
+  </g>
+  <path d="M60 116 H140" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M70 140 C76 150 86 156 86 166" stroke="#e8c9c2" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <circle cx="80" cy="40" r="5" fill="none" stroke="#0b0d12" stroke-width="3"/><circle cx="124" cy="34" r="4" fill="none" stroke="#0b0d12" stroke-width="3"/><circle cx="136" cy="52" r="3" fill="#1f9e7a"/>
+  <circle cx="164" cy="30" r="7" fill="#ffffff" stroke="#0b0d12" stroke-width="4"/><circle cx="34" cy="38" r="5" fill="#ffffff" stroke="#0b0d12" stroke-width="3"/>
+</symbol>
+
+<symbol id="f-razor" viewBox="0 0 240 150">
+  <g stroke="#0b0d12" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M110 70 C80 92 50 112 22 124 C14 128 8 120 14 114 C40 92 74 70 104 56 Z" fill="#b23a3a"/>
+    <path d="M100 52 L204 30 C220 27 230 40 222 54 L206 84 C204 88 200 90 196 90 L112 84 Z" fill="#cfd6da"/>
+    <path d="M112 84 L196 90" stroke="#0b0d12" stroke-width="6"/>
+  </g>
+  <path d="M112 62 L206 42" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M116 78 L196 82" stroke="#8b979e" stroke-width="3" stroke-linecap="round"/>
+  <path d="M30 112 C56 94 80 80 100 68" stroke="#e8c9c2" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <circle cx="106" cy="66" r="7" fill="#1f9e7a" stroke="#0b0d12" stroke-width="4"/>
+</symbol>
+
+<symbol id="f-clipper" viewBox="0 0 160 220">
+  <g stroke="#0b0d12" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M80 190 C80 206 60 210 50 200 C40 190 30 196 26 210" fill="none" stroke-width="10"/>
+    <path d="M80 190 C80 206 60 210 50 200 C40 190 30 196 26 210" fill="none" stroke="#14233f" stroke-width="4"/>
+    <path d="M46 62 H114 L118 168 C118 184 104 194 80 194 C56 194 42 184 42 168 Z" fill="#1f9e7a"/>
+    <rect x="38" y="36" width="84" height="30" rx="6" fill="#cfd6da"/>
+    <path d="M44 36 V24 M54 36 V22 M64 36 V22 M74 36 V22 M84 36 V22 M94 36 V22 M104 36 V22 M114 36 V24" stroke-width="5"/>
+    <rect x="68" y="100" width="24" height="40" rx="10" fill="#14233f"/>
+    <rect x="73" y="106" width="14" height="14" rx="5" fill="#b23a3a" stroke-width="4"/>
+  </g>
+  <path d="M56 72 L58 170" stroke="#9fe0c9" stroke-width="6" stroke-linecap="round"/>
+  <path d="M48 46 H90" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+</symbol>
+
+<symbol id="f-mug" viewBox="0 0 200 220">
+  <g stroke="#0b0d12" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="108" y="18" width="26" height="70" rx="6" fill="#14233f" transform="rotate(14 121 53)"/>
+    <path d="M112 90 C100 70 112 56 126 62 C136 50 156 58 150 76 C160 84 150 100 138 96" fill="#ece6d6"/>
+    <path d="M140 120 C176 116 178 168 138 166" fill="none" stroke-width="16"/>
+    <path d="M140 120 C176 116 178 168 138 166" fill="none" stroke="#b23a3a" stroke-width="6"/>
+    <path d="M36 104 H148 L142 190 C142 200 134 204 124 204 H60 C50 204 42 200 42 190 Z" fill="#b23a3a"/>
+    <path d="M30 104 C22 84 44 70 58 80 C66 60 96 60 102 78 C116 66 142 74 138 92 C156 94 154 112 142 112 L40 112 C26 112 22 106 30 104 Z" fill="#ece6d6"/>
+    <path d="M42 140 H144" stroke-width="5"/>
+  </g>
+  <path d="M60 120 V190" stroke="#e8c9c2" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="76" cy="90" r="5" fill="none" stroke="#0b0d12" stroke-width="3"/><circle cx="118" cy="86" r="4" fill="none" stroke="#0b0d12" stroke-width="3"/>
+</symbol>
+
+<symbol id="f-star" viewBox="0 0 40 40"><path d="M20 2 C22 14 26 18 38 20 C26 22 22 26 20 38 C18 26 14 22 2 20 C14 18 18 14 20 2 Z" fill="#ece6d6" stroke="#0b0d12" stroke-width="3" stroke-linejoin="round"/></symbol>
+<symbol id="f-dot" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6" fill="#1f9e7a" stroke="#0b0d12" stroke-width="3"/></symbol>
+</defs>
+</svg>

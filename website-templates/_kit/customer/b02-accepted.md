@@ -1,0 +1,14 @@
+CODE: B02 — CUSTOMER NOTES — critic decision
+ACCEPTED (builder must fix):
+1. Gallery + Team photos (CSS ~153–154 `.ph img` / `.ph::after`): remove `filter:grayscale(1) contrast(1.15) brightness(1.12)`, `mix-blend-mode:screen` and the `#d8eee5` multiply overlay → natural colour; at most `.ph::after{background:#cfe8de;opacity:.10;mix-blend-mode:normal}` and `contrast(1.03)`. Keep arched mint frames and 2px ink borders. Check the hover filter. Leave the map tint.
+2. Gallery #galeriya: remove g5 «Салонът» (counter), g6 «Плотът» (hair dryer), g7 «Машинка» (tools). 6 tiles of cuts/beards only: g1, g2, g3, g4, g8 + 1622287162716-f311baa1a2b8 (haircut in progress) or another verified fade photo. Captions/alts: g1, g2 = scissors on a beard → caption «Брада», alt «Оформяне на брада с ножица»; g3 «Брада» (contour); g4 «Бръснене»; g8 «Класика», alt «Класическо късо подстригване»; new tile «Преливка» or «Подстригване». Drop «Текстура», «Плотът», «Пяна», «Контур», «Бръснач».
+3. Booking #zapis receipt: mobile — remove `order:-1` (CSS ~325); summary after the last step, directly above «Потвърди часа». Rename «ВАШИЯТ ТАЛОН» → «Вашият час». Until a service is chosen hide rows and total; show one line «Изберете услуга, за да видите цената.» Never «0 €». Desktop: sticky side column with the same empty state.
+4. Header ≤900px: round phone button next to the burger (tel:+359888000000, aria-label «Обадете се», phone icon) + compact «Запази час» pill (href="#zapis", dark teal fill). Header is sticky so both stay visible; no overflow at 360px.
+5. Services h2 (~505) «Ценоразпис като емайлирана табела.» → «Услуги и цени.» (keep enamel-sign list styling).
+6. «Подстригване + брада» description (~516) → «Подстригване и оформяне на брада — най-търсената комбинация.»
+7. About stats (~541–542): «38к» → «38 000» (label «подстригвания»); replace «1957 / година на столовете» with «4 / бръснари».
+8. Remove <em> from every h2 (italic Literata accent only in the hero h1). Plain bold: about «Четири стола, един стандарт.», gallery «Нашата работа», team «Екипът — четирима бръснари», reviews «Отзиви от клиенти», booking «Запазете час», contacts (see 10). Nav «Мнения» → «Отзиви» (desktop + mobile).
+9. Hero h1 (~443) → «Мъжко подстригване и бръснене <em>без чакане</em>.» (update <title>/meta only if they echo the old line).
+10. Contacts h2 (~665) «Минете на чаша кафе.» → «Работно време и адрес»; eyebrow → «Контакти».
+11. Team cards (~578–581): Георги role «стайлинг и бръснач» → «бръснене и бради», tags «Бръснач», «Кърпа» → «Бръснене», «Бради»; Мартин tags «Ножица», «Текстура» → «Класика», «Ножица»; Стефан tags «Skin Fade», «Машинка» → «Преливки», «Skin Fade». No «стайлинг» anywhere.
+REJECTED: note 9 (arched mint mirror with chrome scissors is the approved concept; shop photo stays in «За нас»; phone/book visibility solved by fix 4).

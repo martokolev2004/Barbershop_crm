@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Обороти — бръснарски гараж · София</title>
+<meta name="description" content="„Обороти“ — бръснарски гараж в бивша мотоработилница: Skin Fade, класическо подстригване, брада и бръснене с гореща кърпа. ул. „Примерна“ 12, София.">
+<meta name="theme-color" content="#0b0c0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Pacifico&family=Russo+One&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<script>/* modulepreload the 3D (same three.js version as the importmap) - except on weak devices and data saver, which keep the poster and never download three.js */
+(function(n,c){if((c&&c.saveData)||(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2))return;
+['https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js','clipper.js'].forEach(function(h){var l=document.createElement('link');l.rel='modulepreload';l.href=h;document.head.appendChild(l);});})(navigator,navigator.connection);</script>
+<style>
+:root{
+  --k:#0b0c0d; --k2:#121416; --k3:#1a1d20; --k4:#24282c;
+  --chrome:#c9ced2; --chrome2:#8d959b;
+  --w:#f1efe9; --mut:#a4abb0;
+  --b:#1f7396; --bl:#62b3d3;
+  --lea:#3a2218; --lea2:#56331f;
+  --stripe-x:26px;
+  --wrap:min(1120px, calc(100% - 150px));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{position:relative;margin:0;background:var(--k);color:var(--w);font:400 17px/1.6 "Commissioner",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Russo One",sans-serif;font-weight:400;margin:0;line-height:1.02;letter-spacing:.01em}
+:focus-visible{outline:2px solid var(--bl);outline-offset:3px}
+.wrap{width:var(--wrap);margin:0 auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.kick{font:600 13px/1.3 "Commissioner",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--bl);display:flex;align-items:center;gap:12px}
+.kick::before{content:"";width:28px;height:2px;background:currentColor}
+
+/* ---------- the racing stripe that runs down the whole page ---------- */
+.spine{position:absolute;top:0;bottom:0;left:var(--stripe-x);width:30px;z-index:3;pointer-events:none;
+  background:linear-gradient(90deg,transparent 0 3px,var(--w) 3px 6px,transparent 6px 9px,var(--b) 9px 21px,transparent 21px 24px,var(--w) 24px 27px,transparent 27px)}
+.rnd{position:absolute;left:calc(var(--stripe-x) - 9px);width:48px;height:48px;border-radius:50%;background:var(--w);color:var(--k);z-index:4;
+  display:grid;place-items:center;font:400 17px/1 "Russo One",sans-serif;box-shadow:0 0 0 3px var(--k),0 0 0 5px var(--chrome2)}
+.rnd em{position:absolute;left:62px;top:50%;transform:translateY(-50%);white-space:nowrap;font:600 11px/1 "Commissioner";letter-spacing:.22em;text-transform:uppercase;color:#6f787e;font-style:normal}
+.rnd em::after{content:"";display:inline-block;vertical-align:middle;width:60px;height:1px;background:#2f3539;margin-left:14px}
+section{position:relative}
+
+/* ---------- header ---------- */
+.top{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,box-shadow .3s}
+.top.solid{background:rgba(11,12,13,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.top .in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px;padding:0 28px 0 76px}
+.badge{display:flex;align-items:center;gap:12px;text-decoration:none}
+.badge .tank{position:relative;display:grid;place-items:center;height:46px;padding:0 20px 4px;border-radius:50%/50%;
+  background:linear-gradient(180deg,#f7f8f9 0%,#b9c0c5 38%,#5d656b 52%,#d9dee1 70%,#8a9297 100%);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 3px rgba(0,0,0,.4),0 2px 8px rgba(0,0,0,.6)}
+.badge .tank::before{content:"";position:absolute;inset:4px;border-radius:50%/50%;background:linear-gradient(180deg,#0e1012,#1c2024);box-shadow:inset 0 1px 2px rgba(0,0,0,.8)}
+.badge .tank span{position:relative;font:400 23px/1 "Pacifico",cursive;color:var(--w);text-shadow:0 1px 0 #000;transform:skewX(-4deg);padding-bottom:2px}
+.badge .tag{font:600 10.5px/1.25 "Commissioner";letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.nav{display:flex;align-items:center;gap:26px}
+.nav a{text-decoration:none;font:600 13px/1 "Commissioner";letter-spacing:.14em;text-transform:uppercase;color:#d5d9dc;padding:8px 0;border-bottom:2px solid transparent}
+.nav a:hover{border-color:var(--bl);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 24px;border:0;border-radius:4px;cursor:pointer;text-decoration:none;
+  font:400 15px/1 "Russo One",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--k);background:var(--w);position:relative;overflow:hidden;transition:transform .2s}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:16px;width:4px;background:var(--b);box-shadow:8px 0 0 var(--b)}
+.btn{padding-left:42px}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--w);box-shadow:inset 0 0 0 2px #50585e;padding-left:24px}
+.btn.ghost::after{display:none}
+.nav .btn{min-height:42px;font-size:13px;color:var(--k);border:0;padding:0 18px 0 36px}
+.nav .btn::after{left:13px;width:3px;box-shadow:6px 0 0 var(--b)}
+.call{display:none}
+.burger{display:none;width:48px;height:48px;border:0;background:none;cursor:pointer;position:relative}
+.burger i{position:absolute;left:12px;right:12px;height:2px;background:var(--w);transition:.25s}
+.burger i:nth-child(1){top:17px}.burger i:nth-child(2){top:23px}.burger i:nth-child(3){top:29px;right:20px}
+
+/* ---------- hero: night garage bay ---------- */
+.hero{min-height:max(720px,100svh);max-height:960px;height:100svh;overflow:hidden;isolation:isolate;
+  background:
+   radial-gradient(ellipse 34% 52% at 64% 0%,rgba(255,236,210,.16),transparent 70%),
+   repeating-linear-gradient(90deg,rgba(255,255,255,.022) 0 1px,transparent 1px 160px),
+   linear-gradient(180deg,#151719 0%,#0d0f10 58%)}
+.hero .lamp{position:absolute;left:64%;top:0;width:2px;height:7%;background:#2c3034;transform:translateX(-50%)}
+.hero .lamp::after{content:"";position:absolute;left:50%;top:100%;width:150px;height:26px;transform:translateX(-50%);border-radius:75px 75px 6px 6px/26px 26px 6px 6px;
+  background:linear-gradient(180deg,#2a2f33,#0f1113);box-shadow:0 14px 30px rgba(255,230,200,.25),inset 0 -3px 0 #f6e6cc}
+.bench{position:absolute;left:0;right:0;bottom:0;height:36%;z-index:0;
+  background:
+   linear-gradient(180deg,rgba(0,0,0,.55),transparent 22%),
+   radial-gradient(ellipse 40% 50% at 64% 30%,rgba(255,236,210,.10),transparent 70%),
+   repeating-linear-gradient(178.6deg,rgba(255,255,255,.018) 0 2px,transparent 2px 11px),
+   linear-gradient(180deg,#25201c 0%,#1a1613 60%,#120f0d 100%)}
+.bench::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#3c4247,#d9dee1 30%,#6c7479 60%,#c5cbcf 85%,#3c4247)}
+.bench .oil{position:absolute;left:22%;top:38%;width:240px;height:60px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent)}
+.checker{height:14px;background:conic-gradient(var(--w) 25%,var(--k) 0 50%,var(--w) 0 75%,var(--k) 0) 0 0/14px 14px}
+.hero .checker{position:absolute;left:0;right:0;bottom:0;height:10px;background-size:10px 10px;opacity:.9;z-index:2}
+
+.stage{position:absolute;left:32%;right:-2%;top:30%;bottom:2%;z-index:1;cursor:crosshair}
+.stage canvas{position:absolute;inset:0}
+.stage [data-poster]{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage .fb{position:absolute;left:16%;right:2%;top:26%;bottom:6%;width:82%;height:68%;display:none}
+.stage.no-poster .fb{display:block}
+.stage.gl-on .fb{display:none}
+.hero.revving .fb .cut{animation:buzz .05s linear infinite}
+@keyframes buzz{0%{transform:translateY(-1.2px)}50%{transform:translateY(1.2px)}100%{transform:translateY(-1.2px)}}
+.stage .hint{position:absolute;right:9%;top:12%;font:600 11px/1.3 "Commissioner";letter-spacing:.18em;text-transform:uppercase;color:#7f888e;pointer-events:none;text-align:right}
+.stage .hint b{display:block;color:var(--w);font:400 13px/1.2 "Russo One";letter-spacing:.1em}
+
+.hero-copy{position:absolute;z-index:2;left:max(80px,calc(50% - var(--wrap)/2));top:128px;width:min(640px,52%)}
+.hero h1{font-size:clamp(46px,6.3vw,88px);line-height:.95;text-transform:uppercase;margin:18px 0 0;letter-spacing:.005em}
+.hero h1 .ln{display:block}
+.hero h1 em{font-style:normal;color:var(--bl)}
+.hero h1 .ital{display:inline-block;transform:skewX(-8deg)}
+.hero .lead{max-width:440px;color:#c3c9cd;margin:22px 0 0;font-size:17px}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+
+.plate{position:absolute;z-index:2;right:max(40px,calc(50% - var(--wrap)/2 - 20px));top:126px;width:178px;height:132px;border-radius:50%;
+  background:radial-gradient(ellipse at 40% 30%,#fff,#e9e6de 60%,#d4d0c6);box-shadow:0 0 0 4px #1a1d20,0 0 0 7px #8d959b,0 18px 30px rgba(0,0,0,.6);
+  display:grid;place-items:center;text-align:center;color:var(--k)}
+.plate b{font:400 74px/.9 "Russo One";letter-spacing:-.02em;display:block}
+.plate small{display:block;font:700 9.5px/1.2 "Commissioner";letter-spacing:.2em;text-transform:uppercase;color:#3b4044;margin-top:4px}
+.plate::before,.plate::after{content:"";position:absolute;top:50%;width:9px;height:9px;border-radius:50%;background:radial-gradient(#fff,#7a8288);box-shadow:inset 0 0 0 1px #555}
+.plate::before{left:12px}.plate::after{right:12px}
+
+.tach{position:absolute;z-index:2;right:calc(max(40px,calc(50% - var(--wrap)/2 - 20px)) + 196px);top:104px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.tach svg{width:158px;height:158px;flex:none;filter:drop-shadow(0 14px 22px rgba(0,0,0,.7))}
+.tach .needle{transform-origin:100px 100px;transform:rotate(-112deg);transition:transform .9s cubic-bezier(.3,1.5,.5,1)}
+.hero.revving .tach .needle{transform:rotate(96deg);transition:transform .35s cubic-bezier(.2,1.6,.4,1);animation:shake .08s linear .35s infinite}
+@keyframes shake{0%,100%{transform:rotate(96deg)}50%{transform:rotate(92deg)}}
+.tach .read{font:600 11px/1.35 "Commissioner";letter-spacing:.16em;text-transform:uppercase;color:#8b9399;margin:0;text-align:center}
+.tach .read b{display:block;color:var(--w);font:400 17px/1.15 "Russo One";letter-spacing:.04em;margin-top:4px}
+
+/* ---------- sections ---------- */
+.sec{padding:100px 0 76px}
+.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:48px}
+.sec-h h2{font-size:clamp(36px,4.6vw,62px);text-transform:uppercase}
+.sec-h p{max-width:400px;color:var(--mut);margin:0}
+
+/* services: timing tower */
+.svc{background:linear-gradient(180deg,#0b0c0d,#101214);padding-bottom:44px}
+.svc .grid{display:grid;grid-template-columns:1.35fr .9fr;gap:44px;align-items:start}
+.tower{border-top:10px solid transparent;border-image:conic-gradient(#f1efe9 25%,#0b0c0d 0 50%,#f1efe9 0 75%,#0b0c0d 0) 0 0 0 0/10px 0 0 0;border-radius:8px;overflow:hidden;background:#0d0f11;box-shadow:0 0 0 1px #2a2f33,0 30px 60px rgba(0,0,0,.5)}
+.tower .head{display:grid;grid-template-columns:56px 1fr 92px 82px;align-items:center;gap:0;padding:14px 22px 12px 14px;background:var(--w);color:var(--k);font:700 11px/1 "Commissioner";letter-spacing:.18em;text-transform:uppercase}
+.tower .head .t{font:700 11px/1 "Commissioner";letter-spacing:.18em}
+.tower .head .t i{display:inline-block;width:30px;height:12px;background:conic-gradient(var(--k) 25%,var(--w) 0 50%,var(--k) 0 75%,var(--w) 0) 0 0/6px 6px}
+.tower ol{list-style:none;margin:0;padding:0}
+.tower li{display:grid;grid-template-columns:56px 1fr 92px 82px;align-items:center;padding:0 22px 0 14px;min-height:70px;border-top:1px solid #1f2327;position:relative}
+.tower li:nth-child(odd){background:#111316}
+.tower .pos{width:38px;height:38px;display:grid;place-items:center;background:#24292d;color:var(--w);font:400 16px/1 "Russo One";border-radius:3px}
+.tower li:first-child .pos{background:var(--b)}
+.tower li:first-child::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--b)}
+.tower .nm{font:600 17px/1.25 "Commissioner";padding:12px 12px 12px 0}
+.tower .nm small{display:block;font-weight:400;font-size:13.5px;color:var(--mut);margin-top:2px}
+.tower .lap{font:500 15px/1 "Commissioner";color:#c6ccd0;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.tower .lap::before{content:"◷ ";color:var(--bl)}
+.tower .pr{font:400 22px/1 "Russo One";text-align:right}
+.svc aside{position:relative}
+.ph{position:relative;overflow:hidden;background:linear-gradient(135deg,#2a3035,#121416 60%,#1d4e63)}
+.ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(.55) contrast(1.06) brightness(1)}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(31,115,150,.32),rgba(11,12,13,.12) 60%);mix-blend-mode:color;pointer-events:none}
+.svc aside .ph{height:430px;border-radius:6px}
+.svc aside .ph img{object-position:50% 35%;filter:grayscale(.55) contrast(1.06) brightness(1.2)}
+.note{margin-top:22px;padding:20px 22px;border-left:4px solid var(--b);background:#14171a;color:#c7cdd1;font-size:15.5px}
+.note b{color:var(--w)}
+
+/* about: the garage + gauge cluster */
+.about{padding-top:72px;background:
+  radial-gradient(ellipse 60% 80% at 85% 20%,rgba(31,115,150,.10),transparent 60%),#0e1012}
+.about .grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:64px;align-items:start}
+.about .ph{height:520px;border-radius:6px;box-shadow:0 0 0 1px #2b3034}
+.about .ph .cap{position:absolute;left:0;bottom:0;z-index:2;background:var(--k);padding:12px 18px;font:600 12px/1.3 "Commissioner";letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.about .txt h2{font-size:clamp(36px,4.4vw,58px);text-transform:uppercase;margin:16px 0 22px}
+.about .txt p{color:#c3c9cd;margin:0 0 16px;max-width:560px}
+.gauges{display:flex;gap:22px;margin-top:34px;flex-wrap:wrap}
+.gauge{width:150px;text-align:center}
+.gauge svg{width:150px;height:110px;display:block}
+.gauge b{display:block;font:400 26px/1 "Russo One";margin-top:-34px;position:relative}
+.gauge span{display:block;font:600 11px/1.35 "Commissioner";letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-top:10px}
+
+/* gallery: pit lane plates */
+.gal{background:#0b0c0d}
+.pit{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.pit figure{margin:0;position:relative;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px #2a2f33}
+.pit figure .ph{height:100%}
+.pit figure:nth-child(1){grid-column:span 5;height:420px}
+.pit figure:nth-child(2){grid-column:span 4;height:420px}
+.pit figure:nth-child(3){grid-column:span 3;height:420px}
+.pit figure:nth-child(4){grid-column:span 3;height:300px}
+.pit figure:nth-child(5){grid-column:span 4;height:300px}
+.pit figure:nth-child(6){grid-column:span 5;height:300px}
+.pit figcaption{position:absolute;left:0;bottom:0;z-index:2;display:flex;align-items:stretch}
+.pit figcaption b{background:var(--w);color:var(--k);font:400 14px/1 "Russo One";padding:11px 12px;display:grid;place-items:center}
+.pit figcaption span{background:rgba(11,12,13,.92);padding:10px 14px;font:600 13px/1.25 "Commissioner";letter-spacing:.08em;text-transform:uppercase;display:grid;place-items:center}
+.pit figure img{transition:transform .8s}
+.pit figure:hover img{transform:scale(1.04)}
+
+/* team: racing licences */
+.team{background:linear-gradient(180deg,#101214,#0b0c0d)}
+.lic{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{background:#e9e6de;color:var(--k);border-radius:10px;overflow:hidden;box-shadow:0 22px 40px rgba(0,0,0,.5);position:relative;display:flex;flex-direction:column}
+.card .bar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--k);color:var(--w);font:700 10px/1.2 "Commissioner";letter-spacing:.18em;text-transform:uppercase}
+.card .bar i{display:inline-block;width:22px;height:10px;background:linear-gradient(90deg,var(--w) 0 3px,transparent 3px 5px,var(--b) 5px 17px,transparent 17px 19px,var(--w) 19px)}
+.card .ph{height:250px}
+.card .ph img{object-position:50% 30%}
+.card .num{position:absolute;right:12px;top:200px;z-index:2;width:76px;height:76px;border-radius:50%;background:var(--w);display:grid;place-items:center;font:400 34px/1 "Russo One";box-shadow:0 0 0 4px var(--k),0 8px 18px rgba(0,0,0,.4)}
+.card .body{padding:18px 18px 20px;flex:1;display:flex;flex-direction:column}
+.card h3{font-size:26px;text-transform:uppercase;margin-bottom:2px}
+.card .role{font:600 12px/1.3 "Commissioner";letter-spacing:.14em;text-transform:uppercase;color:var(--b);margin-bottom:12px}
+.card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px;border-top:1px dashed #a9a59b;padding-top:12px}
+.card dt{color:#5b5f62;font-weight:600}
+.card dd{margin:0;font-weight:500}
+.card .sig{margin-top:auto;padding-top:14px;font:400 22px/1 "Pacifico";color:#2d3236;transform:rotate(-3deg);transform-origin:left}
+
+/* reviews: pit boards on the pit wall */
+.rev{background:#0b0c0d;padding-bottom:0}
+.boards{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;align-items:end}
+.board{position:relative;padding-bottom:92px}
+.board:nth-child(2){margin-top:30px}.board:nth-child(3){margin-top:10px}.board:nth-child(4){margin-top:44px}
+.board .pane{background:#121416;border:6px solid #2c3135;border-radius:4px;padding:20px 20px 22px;box-shadow:0 24px 40px rgba(0,0,0,.55);position:relative}
+.board .pane::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 46px,rgba(255,255,255,.035) 46px 48px);pointer-events:none}
+.board .stars{margin:0 0 10px;font-size:19px;letter-spacing:4px;color:#e9c46a}
+.board .stars span{color:#3a3f44}
+.board .big{font:400 34px/1.02 "Russo One";text-transform:uppercase;color:var(--w);letter-spacing:.02em}
+.board .big em{font-style:normal;color:var(--bl)}
+.board blockquote{margin:0}
+.board p{font-size:15px;color:#c3c9cd;margin:14px 0 16px;line-height:1.55}
+.board .who{font:600 12.5px/1.3 "Commissioner";letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.board .who b{color:var(--w)}
+.board::after{content:"";position:absolute;left:50%;bottom:0;width:10px;height:92px;transform:translateX(-50%);background:linear-gradient(90deg,#4b5257,#c9ced2,#5a6166)}
+.pitwall{display:block;width:100%;height:26px;margin-top:-26px;position:relative;background:repeating-linear-gradient(90deg,#f1efe9 0 44px,#1f7396 44px 88px);box-shadow:0 -8px 0 #24282c}
+
+/* booking: quilted leather seat */
+.book{background:#0b0c0d;padding:96px 0 20px}
+.seat{border-radius:26px 26px 14px 14px;padding:56px 56px 60px;position:relative;
+  background:
+   radial-gradient(ellipse 70% 40% at 50% 0%,rgba(255,220,190,.10),transparent 70%),
+   repeating-linear-gradient(180deg,rgba(0,0,0,.0) 0 30px,rgba(0,0,0,.35) 30px 31px,rgba(255,210,170,.07) 31px 32px,rgba(0,0,0,0) 32px 64px),
+   linear-gradient(180deg,#46281b,#2d1910);
+  box-shadow:inset 0 0 0 10px #1e110b,inset 0 0 0 11px #5d3a26,0 40px 80px rgba(0,0,0,.6)}
+.seat::before{content:"";position:absolute;inset:20px;border:1.5px dashed rgba(232,200,170,.35);border-radius:18px 18px 8px 8px;pointer-events:none}
+.seat .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;position:relative}
+.seat h2{font-size:clamp(36px,4.4vw,58px);text-transform:uppercase;margin:16px 0 18px}
+.seat .intro p{color:#e3d6cb;margin:0 0 14px}
+.seat .intro .kick{color:#e8c9a8}
+.seat .ph-line{margin-top:28px;font:400 26px/1 "Russo One";letter-spacing:.03em}
+.seat .ph-line a{text-decoration:none;border-bottom:2px solid var(--bl)}
+.seat .ph-line small{display:block;font:600 12px/1.4 "Commissioner";letter-spacing:.16em;text-transform:uppercase;color:#cdb9a7;margin-bottom:8px}
+.form{background:#0d0f11;border-radius:10px;padding:30px 30px 28px;box-shadow:0 0 0 1px #2a2f33,0 0 0 6px #15181a,0 0 0 7px #7d858b,0 30px 60px rgba(0,0,0,.6)}
+.fld{border:0;margin:0 0 22px;padding:0;min-width:0}
+.fld legend,.fld>label{display:block;font:400 14px/1 "Russo One";letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px;padding:0}
+.fld legend span,.fld>label span{color:var(--bl);margin-right:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:8px 14px;border-radius:4px;background:#191c1f;box-shadow:inset 0 0 0 1px #343a3f;font:500 14.5px/1.2 "Commissioner";color:#dde1e4;transition:background .15s}
+.chip span em{font-style:normal;color:var(--bl);font-weight:700}
+.chip input:hover+span{box-shadow:inset 0 0 0 1px #6d767c}
+.chip input:checked+span{background:var(--w);color:var(--k);box-shadow:inset 4px 0 0 var(--b)}
+.chip input:checked+span em{color:var(--b)}
+.chip input:focus-visible+span{outline:2px solid var(--bl);outline-offset:2px}
+.chip input:disabled+span{opacity:.32;text-decoration:line-through;cursor:not-allowed}
+.chip input:disabled{cursor:not-allowed}
+.days .chip span{flex-direction:column;gap:2px;min-width:58px;padding:8px 6px;text-align:center;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.days .chip.off span{font-size:9.5px;letter-spacing:.02em;text-transform:none;max-width:66px;line-height:1.1;background:#141619;box-shadow:inset 0 0 0 1px #2a2f33}
+.days .chip.off input:disabled+span{opacity:.62;text-decoration:none}
+.days .chip.off span b{text-decoration:line-through;color:#8d959b}
+.days .chip span b{font:400 20px/1 "Russo One";letter-spacing:0}
+.times .chip span{font-variant-numeric:tabular-nums;min-width:68px;justify-content:center}
+.times-note{color:var(--mut);font-size:14.5px;margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.inp{width:100%;min-height:48px;padding:12px 14px;border-radius:4px;border:0;background:#191c1f;box-shadow:inset 0 0 0 1px #343a3f;color:var(--w);font:500 16px/1.2 "Commissioner"}
+.inp:focus{outline:none;box-shadow:inset 0 0 0 2px var(--bl)}
+.err{display:none;margin-top:9px;font:600 13.5px/1.3 "Commissioner";color:#ffb4a3}
+.err::before{content:"▲ ";font-size:10px}
+.fld.bad .err{display:block}
+.fld.bad .inp{box-shadow:inset 0 0 0 2px #e0785f}
+.fld.bad .chips{padding:6px;margin:-6px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(224,120,95,.6)}
+.form .go{width:100%;justify-content:center;min-height:56px;font-size:16px;margin-top:6px}
+.small{font-size:13px;color:var(--mut);margin:12px 0 0;text-align:center}
+.ticket{display:none}
+.form.ok .steps{display:none}
+.form.ok .ticket{display:block}
+.ticket{background:var(--w);color:var(--k);border-radius:8px;overflow:hidden;position:relative}
+.ticket .checker{height:16px;background-size:16px 16px}
+.ticket .tb{padding:24px 26px 26px}
+.ticket h3{font-size:30px;text-transform:uppercase}
+.ticket .sub{font:600 12px/1.4 "Commissioner";letter-spacing:.16em;text-transform:uppercase;color:#5b5f62;margin:6px 0 16px}
+.ticket dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:7px 16px;font-size:15px}
+.ticket dt{color:#5b5f62;font-weight:600}
+.ticket dd{margin:0;font-weight:600}
+.ticket .start{width:120px;height:120px;border-radius:50%;background:var(--k);color:var(--w);display:grid;place-items:center;text-align:center;box-shadow:0 0 0 5px var(--w),0 0 0 8px var(--b)}
+.ticket .start small{display:block;font:700 9px/1 "Commissioner";letter-spacing:.2em;text-transform:uppercase;color:#9aa1a6}
+.ticket .start b{display:block;font:400 44px/1 "Russo One";margin-top:4px}
+.ticket .foot{border-top:2px dashed #b7b2a7;padding:14px 26px 18px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:14px;color:#3b4044}
+.ticket .again{background:none;border:0;cursor:pointer;font:400 13px/1 "Russo One";letter-spacing:.08em;text-transform:uppercase;color:var(--b);padding:10px 0;text-decoration:underline;text-underline-offset:4px}
+
+/* hours + contacts */
+.info{background:#0e1012;padding-bottom:48px}
+.info .grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:48px;align-items:start}
+.odo{background:linear-gradient(180deg,#1b1e21,#111315);border-radius:14px;padding:30px 30px 26px;box-shadow:0 0 0 2px #2d3236,0 0 0 8px #0b0c0d,0 0 0 10px #8d959b,0 30px 60px rgba(0,0,0,.6)}
+.odo h2{font-size:clamp(30px,3.4vw,44px);text-transform:uppercase;margin:12px 0 22px}
+.odo ul{list-style:none;margin:0;padding:0}
+.odo li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 12px;border-radius:4px}
+.odo li .d{font:600 14px/1.2 "Commissioner";letter-spacing:.12em;text-transform:uppercase;color:#c3c9cd}
+.odo li .ds{display:flex;gap:3px;align-items:center}
+.odo li .ds i{font:400 18px/1 "Russo One";font-style:normal;width:22px;height:32px;display:grid;place-items:center;border-radius:2px;color:var(--w);
+  background:linear-gradient(180deg,#050506,#202326 48%,#050506 52%,#1b1e21)}
+.odo li .ds i.c{width:10px;background:none;color:#7d858b}
+.odo li .ds i.wide{width:auto;padding:0 12px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#9aa1a6}
+.odo li.today{background:rgba(31,115,150,.22);box-shadow:inset 4px 0 0 var(--b)}
+.odo li.today .d{color:#fff}
+.odo .hol{margin:14px 0 0;font-size:14px;color:var(--mut)}
+.odo .now{margin-top:18px;display:flex;align-items:center;gap:10px;font:600 14px/1.3 "Commissioner";color:#d6dadd}
+.odo .now::before{content:"";width:10px;height:10px;border-radius:50%;background:#6bd18b;box-shadow:0 0 10px #6bd18b}
+.odo .now.closed::before{background:#7d858b;box-shadow:none}
+.mirror{display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center}
+.mirror{margin-top:40px}
+.mirror .glass{width:270px;height:270px;border-radius:50%;overflow:hidden;position:relative;
+  box-shadow:0 0 0 10px #c9ced2,0 0 0 12px #5d656b,0 0 0 18px #2a2f33,0 30px 60px rgba(0,0,0,.6);background:linear-gradient(135deg,#2a3035,#101214)}
+.mirror .glass iframe{position:absolute;inset:-20%;width:140%;height:140%;border:0;filter:grayscale(1) invert(.92) contrast(.9) brightness(.95)}
+.mirror .glass::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.18),transparent 40%);pointer-events:none}
+.mirror .stem{grid-column:1;width:22px;height:60px;margin:-30px auto 0;background:linear-gradient(90deg,#5d656b,#e2e6e8,#5d656b);border-radius:0 0 6px 6px}
+.addr h3{font-size:24px;text-transform:uppercase;margin:0 0 14px}
+.addr p{margin:0 0 10px;color:#c3c9cd}
+.addr a{color:var(--w);text-decoration:none;border-bottom:1px solid var(--bl)}
+.addr .big{font:400 24px/1.2 "Russo One";color:var(--w)}
+
+/* sign-off: roller shutter half down */
+.shut{position:relative;background:#0e1012;padding-top:0}
+.door{position:relative;height:430px;overflow:hidden;border-top:14px solid #24282c;
+  background:radial-gradient(ellipse 50% 70% at 50% 100%,rgba(255,226,190,.28),transparent 70%),#140f0b}
+.door .inside{position:absolute;left:0;right:0;bottom:14px;height:34%;display:flex;align-items:flex-end;justify-content:center;gap:60px}
+.door .inside .chair{width:104px;height:104px;opacity:.9}
+.roll{position:absolute;left:0;right:0;top:0;height:58%;
+  background:repeating-linear-gradient(180deg,#3c4247 0,#a7aeb3 6px,#5f676c 12px,#2a2f33 16px,#2a2f33 18px);box-shadow:0 10px 24px rgba(0,0,0,.7)}
+.roll .slats{position:absolute;inset:0;width:100%;height:100%}
+.roll::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:linear-gradient(180deg,#9aa1a6,#3b4044)}
+.roll .paint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:min(900px,90%)}
+.roll .paint b{display:block;font:400 clamp(30px,5vw,64px)/1 "Russo One";text-transform:uppercase;color:#f1efe9;text-shadow:0 2px 0 rgba(0,0,0,.5);letter-spacing:.02em}
+.roll .paint span{display:block;font:400 clamp(22px,3vw,34px)/1.4 "Pacifico";color:#0b0c0d;margin-top:8px;text-shadow:0 1px 0 rgba(255,255,255,.3)}
+.roll .handle{position:absolute;left:50%;bottom:16px;width:90px;height:10px;transform:translateX(-50%);border-radius:5px;background:linear-gradient(180deg,#e2e6e8,#5d656b)}
+.door .stand{position:absolute;top:calc(58% + 18px);left:50%;transform:translateX(-50%);font:600 12px/1.4 "Commissioner";letter-spacing:.2em;text-transform:uppercase;color:#e8c9a8;text-align:center;width:90%}
+.foot{padding:30px 0 40px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--mut);font-size:14px}
+.foot a{color:#d6dadd;text-decoration:none}
+.foot nav{display:flex;gap:22px;flex-wrap:wrap}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media(max-width:1100px){
+  .nav a:not(.btn){display:none}
+  .lic{grid-template-columns:repeat(2,1fr)}
+  .boards{grid-template-columns:repeat(2,1fr)}
+  .board:nth-child(n){margin-top:0}
+  .rev{background:#0b0c0d}
+}
+@media(max-width:900px){
+  :root{--wrap:calc(100% - 110px)}
+  .svc .grid,.about .grid,.seat .grid,.info .grid{grid-template-columns:1fr}
+  .svc aside .ph{height:320px}
+  .about .ph{height:380px}
+  .sec-h{flex-direction:column;align-items:flex-start;gap:14px}
+}
+@media(max-width:700px){
+  :root{--stripe-x:4px;--wrap:calc(100% - 48px)}
+  body{font-size:16px}
+  .wrap{margin:0 18px 0 30px;width:auto}
+  .spine{width:16px;background:linear-gradient(90deg,var(--w) 0 2px,transparent 2px 4px,var(--b) 4px 12px,transparent 12px 14px,var(--w) 14px 16px)}
+  .rnd{left:1px;width:22px;height:22px;font-size:9px;box-shadow:0 0 0 2px var(--k)}
+  .rnd em{left:40px;font-size:9.5px;letter-spacing:.18em}
+  .rnd em::after{width:30px}
+  .stage .hint{display:none}
+  .top .in{height:62px;padding:0 10px 0 30px}
+  .badge .tank{height:40px;padding:0 15px 3px}
+  .badge .tank span{font-size:19px}
+  .badge .tag{display:none}
+  .nav .btn{display:none}
+  .burger{display:block}
+  .call{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;margin-left:auto;border-radius:4px;background:var(--w);color:var(--k);text-decoration:none;font:400 13px/1 "Russo One";letter-spacing:.04em;box-shadow:inset 3px 0 0 var(--b)}
+  .top .in{gap:8px}
+  body.menu-open .nav{display:flex}
+  .nav{display:none;position:fixed;top:62px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:rgba(11,12,13,.98);padding:10px 18px 20px 30px;border-bottom:1px solid #2a2f33}
+  body.menu-open .nav a:not(.btn){display:block;padding:15px 0;border-bottom:1px solid #1f2327;font-size:14px}
+  body.menu-open .nav .btn{display:inline-flex;margin-top:16px;align-self:flex-start}
+  body.menu-open .burger i:nth-child(1){top:23px;transform:rotate(45deg)}
+  body.menu-open .burger i:nth-child(2){opacity:0}
+  body.menu-open .burger i:nth-child(3){top:23px;right:12px;transform:rotate(-45deg)}
+
+  .hero{height:auto;min-height:0;max-height:none;padding:92px 0 0}
+  .hero .lamp,.wallsign{display:none}
+  .hero-copy{position:relative;left:auto;top:auto;width:auto;margin:0 18px 0 30px}
+  .hero h1{font-size:clamp(34px,9.9vw,46px);margin-top:14px}
+  .hero .lead{font-size:16px;margin-top:16px}
+  .plate{display:none;right:18px;top:auto;bottom:118px;width:96px;height:72px;box-shadow:0 0 0 3px #1a1d20,0 0 0 5px #8d959b,0 10px 20px rgba(0,0,0,.6)}
+  .plate b{font-size:38px}
+  .plate small{font-size:7px;letter-spacing:.14em;margin-top:2px}
+  .plate::before,.plate::after{width:6px;height:6px;left:6px}
+  .plate::after{left:auto;right:6px}
+  .kick{font-size:11.5px;letter-spacing:.16em}
+  .stage{position:relative;left:auto;right:auto;top:auto;bottom:auto;height:300px;margin:-34px 0 -20px}
+  .stage .fb{left:2%;right:2%;top:14%;bottom:8%;width:96%;height:78%}
+  .stage .hint{right:18px;bottom:20px;font-size:10px}
+  .bench{height:236px}
+  .tach{position:relative;right:auto;top:auto;flex-direction:row;margin:0 18px 0 30px;padding:0 0 30px;gap:14px}
+  .tach svg{width:120px;height:120px}
+  .tach .read{text-align:left}
+  .hero .ctas{margin-top:22px}
+  .hero .ctas .btn{flex:1 1 auto;justify-content:center}
+
+  .sec{padding:60px 0 52px}
+  .sec-h{margin-bottom:32px}
+  .tower .head{grid-template-columns:44px 1fr 74px;padding:12px 12px 10px 10px}
+  .tower .head .c-lap{display:none}
+  .tower li{grid-template-columns:44px 1fr 62px;padding:0 12px 0 10px;min-height:64px}
+  .tower .pos{width:32px;height:32px;font-size:14px}
+  .tower .lap{grid-column:2;grid-row:2;font-size:13px;margin:-8px 0 12px}
+  .tower .nm{padding:12px 8px 10px 0;font-size:16px}
+  .tower .pr{grid-column:3;grid-row:1/3;font-size:19px}
+  .svc aside .ph{height:240px}
+  .about .ph{height:300px}
+  .gauges{gap:8px;justify-content:space-between}
+  .gauge{width:31%}
+  .gauge svg{width:100%;height:auto}
+  .gauge b{font-size:21px;margin-top:-28px}
+  .gauge span{font-size:10px;letter-spacing:.08em}
+  .pit{grid-template-columns:1fr 1fr;gap:10px}
+  .pit figure:nth-child(n){grid-column:span 1;height:210px}
+  .pit figure:nth-child(1),.pit figure:nth-child(6){grid-column:span 2;height:230px}
+  .pit figcaption b{padding:8px 9px;font-size:12px}
+  .pit figcaption span{padding:7px 9px;font-size:11px}
+  .lic{grid-template-columns:1fr;gap:18px}
+  .card{display:grid;grid-template-columns:132px 1fr;grid-template-rows:auto 1fr}
+  .card .bar{grid-column:1/3}
+  .card .ph{height:auto;min-height:220px}
+  .card .num{width:52px;height:52px;font-size:22px;top:auto;bottom:10px;right:auto;left:10px;box-shadow:0 0 0 3px var(--k)}
+  .card .body{padding:14px 14px 16px}
+  .card h3{font-size:22px}
+  .card dl{font-size:13px;gap:4px 10px}
+  .card .sig{font-size:18px}
+  .boards{grid-template-columns:1fr;gap:18px}
+  .board{padding-bottom:0}
+  .board::after{display:none}
+  .board .big{font-size:28px}
+  .pitwall{height:30px;margin-top:40px;background-size:auto}
+  .book{padding:56px 0 10px}
+  .seat{margin:0 8px 0 20px;padding:34px 16px 22px;border-radius:20px 20px 10px 10px}
+  .seat::before{inset:10px}
+  .seat .wrap{margin:0;width:auto}
+  .form{padding:22px 14px 20px}
+  .two{grid-template-columns:1fr;gap:0}
+  .days .chip span{min-width:52px}
+  .times .chip span{min-width:62px;padding:8px 10px}
+  .ticket .tb{grid-template-columns:1fr;padding:20px 18px}
+  .ticket .start{width:96px;height:96px;order:-1}
+  .ticket .start b{font-size:34px}
+  .ticket .foot{padding:12px 18px 16px}
+  .odo{padding:22px 14px 18px}
+  .odo li{padding:8px 6px}
+  .odo li .d{font-size:12px;letter-spacing:.06em}
+  .odo li .ds i{width:18px;height:28px;font-size:15px}
+  .odo li .ds i.c{width:7px}
+  .mirror{grid-template-columns:1fr;justify-items:center;gap:30px}
+  .mirror .glass{width:250px;height:250px}
+  .addr{justify-self:stretch}
+  .door{height:360px}
+  .door .inside{gap:10px}
+  .door .inside .chair{width:70px;height:70px}
+  .roll .paint b{font-size:30px}
+  .roll .paint span{font-size:22px}
+  .foot{flex-direction:column;gap:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .tach .needle,.hero.revving .tach .needle{transition:none;animation:none}
+  .hero.revving .fb .cut{animation:none}
+  .pit figure img{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="spine" aria-hidden="true"></div>
+
+<header class="top" id="top">
+  <div class="in">
+    <a class="badge" href="#начало" aria-label="Обороти — към началото">
+      <span class="tank"><span>Обороти</span></span>
+      <span class="tag">Бръснарски гараж<br>София</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Основна навигация">
+      <a href="#ceni">Цени</a>
+      <a href="#garazh">За нас</a>
+      <a href="#galeria">Галерия</a>
+      <a href="#ekip">Екипът</a>
+      <a href="#otzivi">Отзиви</a>
+      <a href="#kontakti">Контакти</a>
+      <a class="btn" href="#chas">Запази час</a>
+    </nav>
+    <a class="call" href="tel:+359888000000">Обади се</a>
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="начало">
+<section class="hero" id="hero" aria-labelledby="h1">
+  <div class="lamp" aria-hidden="true"></div>
+  <div class="bench" aria-hidden="true"><div class="oil"></div></div>
+
+  <div class="hero-copy">
+    <p class="kick">Бръснарски гараж · София · от 2011</p>
+    <h1 id="h1"><span class="ln">Подстригване</span><span class="ln">на <em class="ital">пълни</em></span><span class="ln">обороти.</span></h1>
+    <p class="lead">Мъжка бръснарница в бивша мотоработилница. Fade, класическо подстригване, брада и бръснене с гореща кърпа — точно и без бързане.</p>
+    <div class="ctas">
+      <a class="btn" href="#chas">Запази час</a>
+      <a class="btn ghost" href="#ceni">Виж цените</a>
+    </div>
+  </div>
+
+  <div class="plate" aria-hidden="true"><div><b>12</b><small>ул. „Примерна“</small></div></div>
+
+  <div class="stage" id="stage" aria-label="Хромирана професионална машинка за подстригване" role="img">
+    <picture><source media="(max-width:600px)" srcset="poster-m.webp" width="750" height="375"><img data-poster src="poster.webp" width="1632" height="816" alt="" fetchpriority="high" onerror="this.closest('.stage').classList.add('no-poster')"></picture>
+    <svg class="fb" viewBox="0 0 900 360" aria-hidden="true">
+      <defs>
+        <linearGradient id="ctop" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9aa2a7"/><stop offset=".25" stop-color="#eef1f3"/><stop offset=".5" stop-color="#7d858b"/><stop offset=".75" stop-color="#d9dee1"/><stop offset="1" stop-color="#5d656b"/></linearGradient>
+        <linearGradient id="cside" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f7"/><stop offset=".25" stop-color="#8d959b"/><stop offset=".5" stop-color="#2a2f33"/><stop offset=".8" stop-color="#5d656b"/><stop offset="1" stop-color="#1a1d20"/></linearGradient>
+        <linearGradient id="blk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2f33"/><stop offset=".3" stop-color="#0d0f11"/><stop offset="1" stop-color="#050506"/></linearGradient>
+        <linearGradient id="stl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef1f3"/><stop offset=".5" stop-color="#a7aeb3"/><stop offset="1" stop-color="#6d757a"/></linearGradient>
+        <linearGradient id="rib" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2e6e8"/><stop offset="1" stop-color="#6d757a"/></linearGradient>
+        <pattern id="br" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#15181a"/><path d="M0 10L10 0M-2 2L2 -2M8 12L12 8" stroke="#6d767c" stroke-width="2"/></pattern>
+        <radialGradient id="sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".75"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+        <clipPath id="lowclip"><rect x="0" y="224" width="900" height="60"/></clipPath>
+      </defs>
+      <ellipse cx="460" cy="262" rx="380" ry="30" fill="url(#sh)"/>
+      <path d="M830 168c40 4 56 30 50 62s-40 46-110 50-180 4-240 22" fill="none" stroke="url(#br)" stroke-width="13" stroke-linecap="round"/>
+      <path d="M808 150h16c10 0 14 8 14 18s-4 18-14 18h-16z" fill="#141517"/>
+      <path id="side" d="M150 176V226Q150 250 176 250H400C560 250 660 234 760 234C798 234 814 212 814 160L812 155C812 170 800 186 760 186C660 186 560 200 400 200H170Q150 200 150 180Z" fill="url(#cside)"/>
+      <path d="M150 176V226Q150 250 176 250H400C560 250 660 234 760 234C798 234 814 212 814 160L812 155C812 170 800 186 760 186C660 186 560 200 400 200H170Q150 200 150 180Z" fill="url(#blk)" clip-path="url(#lowclip)"/>
+      <path d="M151 224H400C560 224 660 212 760 212C790 212 806 204 812 192" fill="none" stroke="#c4cacd" stroke-width="1.6"/>
+      <path d="M170 110H400C560 110 660 124 760 124C800 124 812 140 812 155C812 170 800 186 760 186C660 186 560 200 400 200H170Q150 200 150 180V130Q150 110 170 110Z" fill="url(#ctop)"/>
+      <path d="M172 114H400C560 114 660 127 758 127" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2"/>
+      <path d="M190 148H570V162H190Z" fill="#1f7396"/>
+      <path d="M190 143H570M190 167H570" stroke="#f1efe9" stroke-width="2.4"/>
+      <rect x="592" y="134" width="170" height="44" rx="8" fill="#0d0f11"/>
+      <rect x="602" y="139.0" width="150" height="3.4" rx="1.7" fill="url(#rib)"/><rect x="602" y="145.6" width="150" height="3.4" rx="1.7" fill="url(#rib)"/><rect x="602" y="152.2" width="150" height="3.4" rx="1.7" fill="url(#rib)"/><rect x="602" y="158.8" width="150" height="3.4" rx="1.7" fill="url(#rib)"/><rect x="602" y="165.4" width="150" height="3.4" rx="1.7" fill="url(#rib)"/><rect x="602" y="172.0" width="150" height="3.4" rx="1.7" fill="url(#rib)"/>
+      <rect x="560" y="226" width="150" height="14" rx="4" fill="#3a3f44"/>
+      <circle cx="214" cy="221" r="10" fill="url(#ctop)" stroke="#5d656b"/>
+      <path d="M210 216L296 202V214L214 228Z" fill="url(#ctop)" stroke="#5d656b"/>
+      <rect x="292" y="194" width="58" height="26" rx="6" fill="url(#ctop)" stroke="#5d656b"/>
+      <path d="M306 199v16M316 199v16M326 199v16M336 199v16" stroke="#3b4146" stroke-width="3"/>
+      <path d="M152 118H128V214H152Z" fill="#0d0f11"/>
+      <path d="M134 104L90 102V216L134 214Z" fill="url(#stl)"/>
+      <path d="M91 103.0H72Q70 104.6 72 106.2H91ZM91 108.2H72Q70 109.8 72 111.4H91ZM91 113.4H72Q70 115.0 72 116.6H91ZM91 118.5H72Q70 120.1 72 121.7H91ZM91 123.7H72Q70 125.3 72 126.9H91ZM91 128.9H72Q70 130.5 72 132.1H91ZM91 134.1H72Q70 135.7 72 137.3H91ZM91 139.3H72Q70 140.9 72 142.5H91ZM91 144.4H72Q70 146.0 72 147.6H91ZM91 149.6H72Q70 151.2 72 152.8H91ZM91 154.8H72Q70 156.4 72 158.0H91ZM91 160.0H72Q70 161.6 72 163.2H91ZM91 165.2H72Q70 166.8 72 168.4H91ZM91 170.4H72Q70 172.0 72 173.6H91ZM91 175.5H72Q70 177.1 72 178.7H91ZM91 180.7H72Q70 182.3 72 183.9H91ZM91 185.9H72Q70 187.5 72 189.1H91ZM91 191.1H72Q70 192.7 72 194.3H91ZM91 196.3H72Q70 197.9 72 199.5H91ZM91 201.4H72Q70 203.0 72 204.6H91ZM91 206.6H72Q70 208.2 72 209.8H91ZM91 211.8H72Q70 213.4 72 215.0H91Z" fill="url(#stl)"/>
+      <g class="cut">
+        <path d="M134 114L104 113V204L134 203Z" fill="#c9c5bd" stroke="#6d757a" stroke-width="1.2"/>
+        <path d="M105 115.1H92Q90 116.8 92 118.5H105ZM105 120.6H92Q90 122.3 92 124.0H105ZM105 126.2H92Q90 127.9 92 129.6H105ZM105 131.8H92Q90 133.5 92 135.2H105ZM105 137.3H92Q90 139.0 92 140.7H105ZM105 142.9H92Q90 144.6 92 146.3H105ZM105 148.5H92Q90 150.2 92 151.9H105ZM105 154.0H92Q90 155.7 92 157.4H105ZM105 159.6H92Q90 161.3 92 163.0H105ZM105 165.1H92Q90 166.8 92 168.5H105ZM105 170.7H92Q90 172.4 92 174.1H105ZM105 176.3H92Q90 178.0 92 179.7H105ZM105 181.8H92Q90 183.5 92 185.2H105ZM105 187.4H92Q90 189.1 92 190.8H105ZM105 193.0H92Q90 194.7 92 196.4H105ZM105 198.5H92Q90 200.2 92 201.9H105Z" fill="#c9c5bd"/>
+        <rect x="114" y="146" width="18" height="26" rx="4" fill="#e6e2da" stroke="#6d757a"/>
+      </g>
+    </svg>
+    <p class="hint" aria-hidden="true"><b>Посочете машинката</b>и тя ще се включи</p>
+  </div>
+
+  <div class="tach" aria-hidden="true">
+    <svg viewBox="0 0 200 200">
+      <defs>
+        <radialGradient id="tf" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#1c2023"/><stop offset="1" stop-color="#060707"/></radialGradient>
+        <linearGradient id="bz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f7"/><stop offset=".45" stop-color="#6d757a"/><stop offset=".7" stop-color="#d9dee1"/><stop offset="1" stop-color="#3b4146"/></linearGradient>
+      </defs>
+      <circle cx="100" cy="100" r="98" fill="url(#bz)"/>
+      <circle cx="100" cy="100" r="88" fill="url(#tf)"/>
+      <path id="redline" d="M164.2 135.7A72 72 0 0 0 171.6 91" fill="none" stroke="#1f7396" stroke-width="10"/>
+      <g id="ticks" stroke="#f1efe9"></g>
+      <g id="nums" fill="#f1efe9" font-family="Russo One" font-size="13" text-anchor="middle"></g>
+      <text x="100" y="132" fill="#8d959b" font-family="Commissioner" font-weight="700" font-size="8" letter-spacing="1.5" text-anchor="middle">ОБ/МИН ×1000</text>
+      <text x="100" y="62" fill="#f1efe9" font-family="Pacifico" font-size="13" text-anchor="middle">Обороти</text>
+      <g class="needle"><path d="M100 100 L100 24" stroke="#f1efe9" stroke-width="3" stroke-linecap="round"/><path d="M100 100 L100 116" stroke="#f1efe9" stroke-width="5" stroke-linecap="round"/></g>
+      <circle cx="100" cy="100" r="9" fill="url(#bz)"/>
+    </svg>
+    <p class="read">Днес<b id="heroHours">10:00–20:00</b></p>
+  </div>
+  <div class="checker" aria-hidden="true"></div>
+</section>
+
+<section class="sec svc" id="ceni" aria-labelledby="ceni-h">
+  <span class="rnd" style="top:22px" aria-hidden="true"><span>01</span></span>
+  <div class="wrap">
+    <div class="sec-h reveal">
+      <div><p class="kick">Ценоразпис</p><h2 id="ceni-h">Услуги<br>и цени</h2></div>
+      <p>Посоченото време е колко стоите в креслото. Цените са крайни — измиването и оформянето с продукт са включени.</p>
+    </div>
+    <div class="grid">
+      <div class="tower reveal" role="table" aria-label="Услуги и цени">
+        <div class="head" role="row"><span class="t" role="columnheader">Поз.</span><span role="columnheader">Услуга</span><span class="c-lap" role="columnheader">Време</span><span role="columnheader" style="text-align:right">Цена</span></div>
+        <ol>
+          <li role="row"><span class="pos" role="cell">1</span><span class="nm" role="cell">Skin Fade<small>преход от кожа, контур с бръснач</small></span><span class="lap" role="cell">45 мин</span><span class="pr" role="cell">26 €</span></li>
+          <li role="row"><span class="pos" role="cell">2</span><span class="nm" role="cell">Класическо подстригване<small>ножица и машинка, измиване</small></span><span class="lap" role="cell">35 мин</span><span class="pr" role="cell">22 €</span></li>
+          <li role="row"><span class="pos" role="cell">3</span><span class="nm" role="cell">„Пълен сервиз“: коса и брада<small>подстригване, брада, гореща кърпа</small></span><span class="lap" role="cell">70 мин</span><span class="pr" role="cell">38 €</span></li>
+          <li role="row"><span class="pos" role="cell">4</span><span class="nm" role="cell">Бръснене с гореща кърпа<small>бръснач, пара, балсам след бръснене</small></span><span class="lap" role="cell">40 мин</span><span class="pr" role="cell">28 €</span></li>
+          <li role="row"><span class="pos" role="cell">5</span><span class="nm" role="cell">Оформяне на брада<small>машинка, ножица и контур</small></span><span class="lap" role="cell">25 мин</span><span class="pr" role="cell">16 €</span></li>
+          <li role="row"><span class="pos" role="cell">6</span><span class="nm" role="cell">Машинка на една дължина<small>бързо и чисто, с изчистен врат</small></span><span class="lap" role="cell">20 мин</span><span class="pr" role="cell">15 €</span></li>
+          <li role="row"><span class="pos" role="cell">7</span><span class="nm" role="cell">Момчешко подстригване<small>до 12 години</small></span><span class="lap" role="cell">25 мин</span><span class="pr" role="cell">15 €</span></li>
+          <li role="row"><span class="pos" role="cell">8</span><span class="nm" role="cell">Оформяне на врат и контур<small>между две подстригвания</small></span><span class="lap" role="cell">15 мин</span><span class="pr" role="cell">10 €</span></li>
+        </ol>
+      </div>
+      <aside class="reveal">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1599351431613-18ef1fdd27e1?w=900&q=75&auto=format&fit=crop" alt="Машинки, тримери и приставки, подредени на плота" loading="lazy" onerror="this.remove()"></div>
+        <p class="note"><b>Кафето е от нас.</b> Докато чакате реда си, ще ви направим еспресо — машината на бара работи до затваряне.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec about" id="garazh" aria-labelledby="garazh-h">
+  <span class="rnd" style="top:-15px" aria-hidden="true"><span>02</span></span>
+  <div class="wrap grid">
+    <div class="ph reveal"><img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1000&q=75&auto=format&fit=crop" alt="Залата на гаража: тухлени стени и редица стари бръснарски кресла" loading="lazy" onerror="this.remove()"><span class="cap">Залата на „Примерна“ 12</span></div>
+    <div class="txt reveal">
+      <p class="kick">Бръснарницата</p>
+      <h2 id="garazh-h">За нас</h2>
+      <p>Отворихме през 2011 г. в бивша мотоработилница на „Примерна“ 12. Запазихме високия таван, стената с инструментите и широката врата, а вътре сложихме четири хидравлични бръснарски кресла.</p>
+      <p>Работим спокойно и точно: първо питаме какво искате, после подстригваме. Машинките се почистват и дезинфекцират след всеки клиент, ножчетата за бръснача са за еднократна употреба, а линията на фейда проверяваме под лампата.</p>
+      <div class="gauges">
+        <div class="gauge"><svg viewBox="0 0 150 110" aria-hidden="true"><path d="M20 95A60 60 0 1 1 130 95" fill="none" stroke="#24282c" stroke-width="10"/><path d="M20 95A60 60 0 1 1 130 95" fill="none" stroke="#62b3d3" stroke-width="10" pathLength="100" stroke-dasharray="60 100"/></svg><b>15</b><span>години на адреса</span></div>
+        <div class="gauge"><svg viewBox="0 0 150 110" aria-hidden="true"><path d="M20 95A60 60 0 1 1 130 95" fill="none" stroke="#24282c" stroke-width="10"/><path d="M20 95A60 60 0 1 1 130 95" fill="none" stroke="#f1efe9" stroke-width="10" pathLength="100" stroke-dasharray="40 100"/></svg><b>4</b><span>бръснарски кресла</span></div>
+        <div class="gauge"><svg viewBox="0 0 150 110" aria-hidden="true"><path d="M20 95A60 60 0 1 1 130 95" fill="none" stroke="#24282c" stroke-width="10"/><path d="M20 95A60 60 0 1 1 130 95" fill="none" stroke="#62b3d3" stroke-width="10" pathLength="100" stroke-dasharray="40 100"/></svg><b>4</b><span>бръснари в екипа</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec gal" id="galeria" aria-labelledby="gal-h">
+  <span class="rnd" style="top:-15px" aria-hidden="true"><span>03</span></span>
+  <div class="wrap">
+    <div class="sec-h reveal">
+      <div><p class="kick">От креслата</p><h2 id="gal-h">Галерия</h2></div>
+      <p>Кадри от работата ни: фейдове, бради, бръснене с бръснач и креслото, в което ще седнете.</p>
+    </div>
+    <div class="pit">
+      <figure class="reveal"><div class="ph"><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=900&q=75&auto=format&fit=crop" alt="Бръснар оформя контура на косата с бръснач" loading="lazy" onerror="this.remove()"></div><figcaption><b>01</b><span>Контур с бръснач</span></figcaption></figure>
+      <figure class="reveal"><div class="ph"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=800&q=75&auto=format&fit=crop" alt="Машинки, гребен, ножица и кутии помада върху тъмно дърво" loading="lazy" onerror="this.remove()"></div><figcaption><b>02</b><span>Инструментите</span></figcaption></figure>
+      <figure class="reveal"><div class="ph"><img src="https://images.unsplash.com/photo-1512690459411-b9245aed614b?w=600&q=75&auto=format&fit=crop" alt="Старо кожено бръснарско кресло на тъмен фон" loading="lazy" onerror="this.remove()"></div><figcaption><b>03</b><span>Креслото</span></figcaption></figure>
+      <figure class="reveal"><div class="ph"><img src="https://images.unsplash.com/photo-1532710093739-9470acff878f?w=600&q=75&auto=format&fit=crop" alt="Брада, покрита с пяна от четка за бръснене" loading="lazy" onerror="this.remove()"></div><figcaption><b>04</b><span>Пяна за бръснене</span></figcaption></figure>
+      <figure class="reveal"><div class="ph"><img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=800&q=75&auto=format&fit=crop" alt="Ръцете на бръснаря работят по текстурирана прическа" loading="lazy" onerror="this.remove()"></div><figcaption><b>05</b><span>Текстура отгоре</span></figcaption></figure>
+      <figure class="reveal"><div class="ph"><img src="https://images.unsplash.com/photo-1622287162716-f311baa1a2b8?w=900&q=75&auto=format&fit=crop" alt="Брадат бръснар с шапка подстригва клиент вечер" loading="lazy" onerror="this.remove()"></div><figcaption><b>06</b><span>Вечерна смяна</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec team" id="ekip" aria-labelledby="ekip-h">
+  <span class="rnd" style="top:-15px" aria-hidden="true"><span>04</span></span>
+  <div class="wrap">
+    <div class="sec-h reveal">
+      <div><p class="kick">Бръснарите</p><h2 id="ekip-h">Екипът</h2></div>
+      <p>Четирима бръснари, всеки със своя специалност. Изберете майстор при записването — или „който е свободен“.</p>
+    </div>
+    <div class="lic">
+      <article class="card reveal">
+        <div class="bar"><span>Майстор-бръснар</span><i></i></div>
+        <div class="ph"><img src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=600&q=75&auto=format&fit=crop" alt="Здравко подравнява брада с ножица" loading="lazy" onerror="this.remove()"></div>
+        <div class="body">
+          <h3>Здравко</h3><p class="role">Основател · брада и ножица</p>
+          <dl><dt>Стаж</dt><dd>19 години</dd><dt>Специалност</dt><dd>брада с ножица, класически подстригвания</dd></dl>
+          <p class="sig" aria-hidden="true">Здравко</p>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="bar"><span>Майстор-бръснар</span><i></i></div>
+        <div class="ph"><img src="https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5?w=600&q=75&auto=format&fit=crop" alt="Благой прави фейд с машинка на брадат клиент" loading="lazy" onerror="this.remove()"></div>
+        <div class="body">
+          <h3>Благой</h3><p class="role">Машинка · Skin Fade</p>
+          <dl><dt>Стаж</dt><dd>11 години</dd><dt>Специалност</dt><dd>Skin Fade и машинка</dd></dl>
+          <p class="sig" aria-hidden="true">Благой</p>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="bar"><span>Бръснар</span><i></i></div>
+        <div class="ph"><img src="https://images.unsplash.com/photo-1567894340315-735d7c361db0?w=600&q=75&auto=format&fit=crop" alt="Мирко подстригва къдрава коса на млад мъж" loading="lazy" onerror="this.remove()"></div>
+        <div class="body">
+          <h3>Мирко</h3><p class="role">Ножица · къдрици и текстура</p>
+          <dl><dt>Стаж</dt><dd>8 години</dd><dt>Специалност</dt><dd>ножица, къдрава и по-дълга коса</dd></dl>
+          <p class="sig" aria-hidden="true">Мирко</p>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="bar"><span>Бръснар</span><i></i></div>
+        <div class="ph"><img src="https://images.unsplash.com/photo-1598524374912-6b0b0bab43dd?w=600&q=75&auto=format&fit=crop" alt="Филип фиксира готовата прическа на клиент" loading="lazy" onerror="this.remove()"></div>
+        <div class="body">
+          <h3>Филип</h3><p class="role">Помада · бръснене</p>
+          <dl><dt>Стаж</dt><dd>6 години</dd><dt>Специалност</dt><dd>класически прически с помада, бръснене</dd></dl>
+          <p class="sig" aria-hidden="true">Филип</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec rev" id="otzivi" aria-labelledby="otz-h">
+  <span class="rnd" style="top:-15px" aria-hidden="true"><span>05</span></span>
+  <div class="wrap">
+    <div class="sec-h reveal">
+      <div><p class="kick">Клиентите за нас</p><h2 id="otz-h">Отзиви</h2></div>
+      <p>Какво казват хората, които идват при нас редовно.</p>
+    </div>
+    <div class="boards">
+      <figure class="board reveal" style="margin-left:0;margin-right:0"><div class="pane"><p class="stars" aria-label="Оценка 5 от 5">★★★★★</p><p class="big">Най-чистият <em>фейд</em></p><blockquote><p>Благой прави фейда без нито едно стъпало. Ходя при него вече три години и не мисля да сменям.</p></blockquote><figcaption class="who"><b>Росен</b> · идва всеки месец</figcaption></div></figure>
+      <figure class="board reveal" style="margin-left:0;margin-right:0"><div class="pane"><p class="stars" aria-label="Оценка 5 от 5">★★★★★</p><p class="big">Гореща <em>кърпа</em></p><blockquote><p>Четиридесет минути спокойствие. Бръсненето е гладко, без нито едно раздразнение, а кафето е безплатно.</p></blockquote><figcaption class="who"><b>Валентин</b> · бръснене</figcaption></div></figure>
+      <figure class="board reveal" style="margin-left:0;margin-right:0"><div class="pane"><p class="stars" aria-label="Оценка 5 от 5">★★★★★</p><p class="big">Брадата <em>в ред</em></p><blockquote><p>Здравко оформи брадата ми по-къса, но запази формата ѝ. Точно каквото исках.</p></blockquote><figcaption class="who"><b>Пейо</b> · брада по мярка</figcaption></div></figure>
+      <figure class="board reveal" style="margin-left:0;margin-right:0"><div class="pane"><p class="stars" aria-label="Оценка 4 от 5">★★★★<span>★</span></p><p class="big">Без <em>бързане</em></p><blockquote><p>Записах се за последния час и пак никой не бързаше. Мирко се справи с къдриците ми много добре.</p></blockquote><figcaption class="who"><b>Слави</b> · класическо подстригване</figcaption></div></figure>
+    </div>
+  </div>
+  <svg class="pitwall" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 88 26"></svg>
+</section>
+
+<section class="book" id="chas" aria-labelledby="chas-h">
+  <span class="rnd" style="top:22px" aria-hidden="true"><span>06</span></span>
+  <div class="wrap seat">
+    <div class="grid">
+      <div class="intro reveal">
+        <p class="kick">Онлайн записване</p>
+        <h2 id="chas-h">Запази час</h2>
+        <p>Изберете услуга, майстор, ден и час — ще запазим креслото и ще ви се обадим за потвърждение.</p>
+        <p>При закъснение до 10 минути ви чакаме. След това ще ви предложим следващия свободен час.</p>
+        <p class="ph-line"><small>Или по телефона</small><a href="tel:+359888000000">0888 000 000</a></p>
+      </div>
+      <div class="form reveal" id="formBox">
+        <form id="bookForm" class="steps" novalidate>
+          <fieldset class="fld" id="f-svc"><legend><span>1</span>Услуга</legend><div class="chips" id="svcChips"></div><p class="err">Изберете услуга.</p></fieldset>
+          <fieldset class="fld" id="f-bar"><legend><span>2</span>Майстор</legend><div class="chips" id="barChips"></div><p class="err">Изберете майстор — или „който е свободен“.</p></fieldset>
+          <fieldset class="fld days" id="f-day"><legend><span>3</span>Ден</legend><div class="chips" id="dayChips"></div><p class="err">Изберете ден.</p></fieldset>
+          <fieldset class="fld times" id="f-time"><legend><span>4</span>Час</legend><div class="chips" id="timeChips"><p class="times-note">Първо изберете ден — ще ви покажем свободните часове.</p></div><p class="err">Изберете свободен час.</p></fieldset>
+          <div class="two">
+            <div class="fld" id="f-name"><label for="nm"><span>5</span>Име</label><input class="inp" id="nm" autocomplete="given-name" placeholder="Вашето име"><p class="err">Въведете името си.</p></div>
+            <div class="fld" id="f-tel"><label for="tel"><span>6</span>Телефон</label><input class="inp" id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="08X XXX XXXX"><p class="err">Въведете телефон с поне 10 цифри.</p></div>
+          </div>
+          <button class="btn go" type="submit">Запази час</button>
+          <p class="small">Демо форма — нищо не се изпраща.</p>
+        </form>
+        <div class="ticket" id="ticket" tabindex="-1" aria-live="polite">
+          <div class="checker"></div>
+          <div class="tb">
+            <div>
+              <h3 id="tkTitle">Часът е запазен</h3>
+              <p class="sub">Обороти · ул. „Примерна“ 12, София</p>
+              <dl id="tkList"></dl>
+            </div>
+          </div>
+          <div class="foot"><span>Ще ви се обадим до час, за да потвърдим.</span><button class="again" id="again" type="button">Запази друг час</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec info" id="kontakti" aria-labelledby="kont-h">
+  <span class="rnd" style="top:-15px" aria-hidden="true"><span>07</span></span>
+  <div class="wrap grid">
+    <div class="odo reveal" id="hours">
+      <p class="kick">Отворено шест дни</p>
+      <h2>Работно време</h2>
+      <ul>
+        <li data-d="1"><span class="d">Понеделник</span><span class="ds"><i>1</i><i>0</i><i class="c">:</i><i>0</i><i>0</i><i class="c">–</i><i>2</i><i>0</i><i class="c">:</i><i>0</i><i>0</i></span></li>
+        <li data-d="2"><span class="d">Вторник</span><span class="ds"><i>1</i><i>0</i><i class="c">:</i><i>0</i><i>0</i><i class="c">–</i><i>2</i><i>0</i><i class="c">:</i><i>0</i><i>0</i></span></li>
+        <li data-d="3"><span class="d">Сряда</span><span class="ds"><i>1</i><i>0</i><i class="c">:</i><i>0</i><i>0</i><i class="c">–</i><i>2</i><i>0</i><i class="c">:</i><i>0</i><i>0</i></span></li>
+        <li data-d="4"><span class="d">Четвъртък</span><span class="ds"><i>1</i><i>0</i><i class="c">:</i><i>0</i><i>0</i><i class="c">–</i><i>2</i><i>0</i><i class="c">:</i><i>0</i><i>0</i></span></li>
+        <li data-d="5"><span class="d">Петък</span><span class="ds"><i>1</i><i>0</i><i class="c">:</i><i>0</i><i>0</i><i class="c">–</i><i>2</i><i>0</i><i class="c">:</i><i>0</i><i>0</i></span></li>
+        <li data-d="6"><span class="d">Събота</span><span class="ds"><i>1</i><i>0</i><i class="c">:</i><i>0</i><i>0</i><i class="c">–</i><i>1</i><i>8</i><i class="c">:</i><i>0</i><i>0</i></span></li>
+        <li data-d="0"><span class="d">Неделя</span><span class="ds"><i class="wide">почивен ден</i></span></li>
+      </ul>
+      <p class="hol">На официалните празници е затворено.</p>
+      <p class="now" id="nowState"><span>Проверяваме…</span></p>
+    </div>
+    <div class="mirror reveal">
+      <div>
+        <div class="glass"><iframe title="Карта: ул. „Примерна“ 12, София" src="https://maps.google.com/maps?q=%D0%A1%D0%BE%D1%84%D0%B8%D1%8F&z=13&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        <div class="stem" aria-hidden="true"></div>
+      </div>
+      <div class="addr">
+        <p class="kick" id="kont-h">Как да ни намерите</p>
+        <h3>Контакти</h3>
+        <p class="big">ул. „Примерна“ 12, София</p>
+        <p><a href="tel:+359888000000">0888 000 000</a></p>
+        <p>Входът е през широката врата на бившата работилница. За кола най-лесно се паркира на съседните улици.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="shut" aria-label="Край на страницата">
+  <div class="door">
+    <div class="inside" aria-hidden="true">
+      <svg class="chair" viewBox="0 0 120 120"><path d="M36 30h48v40H36z" fill="#2a1a12"/><path d="M30 66h60v12H30z" fill="#3a2218"/><path d="M40 30c0-10 40-10 40 0" fill="#2a1a12"/><path d="M58 78h4v22h-4zM38 100h44v6H38z" fill="#5d656b"/><path d="M26 60h8v12h-8zM86 60h8v12h-8z" fill="#8d959b"/></svg>
+      <svg class="chair" viewBox="0 0 120 120"><path d="M36 30h48v40H36z" fill="#2a1a12"/><path d="M30 66h60v12H30z" fill="#3a2218"/><path d="M40 30c0-10 40-10 40 0" fill="#2a1a12"/><path d="M58 78h4v22h-4zM38 100h44v6H38z" fill="#5d656b"/><path d="M26 60h8v12h-8zM86 60h8v12h-8z" fill="#8d959b"/></svg>
+      <svg class="chair" viewBox="0 0 120 120"><path d="M36 30h48v40H36z" fill="#2a1a12"/><path d="M30 66h60v12H30z" fill="#3a2218"/><path d="M40 30c0-10 40-10 40 0" fill="#2a1a12"/><path d="M58 78h4v22h-4zM38 100h44v6H38z" fill="#5d656b"/><path d="M26 60h8v12h-8zM86 60h8v12h-8z" fill="#8d959b"/></svg>
+      <svg class="chair" viewBox="0 0 120 120"><path d="M36 30h48v40H36z" fill="#2a1a12"/><path d="M30 66h60v12H30z" fill="#3a2218"/><path d="M40 30c0-10 40-10 40 0" fill="#2a1a12"/><path d="M58 78h4v22h-4zM38 100h44v6H38z" fill="#5d656b"/><path d="M26 60h8v12h-8zM86 60h8v12h-8z" fill="#8d959b"/></svg>
+    </div>
+    <div class="roll">
+      <svg class="slats" aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="sl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c4247"/><stop offset=".35" stop-color="#a7aeb3"/><stop offset=".7" stop-color="#5f676c"/><stop offset=".88" stop-color="#2a2f33"/><stop offset="1" stop-color="#1c2023"/></linearGradient><pattern id="slp" width="40" height="18" patternUnits="userSpaceOnUse"><rect width="40" height="18" fill="url(#sl)"/></pattern></defs><rect width="100%" height="100%" fill="url(#slp)"/></svg>
+      <div class="paint"><b>Благодарим, че минахте.</b><span>До следващото подстригване.</span></div>
+      <div class="handle"></div>
+    </div>
+    <p class="stand">Пон – Пет 10:00–20:00 · Съб 10:00–18:00</p>
+  </div>
+  <div class="checker" aria-hidden="true"></div>
+  <div class="wrap foot">
+    <span>© <span id="yr">2026</span> Обороти · бръснарски гараж · ул. „Примерна“ 12, София · <a href="tel:+359888000000">0888 000 000</a></span>
+    <nav aria-label="Долна навигация"><a href="#ceni">Цени</a><a href="#ekip">Екипът</a><a href="#chas">Запази час</a><a href="#начало">Нагоре ↑</a></nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var top=document.getElementById('top'), burger=document.getElementById('burger'), nav=document.getElementById('nav');
+  function onScroll(){ top.classList.toggle('solid', window.scrollY>30); }
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+  burger.addEventListener('click', function(){ var o=document.body.classList.toggle('menu-open'); burger.setAttribute('aria-expanded', o); });
+  nav.addEventListener('click', function(e){ if(e.target.closest('a')){ document.body.classList.remove('menu-open'); burger.setAttribute('aria-expanded','false'); } });
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  // tachometer ticks
+  var ticks=document.getElementById('ticks'), nums=document.getElementById('nums'), NS='http://www.w3.org/2000/svg';
+  for(var i=0;i<=50;i++){ var a=(-112+i*(208/50))*Math.PI/180, big=i%5===0, r1=big?70:74, r2=80;
+    var l=document.createElementNS(NS,'line'); l.setAttribute('x1',100+r1*Math.sin(a)); l.setAttribute('y1',100-r1*Math.cos(a)); l.setAttribute('x2',100+r2*Math.sin(a)); l.setAttribute('y2',100-r2*Math.cos(a)); l.setAttribute('stroke-width',big?2.4:1); if(i>=40) l.setAttribute('stroke','#62b3d3'); ticks.appendChild(l);
+    if(big){ var t=document.createElementNS(NS,'text'); t.setAttribute('x',100+58*Math.sin(a)); t.setAttribute('y',100-58*Math.cos(a)+4.5); t.textContent=i/5; nums.appendChild(t); } }
+  // redline arc from 8 to 10
+  (function(){ var a0=(-112+40*(208/50))*Math.PI/180, a1=(-112+50*(208/50))*Math.PI/180, r=86;
+    document.getElementById('redline').setAttribute('d','M'+(100+r*Math.sin(a0))+' '+(100-r*Math.cos(a0))+'A'+r+' '+r+' 0 0 1 '+(100+r*Math.sin(a1))+' '+(100-r*Math.cos(a1))); })();
+
+  // rev: 3D clipper (event) or fallback hover
+  var hero=document.getElementById('hero'), stage=document.getElementById('stage');
+  stage.addEventListener('clipper-rev', function(e){ hero.classList.toggle('revving', !!e.detail); });
+  stage.addEventListener('pointerenter', function(){ if(!stage.classList.contains('gl-on')) hero.classList.add('revving'); });
+  stage.addEventListener('pointerleave', function(){ if(!stage.classList.contains('gl-on')) hero.classList.remove('revving'); });
+
+  // reveal
+  var els=[].slice.call(document.querySelectorAll('.reveal'));
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){ els.forEach(function(e){e.classList.add('in');}); }
+  else { var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); },{rootMargin:'0px 0px -6% 0px'}); els.forEach(function(e){io.observe(e);}); }
+
+  // hours
+  var hh=function(m){ return Math.floor(m/60)+':'+String(m%60).padStart(2,'0'); };
+  var now=new Date(), d=now.getDay(), mins=now.getHours()*60+now.getMinutes();
+  var open={1:[600,1200],2:[600,1200],3:[600,1200],4:[600,1200],5:[600,1200],6:[600,1080],0:null};
+  var li=document.querySelector('#hours li[data-d="'+d+'"]'); if(li) li.classList.add('today');
+  var st=document.getElementById('nowState'), sp=st.querySelector('span'), o=open[d];
+  if(o && mins>=o[0] && mins<o[1]){ sp.textContent='Сега сме отворени — до '+hh(o[1]); }
+  else { st.classList.add('closed'); var nd=d, k=0; if(!(o && mins<o[0])){ do{ nd=(nd+1)%7; k++; }while(!open[nd]); }
+    var wd=['неделя','понеделник','вторник','сряда','четвъртък','петък','събота'];
+    sp.textContent='Сега е затворено · отваряме '+(k===0?'днес':k===1?'утре':'в '+wd[nd])+' в 10:00'; }
+  document.getElementById('heroHours').textContent = d===0 ? 'почивка' : (d===6 ? '10:00–18:00' : '10:00–20:00');
+
+  // ---------- booking demo ----------
+  var SVC=[['Skin Fade',26],['Класическо подстригване',22],['Пълен сервиз: коса и брада',38],['Бръснене с гореща кърпа',28],['Оформяне на брада',16],['Машинка на една дължина',15],['Момчешко подстригване',15],['Оформяне на врат и контур',10]];
+  var BAR=['Който е свободен','Здравко','Благой','Мирко','Филип'];
+  var DN=['нд','пн','вт','ср','чт','пт','сб'], MN=['яну','фев','мар','апр','май','юни','юли','авг','сеп','окт','ное','дек'];
+  var DL=['неделя','понеделник','вторник','сряда','четвъртък','петък','събота'], ML=['януари','февруари','март','април','май','юни','юли','август','септември','октомври','ноември','декември'];
+  function chip(name,val,html,dis){ var l=document.createElement('label'); l.className='chip'; l.innerHTML='<input type="radio" name="'+name+'" value="'+val+'"'+(dis?' disabled':'')+'><span>'+html+'</span>'; return l; }
+  var sc=document.getElementById('svcChips'); SVC.forEach(function(s,i){ sc.appendChild(chip('svc',i,s[0]+' <em>'+s[1]+' €</em>')); });
+  var bc=document.getElementById('barChips'); BAR.forEach(function(b,i){ bc.appendChild(chip('bar',i,b)); });
+  var dc=document.getElementById('dayChips'), days=[], t0=new Date(); t0.setHours(0,0,0,0);
+  function easter(y){ var a=y%4,b=y%7,c=y%19,d=(19*c+15)%30,e=(2*a+4*b-d+34)%7,m=Math.floor((d+e+114)/31),dd=((d+e+114)%31)+1; var r=new Date(y,m-1,dd); r.setDate(r.getDate()+13); return r; }
+  function holiday(dt){ var y=dt.getFullYear(), md=(dt.getMonth()+1)+'-'+dt.getDate();
+    if(['1-1','3-3','5-1','5-6','5-24','9-6','9-22','12-24','12-25','12-26','12-31'].indexOf(md)>=0) return true;
+    var e=easter(y), gf=new Date(e), em=new Date(e); gf.setDate(e.getDate()-2); em.setDate(e.getDate()+1);
+    return dt.getTime()===gf.getTime() || dt.getTime()===em.getTime(); }
+  for(var i2=0, n=0; n<12 && i2<40; i2++){ var dt=new Date(t0); dt.setDate(t0.getDate()+i2); if(dt.getDay()===0) continue;
+    if(holiday(dt)){ var hc=chip('dayoff','x',DN[dt.getDay()]+'<b>'+dt.getDate()+'</b>почивен ден',true); hc.classList.add('off'); hc.title='Официален празник — затворено'; dc.appendChild(hc); continue; }
+    days.push(dt); dc.appendChild(chip('day',n,DN[dt.getDay()]+'<b>'+dt.getDate()+'</b>'+MN[dt.getMonth()])); n++; }
+  var tc=document.getElementById('timeChips');
+  function busy(di,ti){ return ((di*5+ti*7)%8)===0 || ((di+ti*3)%13)===5; }
+  function renderTimes(di){
+    tc.innerHTML=''; var dt=days[di], end=dt.getDay()===6?17*60:19*60+30, today=dt.getTime()===t0.getTime();
+    var cur=new Date(), cm=cur.getHours()*60+cur.getMinutes(), k=0, any=false;
+    for(var m=600; m<=end; m+=30, k++){ var b=busy(di,k)||(today && m<=cm+30); if(!b) any=true; tc.appendChild(chip('time',hh(m),hh(m),b)); }
+    if(!any){ tc.innerHTML='<p class="times-note">За този ден няма свободни часове — изберете друг ден.</p>'; }
+  }
+  var form=document.getElementById('bookForm'), box=document.getElementById('formBox');
+  function val(nm){ var x=form.querySelector('input[name="'+nm+'"]:checked'); return x?x.value:null; }
+  function clr(id){ document.getElementById(id).classList.remove('bad'); }
+  dc.addEventListener('change', function(e){ renderTimes(+e.target.value); clr('f-day'); });
+  sc.addEventListener('change',function(){clr('f-svc');}); bc.addEventListener('change',function(){clr('f-bar');}); tc.addEventListener('change',function(){clr('f-time');});
+  var nm=document.getElementById('nm'), tel=document.getElementById('tel');
+  nm.addEventListener('input',function(){ if(nm.value.trim().length>1) clr('f-name'); });
+  tel.addEventListener('input',function(){ if(tel.value.replace(/\D/g,'').length>=10) clr('f-tel'); });
+  var esc=function(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); };
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var checks=[['f-svc',val('svc')!==null],['f-bar',val('bar')!==null],['f-day',val('day')!==null],['f-time',val('time')!==null],['f-name',nm.value.trim().length>1],['f-tel',tel.value.replace(/\D/g,'').length>=10]];
+    var first=null; checks.forEach(function(c){ var el=document.getElementById(c[0]); el.classList.toggle('bad',!c[1]); if(!c[1]&&!first) first=el; });
+    if(first){ first.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'}); var f=first.querySelector('input:not([disabled])'); if(f) f.focus({preventScroll:true}); return; }
+    var s=SVC[+val('svc')], dt=days[+val('day')], b=+val('bar');
+    document.getElementById('tkTitle').textContent='Часът ви е запазен, '+nm.value.trim().split(' ')[0]+'.';
+    var rows=[['Услуга',s[0]],['Майстор',b===0?'който е свободен':BAR[b]],['Ден',DL[dt.getDay()]+', '+dt.getDate()+' '+ML[dt.getMonth()]],['Час',val('time')+' ч.'],['Цена',s[1]+' €'],['Телефон',tel.value.trim()]];
+    document.getElementById('tkList').innerHTML=rows.map(function(r){ return '<dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd>'; }).join('');
+    box.classList.add('ok'); form.classList.add('hide');
+    var tk=document.getElementById('ticket'); tk.focus({preventScroll:true}); box.scrollIntoView({behavior:'auto',block:'center'});
+  });
+  document.getElementById('again').addEventListener('click', function(){ form.reset(); tc.innerHTML='<p class="times-note">Първо изберете ден — ще ви покажем свободните часове.</p>'; box.classList.remove('ok'); form.querySelector('input').focus(); });
+})();
+</script>
+<script type="module">
+  // 3D opens after the page has painted: load -> idle -> hero near the viewport -> clipper.js.
+  // Weak devices, data saver and no WebGL keep the poster (three.js is never downloaded).
+  const host = document.getElementById('stage'), root = document.documentElement;
+  const nc = navigator.connection, nav = navigator;
+  const weak = !!(nc && nc.saveData) || (nav.deviceMemory && nav.deviceMemory <= 2) || (nav.hardwareConcurrency && nav.hardwareConcurrency <= 2);
+  const poster = () => { root.dataset.three = 'poster'; };
+  if (weak) poster();
+  else {
+    const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise(r => addEventListener('load', r, { once: true }));
+    const idle = () => new Promise(r => window.requestIdleCallback ? requestIdleCallback(r, { timeout: 1200 }) : setTimeout(r, 300));
+    const near = () => new Promise(r => {
+      if (!('IntersectionObserver' in window)) return r();
+      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); r(); } }, { rootMargin: '300px 0px' });
+      io.observe(host);
+    });
+    loaded.then(idle).then(near).then(() => {
+      const c = document.createElement('canvas');
+      const gl = c.getContext('webgl2') || c.getContext('webgl');
+      if (!gl) return poster();
+      const lose = gl.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext();
+      return import('./clipper.js').then(m => m.mountClipper(host)).then(ok => { if (!ok) poster(); });
+    }).catch(poster);
+  }
+</script>
+<!--TVBAR-->
+<style>
+.tvb{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;align-items:center;justify-content:space-between;gap:10px;height:60px;padding:0 16px;background:rgba(14,14,15,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,.12);font:500 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#f4f4f5}
+.tvb *{box-sizing:border-box}
+.tvb a.tvb-back{color:#f4f4f5;text-decoration:none;padding:10px 4px;white-space:nowrap}
+.tvb a.tvb-back:hover{text-decoration:underline}
+.tvb-code{color:#b9b9be;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tvb-code b{color:#fff;letter-spacing:.06em}
+.tvb-pick{flex:none;background:#fff;color:#0e0e0f;border:0;border-radius:999px;padding:12px 20px;font:700 14px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;min-height:44px}
+.tvb-pick:hover{background:#e7e7ea}
+.tvb :focus-visible,.tvm :focus-visible{outline:2px solid #4c8dff;outline-offset:2px}
+html body{padding-bottom:60px}
+@media(max-width:520px){.tvb-code span{display:none}.tvb a.tvb-back .tvb-l{display:none}.tvb-pick{padding:12px 16px}}
+.tvm{position:fixed;inset:0;z-index:2147483001;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.6);font:400 16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#17171a}
+.tvm.on{display:flex}
+.tvm-box{width:100%;max-width:440px;max-height:calc(100svh - 32px);overflow:auto;background:#fff;border-radius:14px;padding:26px 22px 22px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.tvm h2{margin:0 0 4px;font:700 22px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#17171a;letter-spacing:0}
+.tvm p.tvm-sub{margin:0 0 18px;color:#5b5b62;font-size:14px}
+.tvm label{display:block;margin:0 0 12px;font-size:13px;font-weight:600;color:#33333a}
+.tvm input,.tvm textarea{display:block;width:100%;margin-top:5px;padding:11px 12px;border:1px solid #cfcfd6;border-radius:8px;font:400 16px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#17171a;background:#fff}
+.tvm textarea{min-height:76px;resize:vertical}
+.tvm .tvm-hp{position:absolute;left:-9999px}
+.tvm-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;background:none;font-size:26px;line-height:1;color:#555;cursor:pointer}
+.tvm-send{width:100%;min-height:48px;border:0;border-radius:10px;background:#17171a;color:#fff;font:700 16px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;margin-top:4px}
+.tvm-send:disabled{opacity:.6}
+.tvm-msg{margin-top:12px;font-size:14px}
+.tvm-msg.err{color:#b42318}
+.tvm-ok{text-align:center;padding:10px 0}
+.tvm-ok b{display:block;font-size:20px;margin-bottom:6px}
+</style>
+<div class="tvb" role="region" aria-label="Избор на стил">
+  <a class="tvb-back" href="/">← <span class="tvb-l">Всички стилове</span></a>
+  <div class="tvb-code"><b>B18</b><span> · Обороти</span></div>
+  <button class="tvb-pick" type="button">Избирам този стил</button>
+</div>
+<div class="tvm" role="dialog" aria-modal="true" aria-labelledby="tvm-t">
+  <div class="tvm-box">
+    <button class="tvm-x" type="button" aria-label="Затвори">×</button>
+    <form class="tvm-f" novalidate>
+      <h2 id="tvm-t">Избирам стил B18</h2>
+      <p class="tvm-sub">Оставете данните си и ще се свържем с вас, за да направим този сайт за вашата бръснарница.</p>
+      <input type="hidden" name="code" value="B18"><input type="hidden" name="tname" value="Обороти">
+      <label>Вашето име<input name="name" autocomplete="name" required></label>
+      <label>Име на бръснарницата<input name="shop" autocomplete="organization"></label>
+      <label>Телефон<input name="phone" type="tel" autocomplete="tel" required></label>
+      <label>Имейл<input name="email" type="email" autocomplete="email"></label>
+      <label>Град<input name="city" autocomplete="address-level2"></label>
+      <label>Бележка (по желание)<textarea name="note"></textarea></label>
+      <label class="tvm-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <button class="tvm-send" type="submit">Изпрати</button>
+      <div class="tvm-msg" aria-live="polite"></div>
+    </form>
+  </div>
+</div>
+<script>
+(function(){var m=document.querySelector('.tvm'),f=m.querySelector('form'),msg=m.querySelector('.tvm-msg'),last;
+function open(){last=document.activeElement;m.classList.add('on');setTimeout(function(){f.name.focus()},30)}
+function close(){m.classList.remove('on');last&&last.focus&&last.focus()}
+document.querySelector('.tvb-pick').addEventListener('click',open);
+m.querySelector('.tvm-x').addEventListener('click',close);
+m.addEventListener('click',function(e){if(e.target===m)close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('on'))close()});
+f.addEventListener('submit',function(e){e.preventDefault();msg.className='tvm-msg';
+ if(f.name.value.trim().length<2){msg.className+=' err';msg.textContent='Моля, въведете вашето име.';f.name.focus();return}
+ if(f.phone.value.replace(/\D/g,'').length<6){msg.className+=' err';msg.textContent='Моля, въведете телефон за връзка.';f.phone.focus();return}
+ var b=f.querySelector('.tvm-send');b.disabled=true;b.textContent='Изпращане…';
+ fetch('/izbor.php',{method:'POST',body:new FormData(f)}).then(function(r){return r.json()}).then(function(j){
+  if(j&&j.ok){f.innerHTML='<div class="tvm-ok"><b>Благодарим!</b>Получихме избора ви за стил B18. Ще се свържем с вас скоро.</div>'}
+  else{throw new Error(j&&j.error||'')}
+ }).catch(function(err){b.disabled=false;b.textContent='Изпрати';msg.className+=' err';msg.textContent=(err&&err.message)||'Не успяхме да изпратим формата. Обадете ни се или опитайте отново.'})});
+})();
+</script>
+<!--/TVBAR-->
+</body>
+</html>
