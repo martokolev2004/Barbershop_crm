@@ -1,0 +1,24 @@
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
+import { chromium } from '/home/support/shabloni/_kit/node_modules/playwright-core/index.mjs';
+const ROOT='/home/support/shabloni', S='/tmp/claude-1001/s/373374073707/scratchpad/b19/';
+const server=http.createServer((req,res)=>{let p=decodeURIComponent(new URL(req.url,'http://x').pathname);let f=path.join(ROOT,p);if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,'index.html');if(!fs.existsSync(f)){res.writeHead(404);return res.end();}res.writeHead(200,{'content-type':f.endsWith('.js')?'text/javascript':f.endsWith('.html')?'text/html; charset=utf-8':'application/octet-stream'});fs.createReadStream(f).pipe(res);});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome'});
+const p=await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+p.on('pageerror',e=>console.log('pageerror',e.message));p.on('console',m=>m.type()==='error'&&console.log('console',m.text()));
+await p.goto(`http://127.0.0.1:${server.address().port}/barber/b19/`,{waitUntil:'networkidle'});
+// menu "Запази" preselect
+await p.click('.menu .bk[data-s="fade"]'); await p.waitForTimeout(300);
+console.log('preselected', await p.$eval('#s-fade',e=>e.checked));
+await p.click('#bookForm button[type=submit]'); await p.waitForTimeout(400);
+console.log('bad fields', await p.$$eval('.bad',a=>a.map(e=>e.id)));
+await p.screenshot({path:S+'err.png'});
+await p.click('label[for=b-lu]'); await p.click('.day >> nth=2'); await p.waitForTimeout(100);
+console.log('slots', await p.$$eval('.slot-b',a=>a.length), 'taken', await p.$$eval('.slot-b:disabled',a=>a.length));
+await p.click('.slot-b:not(:disabled) >> nth=3');
+await p.fill('#nm','Илия'); await p.fill('#ph','0888 123 456');
+await p.screenshot({path:S+'filled.png'});
+await p.click('#bookForm button[type=submit]'); await p.waitForTimeout(500);
+console.log('done', await p.$eval('#done',e=>e.innerText));
+await p.screenshot({path:S+'done.png'});
+await b.close(); server.close();

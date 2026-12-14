@@ -1,0 +1,15 @@
+{
+ "code": "B16",
+ "name": "Северняк",
+ "style": "Северна бръснарница, нощен фиорд",
+ "desc": "Бръснарска гилдия по северния обичай — студен шисти и фьорд, бяла бреза, ковано желязо и една жарава; за бръснарници, които правят бради, гореща кърпа и бръснене с острие без бързане.",
+ "swatches": [
+  "#1f262b",
+  "#5f707a",
+  "#ebe7de",
+  "#14181b",
+  "#e2652c"
+ ],
+ "fonts": "Roboto Slab + Source Sans 3",
+ "concept": "A northern beard-and-blade barbershop under a moonlit fjord: cold slate, fjord grey, iron and birch-bark white with one ember accent, Roboto Slab caps and Source Sans 3, birch-bark strips and hammered-iron plates, plain client-friendly labels. The hero is a night fjord with mountains, mist and moon behind the headline «Подстригване и брада. / Гореща кърпа.», and a Three.js hand-forged straight razor (damascus hollow-ground blade, horn scales, brass pins) resting on a slate ledge beside a chamfered two-layer hone; its handle swings open and a glint runs down the steel. Prices sit in three birch columns plus a combination, barbers show name, years and speciality, reviews are slate plates with stars, booking is a wood panel with an iron-plate form, and the sign-off is an ember sun setting over the fjord."
+}

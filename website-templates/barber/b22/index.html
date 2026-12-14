@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бръснарница „Тартан“ — подстригване, брада и бръснене в София</title>
+<meta name="description" content="Бръснарница „Тартан“, ул. „Примерна“ 12, София. Мъжко подстригване, скин фейд, оформяне на брада и бръснене с гореща кърпа. Тел. 0888 000 000.">
+<meta name="theme-color" content="#121a1d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" as="image" href="poster.webp" media="(min-width:761px)">
+<link rel="preload" as="image" href="poster-m.webp" media="(max-width:760px)">
+<script>/* modulepreload the 3D (three.js 0.160.0) - except on weak devices and data saver, which keep the poster and never download three.js */
+(function(n,c){if((c&&c.saveData)||(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2))return;
+['https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js','mug.js','mug-scene.js'].forEach(function(h){var l=document.createElement('link');l.rel='modulepreload';l.href=h;l.crossOrigin='anonymous';document.head.appendChild(l);});})(navigator,navigator.connection);</script>
+<style>
+:root{
+  --ink:#0c1215; --navy:#121a24; --green:#16302a; --green2:#1e3e34; --ox:#7a2228; --ox2:#8f2a31;
+  --slate:#262d32; --slate2:#353d43; --oak:#5f5040; --oakd:#2e271f;
+  --pew:#b9bdbb; --pewd:#878c8a; --bone:#e7e2d6; --mute:#b6b3a8; --line:rgba(231,226,214,.16);
+  --fd:"Alegreya SC",Georgia,serif; --fb:"Source Serif 4",Georgia,serif;
+  --pad:max(20px,calc((100vw - 1200px)/2));
+  /* the house sett: green ground, navy-black over-check, one oxblood line */
+  --sett:
+    repeating-linear-gradient(90deg,transparent 0 26px,rgba(8,12,20,.72) 26px 54px,transparent 54px 60px,rgba(122,34,40,.9) 60px 62px,transparent 62px 68px,rgba(8,12,20,.72) 68px 96px,transparent 96px 132px),
+    repeating-linear-gradient(0deg,transparent 0 26px,rgba(8,12,20,.72) 26px 54px,transparent 54px 60px,rgba(122,34,40,.9) 60px 62px,transparent 62px 68px,rgba(8,12,20,.72) 68px 96px,transparent 96px 132px),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.045) 0 1px,transparent 1px 3px);
+  --rule:linear-gradient(180deg,var(--green2) 0 2px,var(--ink) 2px 4px,var(--ox) 4px 5px,var(--ink) 5px 7px,var(--green2) 7px 9px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--ink);color:var(--bone);font:400 17px/1.6 var(--fb);overflow-x:hidden;font-feature-settings:"locl" 0}
+[hidden]{display:none!important}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid #e9d9a8;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2,h3{font-family:var(--fd);font-weight:800;margin:0;line-height:1;letter-spacing:.01em;word-spacing:.08em}
+p{margin:0 0 1em}
+.wrap{padding-left:var(--pad);padding-right:var(--pad)}
+
+/* ---------- shared materials ---------- */
+.tweed{background:#2a2e28 url(bg-tweed.webp) 0 0/192px}
+.oak{background:#3c3329 url(bg-oak.webp) 0 0/512px 256px}
+.slate{background:#20272b url(bg-slate.webp) 0 0/512px}
+.tartan{background-color:#132a23;background-image:var(--sett)}
+.sett-rule{height:9px;background:var(--rule)}
+.pewter{background:linear-gradient(165deg,#d9dcda 0%,#a7acaa 38%,#c9cccb 55%,#8d9290 100%);color:#151b1e;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.45)}
+.screws{position:relative}
+.screws::before,.screws::after{content:"";position:absolute;top:10px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#eef0ef,#9da2a0 45%,#585d5b 100%);box-shadow:0 1px 1px rgba(0,0,0,.6)}
+.screws::before{left:10px}.screws::after{right:10px}
+.engr{color:#d4d9dc;text-shadow:0 -1px 0 rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.07)}
+.kick{font:700 14px/1.3 var(--fd);letter-spacing:.16em;color:var(--pew);text-transform:lowercase;margin:0 0 14px}
+.sh{display:flex;flex-direction:column;gap:14px;margin-bottom:34px}
+.sh::before{content:"";width:84px;height:9px;background:var(--rule)}
+.sh h2{font-size:clamp(36px,5vw,58px)}
+.sh p{max-width:560px;color:var(--mute);margin:0}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;font:800 17px/1 var(--fd);letter-spacing:.08em;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.btn.ox{background:var(--ox);color:#f3ede2;box-shadow:inset 0 0 0 1px rgba(201,205,203,.55),inset 0 0 0 4px var(--ox),inset 0 0 0 5px rgba(201,205,203,.25),0 3px 10px rgba(0,0,0,.4)}
+.btn.ox:hover{background:var(--ox2)}
+.btn.pew{background:linear-gradient(165deg,#dfe2e0,#a4a9a7 45%,#c6c9c8 60%,#8a8f8d);color:#11171a}
+.btn.pew:hover{filter:brightness(1.07)}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:50;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.top .bar{display:flex;align-items:center;gap:22px;height:64px;background-image:linear-gradient(rgba(20,16,12,.58),rgba(20,16,12,.58)),url(bg-oak.webp);background-size:auto,512px 256px}
+.top .sett-rule{height:7px;background:linear-gradient(180deg,var(--green2) 0 2px,var(--ink) 2px 3px,var(--ox) 3px 4px,var(--ink) 4px 5px,var(--green2) 5px 7px)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.logo .plate{padding:7px 14px 6px;font:800 21px/1 var(--fd);letter-spacing:.2em;border-radius:2px}
+.logo small{font:500 13px/1.2 var(--fd);letter-spacing:.12em;color:var(--pew)}
+.nav{display:flex;gap:22px}
+.nav a{font:700 15px/1 var(--fd);letter-spacing:.08em;text-decoration:none;color:var(--bone);padding:8px 0;border-bottom:2px solid transparent}
+.nav a:hover{border-color:var(--ox2)}
+.top .tel{font:700 16px/1 var(--fd);letter-spacing:.06em;text-decoration:none;color:var(--pew);white-space:nowrap}
+.top .btn{min-height:42px;padding:0 18px;font-size:15px}
+.burger{display:none;width:46px;height:42px;border:1px solid rgba(201,205,203,.45);background:transparent;color:var(--bone);cursor:pointer;padding:0}
+.burger span{display:block;width:20px;height:2px;margin:4px auto;background:currentColor}
+.call{display:none}
+@media (max-width:1060px){.nav{display:none}.top .tel{display:none}.burger{display:block}.call{display:inline-flex}
+  .top .book{display:none}
+  .nav.open{display:flex;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:#1b1712;padding:8px var(--pad) 18px;box-shadow:0 12px 24px rgba(0,0,0,.5)}
+  .nav.open a{padding:14px 0;border-bottom:1px solid var(--line);font-size:18px}}
+@media (max-width:600px){.top .bar{gap:10px;height:60px}.logo small{display:none}.logo .plate{font-size:18px;padding:7px 10px 6px}.call{min-height:42px;padding:0 14px;font-size:15px}}
+
+/* ---------- hero: the sett is the layout ---------- */
+.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:1fr auto auto;column-gap:56px;
+  min-height:max(600px,calc(100svh - 131px));padding-top:28px;background-color:#11241e;background-image:
+  repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px),
+  repeating-linear-gradient(-45deg,rgba(0,0,0,.16) 0 1px,transparent 1px 4px),
+  repeating-linear-gradient(90deg,transparent 0 18px,rgba(8,12,20,.5) 18px 38px,transparent 38px 42px,rgba(122,34,40,.55) 42px 43px,transparent 43px 47px,rgba(8,12,20,.5) 47px 67px,transparent 67px 92px),
+  repeating-linear-gradient(0deg,transparent 0 18px,rgba(8,12,20,.5) 18px 38px,transparent 38px 42px,rgba(122,34,40,.55) 42px 43px,transparent 43px 47px,rgba(8,12,20,.5) 47px 67px,transparent 67px 92px)}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 70% 40%,transparent 40%,rgba(5,8,10,.55));pointer-events:none}
+.h-top{grid-column:1;grid-row:1;align-self:end;position:relative;z-index:3;padding-bottom:26px;max-width:560px}
+.h-top .lead{font-size:19px;line-height:1.55;color:#ddd8cc;margin:0}
+.h-band{grid-column:1;grid-row:2;position:relative;z-index:1;padding:30px 0 28px}
+.h-band::before{content:"";position:absolute;top:0;bottom:0;left:-100vw;right:-100vw;z-index:-1;
+  background:linear-gradient(180deg,transparent 0 10px,rgba(122,34,40,.95) 10px 13px,transparent 13px calc(100% - 13px),rgba(122,34,40,.95) calc(100% - 13px) calc(100% - 10px),transparent calc(100% - 10px)),
+  repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px),rgba(9,13,20,.86)}
+.h-band h1{font-size:clamp(46px,6.6vw,88px);line-height:.98;color:var(--bone);text-shadow:0 2px 0 rgba(0,0,0,.4)}
+.h-band h1 span{display:block}
+.h-band h1 .l2{color:#cfd3d1}
+.h-cta{grid-column:1;grid-row:3;position:relative;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;padding:26px 0 34px}
+.h-cta .ph{font:800 22px/1 var(--fd);letter-spacing:.06em;text-decoration:none;color:var(--bone);display:inline-flex;gap:10px;align-items:center}
+.h-cta .ph small{display:block;font:500 13px/1 var(--fd);letter-spacing:.12em;color:var(--pew);margin-bottom:5px}
+.h-obj{grid-column:2;grid-row:1/4;position:relative}
+.h-obj::before{content:"";position:absolute;z-index:0;left:0;right:0;top:-200px;bottom:-200px;
+  background:linear-gradient(90deg,transparent 0 12px,rgba(122,34,40,.9) 12px 15px,transparent 15px calc(100% - 15px),rgba(122,34,40,.9) calc(100% - 15px) calc(100% - 12px),transparent calc(100% - 12px)),
+  repeating-linear-gradient(-45deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),rgba(36,74,60,.62)}
+.stage{position:absolute;left:50%;bottom:92px;width:580px;aspect-ratio:10/9;transform:translateX(-55%);z-index:4}
+.stage picture,.stage .fb{position:absolute;inset:0}
+.stage [data-poster]{width:100%;height:100%;object-fit:contain}
+.stage canvas.gl{z-index:2}
+.stage .fb{display:none;width:100%;height:100%}
+.stage.no-poster .fb{display:block}.stage.no-poster picture{display:none}
+.h-note{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);z-index:5;width:max-content;max-width:92%;padding:10px 30px 9px;font:700 15px/1.3 var(--fd);letter-spacing:.08em;text-align:center}
+.h-note b{font-weight:800}
+@media (max-width:1060px){.hero{grid-template-columns:minmax(0,1fr) 330px;column-gap:30px}.stage{width:480px}}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;grid-template-rows:auto auto auto auto;min-height:0;padding-top:0}
+  .h-obj{grid-column:1;grid-row:1;height:min(78vw,330px);margin:0 auto;width:74%}
+  .stage{width:min(100vw,440px);bottom:-22px;transform:translateX(-50%)}
+  .h-note{display:none}
+  .h-band{grid-row:2;padding:22px 0 20px}
+  .h-band h1{font-size:clamp(40px,11.4vw,56px)}
+  .h-top{grid-row:3;padding:18px 0 0}
+  .h-top .kick{display:none}
+  .h-top .lead{font-size:16px}
+  .h-cta{grid-row:4;padding:16px 0 26px;gap:12px 18px}
+  .h-cta .btn{flex:1 1 auto}
+}
+
+/* ---------- services ---------- */
+.svc{padding:96px 0 100px}
+.board{padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.06)}
+.board .in{padding:46px 48px 40px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 0 0 40px rgba(0,0,0,.45);display:grid;grid-template-columns:1fr 1fr;gap:20px 64px;position:relative}
+.board .in::before,.board .in::after{content:"";position:absolute;top:14px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#eef0ef,#9da2a0 45%,#555a58)}
+.board .in::before{left:14px}.board .in::after{right:14px}
+.grp h3{font-size:30px;margin-bottom:6px}
+.grp .g-rule{height:7px;background:var(--rule);margin:10px 0 8px;opacity:.9}
+.row{display:grid;grid-template-columns:1fr auto;gap:2px 18px;padding:18px 0;border-bottom:1px solid rgba(207,213,216,.14);align-items:baseline}
+.row:last-child{border-bottom:0}
+.row .n{font:700 21px/1.25 var(--fd);letter-spacing:.03em}
+.row .p{font:800 30px/1 var(--fd);color:#e3e6e4;letter-spacing:.02em;white-space:nowrap}
+.row .d{grid-column:1/-1;font-size:15.5px;color:#aeb4b6;margin:0}
+.row .d i{font-style:normal;color:#8f989c;white-space:nowrap}
+.svc .note{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:28px;color:#d0ccc0}
+.svc .note p{margin:0}
+@media (max-width:860px){.board{padding:10px}.board .in{grid-template-columns:1fr;padding:34px 20px 22px}.svc{padding:70px 0 76px}}
+
+/* ---------- about ---------- */
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);position:relative}
+.ab-ph{position:relative;min-height:620px;background:#2a2f2d}
+.ab-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.2) contrast(1.05) brightness(.95)}
+.ab-ph::after{content:"";position:absolute;top:0;bottom:0;right:0;width:46px;background:var(--sett);background-color:#132a23;box-shadow:-2px 0 0 var(--ox)}
+.ab-tx{padding:90px var(--pad) 90px 64px;background:linear-gradient(rgba(14,20,26,.88),rgba(14,20,26,.92)),url(bg-tweed.webp) 0 0/192px}
+.ab-tx .sh{margin-bottom:26px}
+.ab-tx p{color:#d6d2c6;max-width:600px}
+.thistle{width:34px;height:52px;color:var(--pew);opacity:.9}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px;max-width:620px}
+.fact{padding:18px 20px 16px;border-radius:2px}
+.fact b{display:block;font:800 36px/1 var(--fd);letter-spacing:.02em;margin-bottom:6px}
+.fact span{font:500 15.5px/1.3 var(--fd);letter-spacing:.04em;color:#20272a}
+.ab-room{margin-top:30px;display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;max-width:620px}
+.ab-room .fr{padding:7px;aspect-ratio:4/3}
+.ab-room .fr div{width:100%;height:100%;background:url(https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=400&q=70&auto=format&fit=crop) center/cover,linear-gradient(135deg,#3a2e24,#1b1510);filter:saturate(.7)}
+.ab-room p{margin:0;font-size:15.5px;color:#bdb9ae}
+@media (max-width:900px){.about{grid-template-columns:1fr}.ab-ph{min-height:0;aspect-ratio:4/3.2}.ab-ph::after{top:auto;left:0;width:auto;height:30px;box-shadow:0 -2px 0 var(--ox)}.ab-tx{padding:56px 20px 64px}}
+@media (max-width:420px){.facts{grid-template-columns:1fr 1fr;gap:10px}.fact{padding:14px 12px 12px}.fact b{font-size:28px}.fact span{font-size:14px}.ab-room{grid-template-columns:110px 1fr}}
+
+/* ---------- gallery ---------- */
+.gal{padding:96px 0 100px;position:relative}
+.gal::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,9,8,.42),rgba(10,9,8,.55));pointer-events:none}
+.gal>*{position:relative}
+.ggrid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:22px}
+.gi{margin:0;display:flex;flex-direction:column;background:linear-gradient(165deg,#c9cccb,#8e9391 50%,#b6bab8);padding:6px 6px 0;box-shadow:0 14px 30px rgba(0,0,0,.5)}
+.gi .im{flex:1;min-height:0;background-color:#2c312f;background-size:cover;background-position:center;filter:saturate(.82) contrast(1.04)}
+.gi figcaption{margin:6px -6px 0;padding:9px 12px 8px;font:700 15px/1.2 var(--fd);letter-spacing:.06em;background:#22292d url(bg-slate.webp) 0 0/512px;color:#d4d9dc;text-shadow:0 -1px 0 rgba(0,0,0,.7)}
+.gi.t{grid-row:span 2}.gi.w{grid-column:span 2}
+@media (max-width:860px){.ggrid{grid-template-columns:1fr 1fr;grid-auto-rows:190px;gap:12px}.gi.w{grid-column:span 2}.ggrid{grid-auto-flow:dense}.gal{padding:70px 0 76px}.gi figcaption{font-size:14px;padding:8px 9px 7px}}
+
+/* ---------- team ---------- */
+.team{padding:96px 0 100px}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.bar-card{position:relative}
+.bar-card .ph{aspect-ratio:4/4.6;padding:10px;box-shadow:0 16px 34px rgba(0,0,0,.5)}
+.bar-card .ph div{width:100%;height:100%;background-size:cover;background-position:center;filter:grayscale(1) contrast(1.12) brightness(.92)}
+.bar-card .ph div::after{content:"";display:block;width:100%;height:100%;background:linear-gradient(180deg,rgba(30,62,52,.0),rgba(30,62,52,.35));mix-blend-mode:multiply}
+.label{position:relative;margin:-34px 22px 0;padding:16px 18px 14px;background:#e4ddcc;color:#18201f;box-shadow:0 6px 14px rgba(0,0,0,.45);outline:1.5px dashed rgba(122,34,40,.7);outline-offset:-7px}
+.label::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,var(--green2) 0 30%,var(--ox) 30% 34%,var(--navy) 34% 66%,var(--ox) 66% 70%,var(--green2) 70%)}
+.label h3{font-size:27px;margin:6px 0 4px;letter-spacing:.02em}
+.label .yrs{font:700 15px/1.3 var(--fd);letter-spacing:.08em;color:#6e2228;margin:0 0 4px}
+.label p{margin:0;font-size:15.5px;line-height:1.45;color:#2f3634}
+@media (max-width:900px){.tgrid{grid-template-columns:1fr;gap:42px;max-width:440px;margin:0 auto}.team{padding:70px 0 76px}}
+
+/* ---------- reviews ---------- */
+.rev{padding:96px 0 100px}
+.rgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;align-items:start}
+.plq{margin:0;padding:34px 24px 24px;box-shadow:0 18px 36px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.05),inset 0 0 30px rgba(0,0,0,.45);clip-path:polygon(0 3px,3% 0,30% 2px,62% 0,97% 2px,100% 0,100% 98%,96% 100%,55% 99%,18% 100%,0 99%)}
+.plq:nth-child(2){margin-top:34px}.plq:nth-child(4){margin-top:22px}
+.stars{display:flex;gap:3px;color:#cfd3d1;font-size:20px;letter-spacing:0;margin-bottom:12px}
+.plq blockquote{margin:0 0 16px;font-size:16.5px;line-height:1.55;color:#d9dde0}
+.plq cite{font:700 16px/1.2 var(--fd);letter-spacing:.06em;font-style:normal;color:var(--pew)}
+.plq cite small{display:block;font:500 14px/1.3 var(--fd);color:#8f989c;margin-top:3px;letter-spacing:.04em}
+@media (max-width:1060px){.rgrid{grid-template-columns:1fr 1fr}.plq:nth-child(n){margin-top:0}}
+@media (max-width:600px){.rgrid{grid-template-columns:1fr}.rev{padding:70px 0 76px}}
+
+/* ---------- booking ---------- */
+.book{padding:96px 0 100px}
+.desk{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:0;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.bform{padding:40px 44px 44px}
+.fs{border:0;margin:0 0 28px;padding:0}
+.fs legend{font:800 21px/1.2 var(--fd);letter-spacing:.04em;padding:0;margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.fs legend i{font-style:normal;display:inline-grid;place-items:center;width:30px;height:30px;font-size:16px;color:#131a1d;background:linear-gradient(165deg,#dfe2e0,#9ea3a1);border-radius:50%}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:flex;align-items:center;gap:10px;min-height:46px;padding:9px 16px 9px 12px;border:1px solid rgba(207,213,216,.3);background:rgba(10,14,18,.35);font:700 16px/1.2 var(--fd);letter-spacing:.03em;cursor:pointer;color:#dfe3e5}
+.chip span::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;border:2px solid #9aa1a4;box-shadow:inset 0 0 0 3px #1b2226}
+.chip span em{font-style:normal;color:#aab1b4;font-weight:500}
+.chip input:checked+span{border-color:#d5d9d7;background:var(--ox);color:#fff}
+.chip input:checked+span::before{background:#e7e2d6;border-color:#e7e2d6;box-shadow:inset 0 0 0 3px var(--ox)}
+.chip input:checked+span em{color:#f0d9d9}
+.chip input:focus-visible+span{outline:2px solid #e9d9a8;outline-offset:2px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.day{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px 8px;border:1px solid rgba(207,213,216,.3);background:rgba(10,14,18,.35);color:#dfe3e5;cursor:pointer;font:700 14px/1.1 var(--fd);letter-spacing:.03em}
+.day b{font-size:21px;font-weight:800}
+.day small{font-size:12px;font-weight:500;color:#9aa3a6}
+.day .sm{display:none}
+.day[aria-pressed=true]{background:var(--ox);border-color:#d5d9d7;color:#fff}
+.day[aria-pressed=true] small{color:#f0d9d9}
+.day:disabled{cursor:not-allowed;opacity:.5;background:transparent;border-style:dashed}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.times .hint{grid-column:1/-1;color:#a8afb2;font-size:15.5px;margin:0}
+.slot{min-height:42px;border:1px solid rgba(207,213,216,.3);background:rgba(10,14,18,.35);color:#dfe3e5;font:700 16px/1 var(--fd);cursor:pointer;letter-spacing:.03em}
+.slot[aria-pressed=true]{background:var(--ox);border-color:#d5d9d7;color:#fff}
+.slot:disabled{opacity:.42;text-decoration:line-through;cursor:not-allowed}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fld label{display:block;font:700 16px/1.2 var(--fd);letter-spacing:.04em;margin-bottom:8px}
+.fld input{width:100%;min-height:48px;padding:10px 14px;font:400 17px/1.2 var(--fb);font-feature-settings:"locl" 0;color:#151b1e;background:#e7e5df;border:0;border-bottom:3px solid #8d9290;border-radius:0}
+.fld input:focus{outline:2px solid #e9d9a8;outline-offset:1px}
+.err{display:none;margin:8px 0 0;font:600 15px/1.3 var(--fb);color:#ffb4ae}
+.bad .err{display:block}
+.bad .chips .chip span,.bad .days .day:not(:disabled),.bad .slot:not(:disabled),.bad input{border-color:#e08a83}
+.send{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;margin-top:6px}
+.send p{margin:0;font-size:14.5px;color:#a8afb2}
+.sum{padding:40px 30px;position:relative;display:flex;flex-direction:column;gap:14px}
+.sum h3{font-size:26px}
+.sum dl{margin:0;display:grid;gap:10px}
+.sum dt{font:700 13.5px/1 var(--fd);letter-spacing:.12em;color:#4d3a2a}
+.sum dd{margin:2px 0 0;font:700 18px/1.25 var(--fd);color:#141a1d;min-height:22px}
+.sum .tot{margin-top:auto;padding-top:14px;border-top:2px solid rgba(20,26,29,.4);display:flex;justify-content:space-between;align-items:baseline;font:800 22px/1 var(--fd);color:#141a1d}
+.ok{display:none;padding:56px 44px;text-align:left}
+.ok h3{font-size:clamp(32px,4vw,46px);margin:14px 0 14px}
+.ok p{max-width:560px;color:#d6dadc}
+.done .bform{display:none}.done .ok{display:block}
+@media (max-width:900px){.desk{grid-template-columns:1fr}.sum{order:-1;padding:26px 22px}.sum dl{grid-template-columns:1fr 1fr}.sum .tot{margin-top:6px}}
+@media (max-width:600px){.bform{padding:28px 16px 30px}.book{padding:70px 0 76px}.days{gap:5px}.day{padding:8px 0 7px;font-size:12.5px}.day b{font-size:18px}.day small{font-size:11px;letter-spacing:0}.day .lg{display:none}.day .sm{display:inline}.two{grid-template-columns:1fr}.chip span{font-size:15px}.ok{padding:40px 20px}}
+
+/* ---------- hours + contacts ---------- */
+.info{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0}
+.hrs{padding:90px 52px 90px var(--pad)}
+.hrs table{width:100%;border-collapse:collapse;font:700 19px/1.2 var(--fd);letter-spacing:.03em}
+.hrs td{padding:14px 0;border-bottom:1px solid rgba(207,213,216,.14)}
+.hrs td:last-child{text-align:right;font-weight:800}
+.hrs tr.today td{color:#fff}
+.hrs tr.today td:first-child{position:relative;padding-left:20px}
+.hrs tr.today td:first-child::before{content:"";position:absolute;left:0;top:50%;width:10px;height:10px;margin-top:-5px;background:var(--ox);box-shadow:0 0 0 2px #cfd3d1}
+.hrs tr.off td:last-child{color:#9aa3a6;font-weight:500}
+.hrs .hn{margin-top:16px;font-size:15.5px;color:#a8afb2}
+.cnt{padding:90px var(--pad) 90px 52px}
+.cnt .rows{display:grid;grid-template-columns:auto 1fr;gap:10px 22px;margin-bottom:26px;font-size:17.5px}
+.cnt .rows dt{font:700 14px/1.8 var(--fd);letter-spacing:.12em;color:var(--pew)}
+.cnt .rows dd{margin:0}
+.cnt .rows a{font:800 22px/1.2 var(--fd);letter-spacing:.05em;text-decoration:none}
+.mapfr{padding:12px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.map{position:relative;height:330px;background:
+  linear-gradient(rgba(30,38,42,.0),rgba(30,38,42,0)),
+  repeating-linear-gradient(0deg,transparent 0 46px,rgba(207,213,216,.12) 46px 49px),
+  repeating-linear-gradient(90deg,transparent 0 70px,rgba(207,213,216,.12) 70px 73px),
+  linear-gradient(28deg,transparent 48%,rgba(207,213,216,.18) 48% 51%,transparent 51%),#262e33}
+.map span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:700 15px/1.2 var(--fd);letter-spacing:.08em;color:#cfd5d8;background:#1b2226;padding:8px 12px}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.55) contrast(1.05)}
+@media (max-width:900px){.info{grid-template-columns:1fr}.hrs{padding:64px 20px 56px}.cnt{padding:56px 20px 64px}.map{height:280px}.hrs table{font-size:17px}}
+
+/* ---------- sign-off: the end of the plaid, with its fringe ---------- */
+.end{position:relative;padding:90px var(--pad) 0;text-align:center;background-color:#132a23;background-image:var(--sett)}
+.end .antl{width:120px;height:62px;color:#c9cdcb;margin:0 auto 18px;display:block}
+.end h2{font-size:clamp(38px,6vw,74px);line-height:1.04;text-shadow:0 3px 0 rgba(0,0,0,.45)}
+.nw{white-space:nowrap}
+.end p.s{margin:18px auto 30px;max-width:520px;color:#e0dcd0;font-size:18px}
+.end .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.foot{margin-top:70px;padding:24px 0 26px;border-top:9px solid transparent;border-image:var(--rule) 9;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;font:500 15px/1.4 var(--fd);letter-spacing:.06em;color:#d5d1c5;background:transparent}
+.foot a{text-decoration:none}
+.fringe{height:58px;background:
+  repeating-linear-gradient(90deg,#1e3e34 0 3px,transparent 3px 5px,#0c1215 5px 8px,transparent 8px 10px,#7a2228 10px 11px,transparent 11px 13px,#16302a 13px 16px,transparent 16px 18px);
+  -webkit-mask:linear-gradient(#000,#000) top/100% 6px no-repeat,repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 3px);
+  mask:linear-gradient(#000,#000) top/100% 6px no-repeat,repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 3px);
+  background-color:transparent;margin:0 calc(-1 * var(--pad))}
+.fringe-wrap{background:var(--ink);margin:0 calc(-1 * var(--pad));padding:0 var(--pad)}
+.fringe-wrap .fringe{background-color:transparent;clip-path:polygon(0 0,100% 0,100% 72%,97% 100%,93% 78%,89% 96%,84% 74%,79% 100%,74% 80%,69% 95%,63% 76%,58% 100%,52% 79%,47% 96%,41% 75%,36% 100%,30% 80%,25% 97%,19% 76%,14% 100%,8% 79%,3% 95%,0 78%)}
+</style>
+</head>
+<body>
+<a class="sr" href="#main">Към съдържанието</a>
+<header class="top">
+  <div class="bar wrap">
+    <a class="logo" href="#" aria-label="Бръснарница „Тартан“ — начало"><span class="plate pewter">ТАРТАН</span><small>бръснарница · София</small></a>
+    <nav class="nav" id="nav" aria-label="Основно меню">
+      <a href="#uslugi">Услуги и цени</a><a href="#za-nas">За нас</a><a href="#galeriya">Галерия</a><a href="#ekipat">Екипът</a><a href="#otzivi">Отзиви</a><a href="#kontakti">Контакти</a>
+    </nav>
+    <a class="tel" href="tel:+359888000000">0888 000 000</a>
+    <a class="btn ox book" href="#zapazi">Запази час</a>
+    <a class="btn pew call" href="tel:+359888000000"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Обади се</a>
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  </div>
+  <div class="sett-rule"></div>
+</header>
+
+<main id="main">
+<section class="hero wrap" id="nachalo" aria-labelledby="h1">
+  <div class="h-top">
+    <p class="kick">бръснарница в София · от 2016 г.</p>
+    <p class="lead">Подстригване, оформяне на брада и класическо бръснене с гореща кърпа. Трима бръснари, три стола и достатъчно време за всеки клиент.</p>
+  </div>
+  <div class="h-band">
+    <h1 id="h1"><span>Твърда ръка.</span><span class="l2">Мека пяна.</span></h1>
+  </div>
+  <div class="h-cta">
+    <a class="btn ox" href="#zapazi">Запази час</a>
+    <a class="ph" href="tel:+359888000000"><span><small>обадете се</small>0888 000 000</span></a>
+  </div>
+  <div class="h-obj">
+    <div class="stage" id="stage">
+      <picture>
+        <source media="(max-width:760px)" srcset="poster-m.webp" width="880" height="792">
+        <img data-poster src="poster.webp" width="1160" height="1044" alt="" fetchpriority="high" onerror="this.closest('.stage').classList.add('no-poster')">
+      </picture>
+      <svg class="fb" viewBox="0 0 600 540" aria-hidden="true">
+        <defs>
+          <linearGradient id="fbP" x1="0" x2="1"><stop offset="0" stop-color="#5d6260"/><stop offset=".3" stop-color="#c9cccb"/><stop offset=".55" stop-color="#8d9290"/><stop offset="1" stop-color="#4b504e"/></linearGradient>
+          <linearGradient id="fbS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a535a"/><stop offset="1" stop-color="#262d32"/></linearGradient>
+          <radialGradient id="fbL" cx=".4" cy=".35"><stop offset="0" stop-color="#fbf9f4"/><stop offset="1" stop-color="#cfc9bd"/></radialGradient>
+          <linearGradient id="fbK" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ece9e1"/><stop offset=".35" stop-color="#d6d2c8"/><stop offset=".55" stop-color="#2b2a28"/><stop offset=".8" stop-color="#77746e"/><stop offset="1" stop-color="#8d8a84"/></linearGradient>
+          <linearGradient id="fbO" x1="0" x2="1"><stop offset="0" stop-color="#4f3f2f"/><stop offset=".4" stop-color="#8a735a"/><stop offset="1" stop-color="#3f3226"/></linearGradient>
+        </defs>
+        <path d="M60 380 L540 372 L560 440 L44 452Z" fill="url(#fbS)"/><path d="M44 452 L560 440 L558 462 L46 476Z" fill="#1c2226"/>
+        <ellipse cx="236" cy="404" rx="120" ry="20" fill="#000" opacity=".35"/>
+        <path d="M110 230 C70 232 62 330 120 352" fill="none" stroke="url(#fbP)" stroke-width="14" stroke-linecap="round"/>
+        <rect x="128" y="196" width="210" height="208" rx="10" fill="url(#fbP)"/>
+        <rect x="128" y="226" width="210" height="8" fill="#6f7472"/><rect x="128" y="376" width="210" height="10" fill="#6f7472"/>
+        <path d="M118 206 C112 150 170 92 236 88 C300 92 356 150 348 206 C300 218 170 218 118 206Z" fill="url(#fbL)"/>
+        <path d="M150 170 C200 150 280 150 330 172 M170 132 C210 118 262 118 302 134" fill="none" stroke="#c4beb2" stroke-width="5" stroke-linecap="round"/>
+        <path d="M410 392 C402 360 404 336 414 318 L470 318 C480 336 482 360 474 392Z" fill="url(#fbO)"/>
+        <rect x="410" y="308" width="64" height="12" fill="#a6abaa"/>
+        <path d="M412 310 C398 260 404 210 442 196 C480 210 488 260 472 310Z" fill="url(#fbK)"/>
+      </svg>
+    </div>
+    <p class="h-note slate engr screws"><b>Пн–Пт</b> 9:00–20:00 · <b>Сб</b> 10:00–17:00</p>
+  </div>
+</section>
+
+<section class="svc tweed" id="uslugi" aria-labelledby="h-uslugi">
+  <div class="wrap">
+    <div class="sh"><p class="kick">подстригване · брада · бръснене</p><h2 id="h-uslugi">Услуги и цени</h2><p>Цените са крайни и включват измиване и оформяне. Всяка услуга може да се запази онлайн.</p></div>
+    <div class="board oak">
+      <div class="in slate">
+        <div class="grp">
+          <h3 class="engr">Коса</h3><div class="g-rule"></div>
+          <div class="row"><span class="n engr">Мъжко подстригване</span><span class="p">22 €</span><p class="d">Ножица и машинка, измиване и оформяне · <i>45 мин</i></p></div>
+          <div class="row"><span class="n engr">Скин фейд</span><span class="p">25 €</span><p class="d">Преливане до кожата и контур с бръснач · <i>50 мин</i></p></div>
+          <div class="row"><span class="n engr">Подстригване с машинка</span><span class="p">15 €</span><p class="d">Една или две дължини, без ножица · <i>25 мин</i></p></div>
+          <div class="row"><span class="n engr">Детско подстригване</span><span class="p">15 €</span><p class="d">За момчета до 12 години · <i>30 мин</i></p></div>
+        </div>
+        <div class="grp">
+          <h3 class="engr">Брада и бръснене</h3><div class="g-rule"></div>
+          <div class="row"><span class="n engr">Оформяне на брада</span><span class="p">14 €</span><p class="d">Машинка, ножица, контур с бръснач и топла кърпа · <i>25 мин</i></p></div>
+          <div class="row"><span class="n engr">Подстригване и брада</span><span class="p">34 €</span><p class="d">Мъжко подстригване и оформяне на брада наведнъж · <i>70 мин</i></p></div>
+          <div class="row"><span class="n engr">Бръснене с гореща кърпа</span><span class="p">28 €</span><p class="d">Пара, пяна с четка, бръснач и студен компрес · <i>45 мин</i></p></div>
+        </div>
+      </div>
+    </div>
+    <div class="note"><p>Плащане в брой или с карта.</p><a class="btn ox" href="#zapazi">Запази час</a></div>
+  </div>
+</section>
+
+<section class="about" id="za-nas" aria-labelledby="h-za-nas">
+  <div class="ab-ph"><img src="https://images.unsplash.com/photo-1532710093739-9470acff878f?w=1100&q=72&auto=format&fit=crop" alt="Бръснар нанася пяна с четка по брадата на клиент" loading="lazy" onerror="this.remove()"></div>
+  <div class="ab-tx">
+    <div class="sh">
+      <svg class="thistle" viewBox="0 0 34 52" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M17 51V26"/><path d="M17 40c-5-1-9-4-11-9 4 0 8 2 11 6M17 36c5-1 9-4 11-9-4 0-8 2-11 6"/><path d="M9 26c0-6 3.5-9 8-9s8 3 8 9c-2.5 1.6-13.5 1.6-16 0z"/><path d="M11 20l12 5M23 20l-12 5M17 17v9"/><path d="M10 16 7 4M13 15 11 2M17 15V1M21 15l2-13M24 16l3-12"/></g></svg>
+      <h2 id="h-za-nas">За нас</h2>
+    </div>
+    <p>„Тартан“ отвори врати през 2016 г. на ул. „Примерна“ 12. Работим с три стола и трима бръснари. Повечето ни клиенти сядат всеки път при един и същ майстор, който помни как ги подстригва.</p>
+    <p>Пяната се разбива с четка от язовечов косъм в калаена чаша, кърпите са горещи, бръсначите са със сменяеми ножчета за всеки клиент. Обзавеждането е от дъб и каменни плочи, а музиката е тиха.</p>
+    <div class="facts">
+      <div class="fact pewter"><b>2016</b><span>година на откриване</span></div>
+      <div class="fact pewter"><b>3</b><span>стола и трима бръснари</span></div>
+      <div class="fact pewter"><b>45 мин</b><span>мъжко подстригване</span></div>
+      <div class="fact pewter"><b>28 €</b><span>бръснене с гореща кърпа</span></div>
+    </div>
+    <div class="ab-room"><div class="fr oak"><div></div></div><p>Трите стола в салона на ул. „Примерна“ 12. Чакалнята е с кафе и вестници.</p></div>
+  </div>
+</section>
+
+<section class="gal oak" id="galeriya" aria-labelledby="h-gal">
+  <div class="wrap">
+    <div class="sh"><p class="kick">работа от последните месеци</p><h2 id="h-gal">Галерия</h2></div>
+    <div class="ggrid">
+      <figure class="gi t"><div class="im" role="img" aria-label="Скин фейд с оформена брада" style="background-image:url(https://images.unsplash.com/photo-1618049049816-43a00d5b0c3d?w=700&q=70&auto=format&fit=crop),linear-gradient(135deg,#3b4441,#1c2220)"></div><figcaption>Скин фейд и брада</figcaption></figure>
+      <figure class="gi w"><div class="im" role="img" aria-label="Бръснар прави скин фейд с машинка и гребен" style="background-image:url(https://images.unsplash.com/photo-1541533848490-bc8115cd6522?w=900&q=70&auto=format&fit=crop),linear-gradient(135deg,#3b4441,#1c2220);background-position:center 30%"></div><figcaption>Скин фейд с машинка</figcaption></figure>
+      <figure class="gi t"><div class="im" role="img" aria-label="Бръснене с бръснач на легнал клиент" style="background-image:url(https://images.unsplash.com/photo-1596728325488-58c87691e9af?w=700&q=70&auto=format&fit=crop),linear-gradient(135deg,#3b4441,#1c2220);background-position:40% center"></div><figcaption>Бръснене с бръснач</figcaption></figure>
+      <figure class="gi"><div class="im" role="img" aria-label="Преливане на тила с машинка" style="background-image:url(https://images.unsplash.com/photo-1599351431408-433ef72fe40b?w=600&q=70&auto=format&fit=crop),linear-gradient(135deg,#3b4441,#1c2220)"></div><figcaption>Преливане на тила</figcaption></figure>
+      <figure class="gi"><div class="im" role="img" aria-label="Текстурирана прическа отгоре и ниско преливане" style="background-image:url(https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&q=70&auto=format&fit=crop),linear-gradient(135deg,#3b4441,#1c2220)"></div><figcaption>Текстура отгоре</figcaption></figure>
+      <figure class="gi w"><div class="im" role="img" aria-label="Преливане с машинка и път отстрани" style="background-image:url(https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5?w=900&q=70&auto=format&fit=crop),linear-gradient(135deg,#3b4441,#1c2220);background-position:center 35%"></div><figcaption>Преливане с път отстрани</figcaption></figure>
+      <figure class="gi w"><div class="im" role="img" aria-label="Подстригване с ножица върху гребен" style="background-image:url(https://images.unsplash.com/photo-1647140655214-e4a2d914971f?w=900&q=70&auto=format&fit=crop),linear-gradient(135deg,#3b4441,#1c2220);background-position:center 40%"></div><figcaption>Ножица върху гребен</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="team tweed" id="ekipat" aria-labelledby="h-team">
+  <div class="wrap">
+    <div class="sh"><p class="kick">трима бръснари, три стола</p><h2 id="h-team">Екипът</h2><p>Можете да изберете бръснар при записването или да оставите на нас.</p></div>
+    <div class="tgrid">
+      <article class="bar-card">
+        <div class="ph oak"><div style="background-image:url(https://images.unsplash.com/photo-1567894340315-735d7c361db0?w=700&q=70&auto=format&fit=crop),linear-gradient(135deg,#3b4441,#1c2220);background-position:center 30%"></div></div>
+        <div class="label"><p class="yrs">14 години в занаята</p><h3>Дамян Стоев</h3><p>Класическо подстригване с ножица и бръснене с бръснач.</p></div>
+      </article>
+      <article class="bar-card">
+        <div class="ph oak"><div style="background-image:url(https://images.unsplash.com/photo-1622287162716-f311baa1a2b8?w=700&q=70&auto=format&fit=crop),linear-gradient(135deg,#3b4441,#1c2220);background-position:30% center"></div></div>
+        <div class="label"><p class="yrs">9 години в занаята</p><h3>Венелин Гълъбов</h3><p>Скин фейд и преливания с машинка.</p></div>
+      </article>
+      <article class="bar-card">
+        <div class="ph oak"><div style="background-image:url(https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=700&q=70&auto=format&fit=crop),linear-gradient(135deg,#3b4441,#1c2220);background-position:center 40%"></div></div>
+        <div class="label"><p class="yrs">6 години в занаята</p><h3>Желязко Пенев</h3><p>Оформяне на брада, контур и грижа за брадата.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="rev tartan" id="otzivi" aria-labelledby="h-rev">
+  <div class="wrap">
+    <div class="sh"><p class="kick">какво казват клиентите</p><h2 id="h-rev">Отзиви</h2></div>
+    <div class="rgrid">
+      <figure class="plq slate"><div class="stars" role="img" aria-label="5 от 5 звезди">★★★★★</div><blockquote>Ходя при Дамян от три години. Подстригването е еднакво всеки път, а горещата кърпа накрая е причината да не сменям бръснарницата.</blockquote><figcaption><cite>Леонид Т.<small>клиент от 2021 г.</small></cite></figcaption></figure>
+      <figure class="plq slate"><div class="stars" role="img" aria-label="5 от 5 звезди">★★★★★</div><blockquote>Записах се онлайн за събота и ме приеха точно в часа. Скин фейдът е чист, без стъпала, и стои добре и след две седмици.</blockquote><figcaption><cite>Симеон Д.<small>клиент от 2023 г.</small></cite></figcaption></figure>
+      <figure class="plq slate"><div class="stars" role="img" aria-label="5 от 5 звезди">★★★★★</div><blockquote>Първото ми истинско бръснене с бръснач. Без бързане, обясниха ми всяка стъпка, а кожата остана спокойна, без никакво раздразнение.</blockquote><figcaption><cite>Радко М.<small>клиент от 2024 г.</small></cite></figcaption></figure>
+      <figure class="plq slate"><div class="stars" role="img" aria-label="5 от 5 звезди">★★★★★</div><blockquote>Синът ми е на осем и вече иска да се подстригва само тук. Търпеливи са с децата, а аз междувременно си оформих брадата.</blockquote><figcaption><cite>Живко Б.<small>клиент от 2019 г.</small></cite></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="book oak" id="zapazi" aria-labelledby="h-book">
+  <div class="wrap">
+    <div class="sh"><p class="kick">отнема по-малко от минута</p><h2 id="h-book">Запази час</h2><p>Изберете услуга, бръснар, ден и час. Ще ви потвърдим по телефона.</p></div>
+    <div class="desk">
+      <div class="slate">
+        <form class="bform" id="bform" novalidate>
+          <fieldset class="fs" id="f-svc"><legend><i>1</i>Услуга</legend>
+            <div class="chips" id="svcs"></div>
+            <p class="err">Изберете услуга.</p>
+          </fieldset>
+          <fieldset class="fs" id="f-bar"><legend><i>2</i>Бръснар</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="bar" value="Дамян Стоев"><span>Дамян</span></label>
+              <label class="chip"><input type="radio" name="bar" value="Венелин Гълъбов"><span>Венелин</span></label>
+              <label class="chip"><input type="radio" name="bar" value="Желязко Пенев"><span>Желязко</span></label>
+              <label class="chip"><input type="radio" name="bar" value="Първия свободен бръснар"><span>Без значение</span></label>
+            </div>
+            <p class="err">Изберете бръснар.</p>
+          </fieldset>
+          <fieldset class="fs" id="f-day"><legend><i>3</i>Ден</legend>
+            <div class="days" id="days"></div>
+            <p class="err">Изберете ден.</p>
+          </fieldset>
+          <fieldset class="fs" id="f-time"><legend><i>4</i>Час</legend>
+            <div class="times" id="times"><p class="hint">Първо изберете ден.</p></div>
+            <p class="err">Изберете час.</p>
+          </fieldset>
+          <div class="two">
+            <div class="fs fld" id="f-name"><label for="nm">Вашето име</label><input id="nm" name="nm" autocomplete="name"><p class="err">Напишете името си.</p></div>
+            <div class="fs fld" id="f-tel"><label for="tl">Телефон за връзка</label><input id="tl" name="tl" type="tel" inputmode="tel" autocomplete="tel" placeholder="0888 000 000"><p class="err">Напишете телефон, например 0888 000 000.</p></div>
+          </div>
+          <div class="send"><button class="btn ox" type="submit">Запази час</button><p>Пример за демонстрация: формата не изпраща данни.</p></div>
+        </form>
+        <div class="ok" id="ok" tabindex="-1">
+          <div class="sett-rule" style="width:84px"></div>
+          <h3>Часът е запазен</h3>
+          <p id="okTxt"></p>
+          <p>Ако нещо се промени, обадете ни се на <a href="tel:+359888000000">0888 000 000</a>.</p>
+          <button class="btn pew" id="again" type="button">Нов час</button>
+        </div>
+      </div>
+      <aside class="sum pewter" aria-live="polite">
+        <h3>Вашият час</h3>
+        <dl>
+          <div><dt>услуга</dt><dd id="s-svc">—</dd></div>
+          <div><dt>бръснар</dt><dd id="s-bar">—</dd></div>
+          <div><dt>ден</dt><dd id="s-day">—</dd></div>
+          <div><dt>час</dt><dd id="s-time">—</dd></div>
+        </dl>
+        <div class="tot" id="s-tot" hidden><span>Цена</span><span id="s-price"></span></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="info slate" id="kontakti" aria-label="Работно време и контакти">
+  <div class="hrs">
+    <div class="sh"><p class="kick">без почивка за обяд</p><h2>Работно време</h2></div>
+    <table id="hrs">
+      <tr data-d="1"><td>Понеделник</td><td>9:00 – 20:00</td></tr>
+      <tr data-d="2"><td>Вторник</td><td>9:00 – 20:00</td></tr>
+      <tr data-d="3"><td>Сряда</td><td>9:00 – 20:00</td></tr>
+      <tr data-d="4"><td>Четвъртък</td><td>9:00 – 20:00</td></tr>
+      <tr data-d="5"><td>Петък</td><td>9:00 – 20:00</td></tr>
+      <tr data-d="6"><td>Събота</td><td>10:00 – 17:00</td></tr>
+      <tr data-d="0" class="off"><td>Неделя</td><td>почивен ден</td></tr>
+    </table>
+    <p class="hn">В официалните празници не работим.</p>
+  </div>
+  <div class="cnt tweed">
+    <div class="sh"><p class="kick">как да ни намерите</p><h2>Контакти</h2></div>
+    <dl class="rows">
+      <dt>адрес</dt><dd>ул. „Примерна“ 12, София</dd>
+      <dt>телефон</dt><dd><a href="tel:+359888000000">0888 000 000</a></dd>
+      <dt>вход</dt><dd>От улицата, на партерния етаж</dd>
+    </dl>
+    <div class="mapfr oak"><div class="map"><span>Картата се зарежда…</span><iframe title="Карта: ул. „Примерна“ 12, София" src="https://maps.google.com/maps?q=%D0%A1%D0%BE%D1%84%D0%B8%D1%8F&z=13&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div>
+  </div>
+</section>
+</main>
+
+<footer class="end">
+  <svg class="antl" viewBox="0 0 120 62" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><g id="ant"><path d="M54 60C50 52 41 46 33 38S20 20 22 4"/><path d="M45 50c-3-5-3-11 0-16M34 39c3-6 8-10 14-12M27 29c2-7 7-12 13-14M23 15c-4-4-6-8-6-13"/></g><use href="#ant" transform="translate(120 0) scale(-1 1)"/></g></svg>
+  <h2>Ще ви чакаме<br>с топла пяна.</h2>
+  <p class="s"><span class="nw">ул. „Примерна“ 12, София</span> · <span class="nw">Пн–Пт 9:00–20:00</span> · <span class="nw">Сб 10:00–17:00</span></p>
+  <div class="btns"><a class="btn ox" href="#zapazi">Запази час</a><a class="btn pew" href="tel:+359888000000">0888 000 000</a></div>
+  <div class="foot"><span>Бръснарница „Тартан“ · © 2026</span><span>ул. „Примерна“ 12, София · <a href="tel:+359888000000">0888 000 000</a></span></div>
+  <div class="fringe-wrap"><div class="fringe"></div></div>
+</footer>
+
+<script>
+(function(){
+  // mobile menu
+  var b=document.getElementById('burger'),n=document.getElementById('nav');
+  b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+  n.addEventListener('click',function(e){if(e.target.tagName==='A'){n.classList.remove('open');b.setAttribute('aria-expanded','false');}});
+
+  // today's row in the hours
+  var dw=new Date().getDay(),tr=document.querySelector('#hrs tr[data-d="'+dw+'"]');if(tr)tr.classList.add('today');
+
+  // ---------- booking demo ----------
+  var SV=[['Мъжко подстригване',22,45],['Скин фейд',25,50],['Подстригване с машинка',15,25],['Детско подстригване',15,30],['Оформяне на брада',14,25],['Подстригване и брада',34,70],['Бръснене с гореща кърпа',28,45]];
+  var box=document.getElementById('svcs');
+  SV.forEach(function(s,i){var l=document.createElement('label');l.className='chip';l.innerHTML='<input type="radio" name="svc" value="'+i+'"><span>'+s[0]+' <em>'+s[1]+' €</em></span>';box.appendChild(l);});
+  var WD=['неделя','понеделник','вторник','сряда','четвъртък','петък','събота'],WS=['Нд','Пн','Вт','Ср','Чт','Пт','Сб'],MO=['яну','фев','мар','апр','май','юни','юли','авг','сеп','окт','ное','дек'],MF=['януари','февруари','март','април','май','юни','юли','август','септември','октомври','ноември','декември'];
+  function easter(y){var a=y%4,b=y%7,c=y%19,d=(19*c+15)%30,e=(2*a+4*b-d+34)%7,m=Math.floor((d+e+114)/31),day=((d+e+114)%31)+1;var j=new Date(y,m-1,day);j.setDate(j.getDate()+13);return j;}
+  function key(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+  var hol={};
+  [new Date().getFullYear(),new Date().getFullYear()+1].forEach(function(y){
+    [[1,1],[3,3],[5,1],[5,6],[5,24],[9,6],[9,22],[12,24],[12,25],[12,26],[12,31]].forEach(function(p){hol[key(new Date(y,p[0]-1,p[1]))]=1;});
+    var e=easter(y);[-2,-1,0,1].forEach(function(o){var x=new Date(e);x.setDate(x.getDate()+o);hol[key(x)]=1;});
+  });
+  var st={svc:null,bar:null,day:null,time:null},days=document.getElementById('days'),times=document.getElementById('times');
+  var now=new Date(),start=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  for(var i=0;i<14;i++){
+    var d=new Date(start);d.setDate(d.getDate()+i);
+    var closed=d.getDay()===0||hol[key(d)],btn=document.createElement('button');
+    btn.type='button';btn.className='day';btn.setAttribute('aria-pressed','false');
+    btn.innerHTML=WS[d.getDay()]+'<b>'+d.getDate()+'</b><small>'+(closed?'<span class="lg">'+(d.getDay()===0?'почивен':'празник')+'</span><span class="sm">затв.</span>':MO[d.getMonth()])+'</small>';
+    btn.setAttribute('aria-label',WD[d.getDay()]+', '+d.getDate()+' '+MF[d.getMonth()]+(closed?' — затворено':''));
+    if(closed)btn.disabled=true;
+    btn.dataset.t=d.getTime();
+    days.appendChild(btn);
+  }
+  days.addEventListener('click',function(e){var t=e.target.closest('.day');if(!t||t.disabled)return;
+    days.querySelectorAll('.day').forEach(function(x){x.setAttribute('aria-pressed',x===t?'true':'false');});
+    st.day=new Date(+t.dataset.t);st.time=null;renderTimes();clear('f-day');summary();});
+  function renderTimes(){
+    times.innerHTML='';
+    if(!st.day){times.innerHTML='<p class="hint">Първо изберете ден.</p>';return;}
+    var sat=st.day.getDay()===6,from=sat?10:9,to=sat?16.5:19.5,isToday=key(st.day)===key(new Date()),nowH=new Date().getHours()+new Date().getMinutes()/60,seed=st.day.getDate()*7+st.day.getMonth(),any=false;
+    for(var h=from;h<=to;h+=0.5){
+      var s=document.createElement('button');s.type='button';s.className='slot';s.setAttribute('aria-pressed','false');
+      var lab=Math.floor(h)+':'+(h%1?'30':'00');s.textContent=lab;s.dataset.v=lab;
+      seed=(seed*37+11)%101;
+      if((isToday&&h<=nowH+0.5)||seed%5===0){s.disabled=true;s.setAttribute('aria-label',lab+' — зает');}else any=true;
+      times.appendChild(s);
+    }
+    if(!any)times.insertAdjacentHTML('afterbegin','<p class="hint">За този ден няма свободни часове. Изберете друг ден.</p>');
+  }
+  times.addEventListener('click',function(e){var t=e.target.closest('.slot');if(!t||t.disabled)return;
+    times.querySelectorAll('.slot').forEach(function(x){x.setAttribute('aria-pressed',x===t?'true':'false');});
+    st.time=t.dataset.v;clear('f-time');summary();});
+  var form=document.getElementById('bform');
+  form.addEventListener('change',function(e){
+    if(e.target.name==='svc'){st.svc=SV[+e.target.value];clear('f-svc');}
+    if(e.target.name==='bar'){st.bar=e.target.value;clear('f-bar');}
+    summary();});
+  form.addEventListener('input',function(e){if(e.target.id==='nm')clear('f-name');if(e.target.id==='tl')clear('f-tel');});
+  function clear(id){document.getElementById(id).classList.remove('bad');}
+  function dayTxt(d){return WD[d.getDay()]+', '+d.getDate()+' '+MF[d.getMonth()];}
+  function summary(){
+    document.getElementById('s-svc').textContent=st.svc?st.svc[0]+' · '+st.svc[2]+' мин':'—';
+    document.getElementById('s-bar').textContent=st.bar||'—';
+    document.getElementById('s-day').textContent=st.day?dayTxt(st.day):'—';
+    document.getElementById('s-time').textContent=st.time?st.time+' ч.':'—';
+    var t=document.getElementById('s-tot');t.hidden=!st.svc;if(st.svc)document.getElementById('s-price').textContent=st.svc[1]+' €';
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var nm=document.getElementById('nm').value.trim(),tl=document.getElementById('tl').value.replace(/[\s\-\/()]/g,'');
+    var bad=[];
+    if(!st.svc)bad.push('f-svc');if(!st.bar)bad.push('f-bar');if(!st.day)bad.push('f-day');if(!st.time)bad.push('f-time');
+    if(nm.length<2)bad.push('f-name');if(!/^(\+359|0)\d{8,9}$/.test(tl))bad.push('f-tel');
+    ['f-svc','f-bar','f-day','f-time','f-name','f-tel'].forEach(function(id){document.getElementById(id).classList.toggle('bad',bad.indexOf(id)>-1);});
+    if(bad.length){var f=document.getElementById(bad[0]);f.scrollIntoView({behavior:'smooth',block:'center'});var x=f.querySelector('input:not([type=radio]),button:not(:disabled),input');if(x)x.focus({preventScroll:true});return;}
+    document.getElementById('okTxt').textContent='Очакваме ви '+(st.day.getDay()===2?'във ':'в ')+dayTxt(st.day)+', в '+st.time+' ч. Услуга: „'+st.svc[0]+'“ ('+st.svc[1]+' €, около '+st.svc[2]+' мин). Бръснар: '+st.bar+'. Благодарим ви, '+nm+'!';
+    var sec=document.getElementById('zapazi');sec.classList.add('done');
+    var ok=document.getElementById('ok');ok.focus({preventScroll:true});sec.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  document.getElementById('again').addEventListener('click',function(){
+    form.reset();st={svc:null,bar:null,day:null,time:null};
+    days.querySelectorAll('.day').forEach(function(x){x.setAttribute('aria-pressed','false');});
+    renderTimes();summary();document.getElementById('zapazi').classList.remove('done');form.querySelector('input').focus();
+  });
+})();
+</script>
+<script type="module">
+  // 3D opens after the page has painted: load -> idle -> hero near the viewport -> mug.js.
+  // Weak devices, data saver and no WebGL keep the poster (three.js is never downloaded).
+  const host = document.getElementById('stage'), root = document.documentElement;
+  const nc = navigator.connection, nav = navigator;
+  const weak = !!(nc && nc.saveData) || (nav.deviceMemory && nav.deviceMemory <= 2) || (nav.hardwareConcurrency && nav.hardwareConcurrency <= 2);
+  const poster = () => { root.dataset.three = 'poster'; };
+  if (weak) poster();
+  else {
+    const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise(r => addEventListener('load', r, { once: true }));
+    const idle = () => new Promise(r => window.requestIdleCallback ? requestIdleCallback(r, { timeout: 1200 }) : setTimeout(r, 300));
+    const near = () => new Promise(r => {
+      if (!('IntersectionObserver' in window)) return r();
+      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); r(); } }, { rootMargin: '300px 0px' });
+      io.observe(host);
+    });
+    loaded.then(idle).then(near).then(() => {
+      const c = document.createElement('canvas');
+      const gl = c.getContext('webgl2') || c.getContext('webgl');
+      if (!gl) return poster();
+      const lose = gl.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext();
+      return import('./mug.js').then(m => m.mountMug(host)).then(ok => { if (!ok) poster(); });
+    }).catch(poster);
+  }
+</script>
+<!--TVBAR-->
+<style>
+.tvb{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;align-items:center;justify-content:space-between;gap:10px;height:60px;padding:0 16px;background:rgba(14,14,15,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,.12);font:500 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#f4f4f5}
+.tvb *{box-sizing:border-box}
+.tvb a.tvb-back{color:#f4f4f5;text-decoration:none;padding:10px 4px;white-space:nowrap}
+.tvb a.tvb-back:hover{text-decoration:underline}
+.tvb-code{color:#b9b9be;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tvb-code b{color:#fff;letter-spacing:.06em}
+.tvb-pick{flex:none;background:#fff;color:#0e0e0f;border:0;border-radius:999px;padding:12px 20px;font:700 14px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;min-height:44px}
+.tvb-pick:hover{background:#e7e7ea}
+.tvb :focus-visible,.tvm :focus-visible{outline:2px solid #4c8dff;outline-offset:2px}
+html body{padding-bottom:60px}
+@media(max-width:520px){.tvb-code span{display:none}.tvb a.tvb-back .tvb-l{display:none}.tvb-pick{padding:12px 16px}}
+.tvm{position:fixed;inset:0;z-index:2147483001;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.6);font:400 16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#17171a}
+.tvm.on{display:flex}
+.tvm-box{width:100%;max-width:440px;max-height:calc(100svh - 32px);overflow:auto;background:#fff;border-radius:14px;padding:26px 22px 22px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.tvm h2{margin:0 0 4px;font:700 22px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#17171a;letter-spacing:0}
+.tvm p.tvm-sub{margin:0 0 18px;color:#5b5b62;font-size:14px}
+.tvm label{display:block;margin:0 0 12px;font-size:13px;font-weight:600;color:#33333a}
+.tvm input,.tvm textarea{display:block;width:100%;margin-top:5px;padding:11px 12px;border:1px solid #cfcfd6;border-radius:8px;font:400 16px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#17171a;background:#fff}
+.tvm textarea{min-height:76px;resize:vertical}
+.tvm .tvm-hp{position:absolute;left:-9999px}
+.tvm-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;background:none;font-size:26px;line-height:1;color:#555;cursor:pointer}
+.tvm-send{width:100%;min-height:48px;border:0;border-radius:10px;background:#17171a;color:#fff;font:700 16px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;margin-top:4px}
+.tvm-send:disabled{opacity:.6}
+.tvm-msg{margin-top:12px;font-size:14px}
+.tvm-msg.err{color:#b42318}
+.tvm-ok{text-align:center;padding:10px 0}
+.tvm-ok b{display:block;font-size:20px;margin-bottom:6px}
+</style>
+<div class="tvb" role="region" aria-label="Избор на стил">
+  <a class="tvb-back" href="/">← <span class="tvb-l">Всички стилове</span></a>
+  <div class="tvb-code"><b>B22</b><span> · Тартан</span></div>
+  <button class="tvb-pick" type="button">Избирам този стил</button>
+</div>
+<div class="tvm" role="dialog" aria-modal="true" aria-labelledby="tvm-t">
+  <div class="tvm-box">
+    <button class="tvm-x" type="button" aria-label="Затвори">×</button>
+    <form class="tvm-f" novalidate>
+      <h2 id="tvm-t">Избирам стил B22</h2>
+      <p class="tvm-sub">Оставете данните си и ще се свържем с вас, за да направим този сайт за вашата бръснарница.</p>
+      <input type="hidden" name="code" value="B22"><input type="hidden" name="tname" value="Тартан">
+      <label>Вашето име<input name="name" autocomplete="name" required></label>
+      <label>Име на бръснарницата<input name="shop" autocomplete="organization"></label>
+      <label>Телефон<input name="phone" type="tel" autocomplete="tel" required></label>
+      <label>Имейл<input name="email" type="email" autocomplete="email"></label>
+      <label>Град<input name="city" autocomplete="address-level2"></label>
+      <label>Бележка (по желание)<textarea name="note"></textarea></label>
+      <label class="tvm-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <button class="tvm-send" type="submit">Изпрати</button>
+      <div class="tvm-msg" aria-live="polite"></div>
+    </form>
+  </div>
+</div>
+<script>
+(function(){var m=document.querySelector('.tvm'),f=m.querySelector('form'),msg=m.querySelector('.tvm-msg'),last;
+function open(){last=document.activeElement;m.classList.add('on');setTimeout(function(){f.name.focus()},30)}
+function close(){m.classList.remove('on');last&&last.focus&&last.focus()}
+document.querySelector('.tvb-pick').addEventListener('click',open);
+m.querySelector('.tvm-x').addEventListener('click',close);
+m.addEventListener('click',function(e){if(e.target===m)close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('on'))close()});
+f.addEventListener('submit',function(e){e.preventDefault();msg.className='tvm-msg';
+ if(f.name.value.trim().length<2){msg.className+=' err';msg.textContent='Моля, въведете вашето име.';f.name.focus();return}
+ if(f.phone.value.replace(/\D/g,'').length<6){msg.className+=' err';msg.textContent='Моля, въведете телефон за връзка.';f.phone.focus();return}
+ var b=f.querySelector('.tvm-send');b.disabled=true;b.textContent='Изпращане…';
+ fetch('/izbor.php',{method:'POST',body:new FormData(f)}).then(function(r){return r.json()}).then(function(j){
+  if(j&&j.ok){f.innerHTML='<div class="tvm-ok"><b>Благодарим!</b>Получихме избора ви за стил B22. Ще се свържем с вас скоро.</div>'}
+  else{throw new Error(j&&j.error||'')}
+ }).catch(function(err){b.disabled=false;b.textContent='Изпрати';msg.className+=' err';msg.textContent=(err&&err.message)||'Не успяхме да изпратим формата. Обадете ни се или опитайте отново.'})});
+})();
+</script>
+<!--/TVBAR-->
+</body>
+</html>

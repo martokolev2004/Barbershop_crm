@@ -1,0 +1,14 @@
+{
+ "code": "B04",
+ "name": "Цех 12",
+ "style": "Индустриален цех, графит и оранжево",
+ "desc": "Мъжка бръснарница: графит, бетон и сигнално оранжево, технически чертежи и машинка в разглобен изглед — за модерни бръснарници с мъжки, занаятчийски характер.",
+ "swatches": [
+  "#131415",
+  "#2a2d31",
+  "#ff5b1a",
+  "#e9e6e0"
+ ],
+ "fonts": "Oswald + IBM Plex Mono + Onest",
+ "concept": "Industrial machine-shop / engineering blueprint: the barbershop as a precision workshop ('haircut with 0.5 mm tolerance'). Hero is one full-width drawing sheet: giant condensed type overlapping a Three.js hair clipper that assembles and explodes into labelled parts (blades, screws, motor, taper lever, housing) with live leader-line callouts and a title block. Concrete-textured background, riveted steel plates, numbered drawing sheets with varied openings, spec-table price list, work-order booking with Bulgarian day chips, site-plan map."
+}

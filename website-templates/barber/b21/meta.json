@@ -1,0 +1,14 @@
+{
+ "code": "B21",
+ "name": "Контур",
+ "style": "Швейцарски типографски стил",
+ "desc": "Строга модернистична мрежа, огромен гротеск, черно-бели снимки и един сигнален червен — за бръснарница, която държи на точността и реда.",
+ "swatches": [
+  "#121212",
+  "#dedcd6",
+  "#d2231a",
+  "#8f9397"
+ ],
+ "fonts": "Inter Tight",
+ "concept": "SWISS INTERNATIONAL TYPOGRAPHIC STYLE (Zürich/Basel 1957–70) as a barbershop: off-black ink + stern concrete-white + ONE signal red + cold grey (no gold, no navy, no cream/mustard poster red field), Inter Tight 400–900 only (one grotesk family, tabular numerals), a visible 12-column hairline grid, strictly flush-left asymmetric layouts, objective black-and-white photography, rules and real numbers (prices, hours, years, chairs) as the only ornament, no section numbering or gimmicks. Hero = Swiss photo-poster on the grid: four info columns on top, a black rectangle occupying the last four columns, and a Three.js barber NECK-DUSTER (short chunky black lacquered turned handle with a bead, clean signal-red turned ball knob, matte brushed aluminium ferrule, full slightly domed thick head of warm-white natural bristle: textured core + ~6000 tapered curved instanced strands) lying on the diagonal so its handle sits on concrete and its white fan on the black block, turning slowly about its own axis with a visible decaying dusting flick on every wake (scroll/touch/pointer) and a soft studio shadow; giant staggered headline «Точен контур. / Чист врат.» below (second line indented three columns). Services as a typographic table with huge tabular prices, about with a big photo + four large fact numerals, a modular B&W gallery with the title as a grid cell, team as ruled tabular rows (photo · name · years · speciality), reviews in four columns with red stars, booking with a 7-column Monday-first calendar (Sundays/holidays shown closed), hours as a Swiss bar chart on an 8–21 h axis, grayscale map, sign-off = the sentence «До следващото подстригване» ending in a red square full stop above four footer columns."
+}

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="a-chair" viewBox="0 0 400 440">
+ <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path pathLength="1" class="dl" d="M118 410 C118 400 168 396 212 396 C256 396 306 400 306 410 C306 420 256 424 212 424 C168 424 118 420 118 410 Z"/>
+  <path pathLength="1" class="dl" d="M118 410 V416 C118 426 168 430 212 430 C256 430 306 426 306 416 V410"/>
+  <path pathLength="1" class="dl" d="M198 320 V397 M226 320 V397 M190 320 H234 M207 328 V390"/>
+  <path pathLength="1" class="dl" d="M226 386 L270 398 C277 400 278 407 271 408 L262 406"/>
+  <path pathLength="1" class="dl" d="M120 306 L128 320 H314 L322 306"/>
+  <path pathLength="1" class="dl" d="M114 268 H324 C334 268 340 276 338 286 L336 294 C334 302 328 306 320 306 H120 C110 306 104 298 106 288 L108 280 C109 273 111 268 114 268 Z"/>
+  <path pathLength="1" class="dl" d="M282 268 L300 110 C301 101 307 96 316 96 H342 C351 96 357 102 356 111 L336 268"/>
+  <path pathLength="1" class="dl" d="M316 104 L302 262 M332 104 L320 262"/>
+  <path pathLength="1" class="dl" d="M316 96 L318 72 M334 96 L336 72"/>
+  <path pathLength="1" class="dl" d="M300 36 C300 28 306 22 314 22 H344 C352 22 358 28 357 36 L354 56 C353 64 347 70 339 70 H313 C305 70 299 64 299 56 Z"/>
+  <path pathLength="1" class="dl" d="M128 214 H304 C311 214 315 220 315 226 C315 232 311 237 304 237 H128 C121 237 116 232 116 226 C116 220 121 214 128 214 Z"/>
+  <path pathLength="1" class="dl" d="M142 237 C136 248 135 258 138 268 M292 237 V268"/>
+  <path pathLength="1" class="dl" d="M118 306 L92 370 M130 310 L106 370"/>
+  <path pathLength="1" class="dl" d="M62 370 H132 C138 370 141 376 137 380 L132 385 H60 C53 385 51 379 55 375 Z"/>
+  <path pathLength="1" class="dl" d="M338 290 L360 314 C363 318 368 316 366 311"/>
+ </g>
+</symbol>
+<symbol id="a-towel" viewBox="0 0 220 200">
+ <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M20 170 H200 C206 170 208 176 204 180 L200 186 H24 L16 180 C12 176 14 170 20 170 Z"/>
+  <path d="M60 114 H168 C182 114 192 126 192 140 C192 154 182 166 168 166 H60"/>
+  <circle cx="60" cy="140" r="26"/>
+  <path d="M60 132 C66 132 70 136 70 142 C70 150 62 154 56 150 C48 146 48 134 56 128 C64 122 76 126 80 134"/>
+  <path d="M106 116 C110 130 110 150 106 164 M146 116 C150 130 150 150 146 164"/>
+ </g>
+ <g class="steam" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+  <path d="M92 100 C82 84 102 74 92 58 C84 46 98 36 94 24"/>
+  <path d="M124 100 C114 84 134 74 124 58 C116 46 130 36 126 24"/>
+  <path d="M156 100 C146 84 166 74 156 58 C148 46 162 36 158 24"/>
+ </g>
+</symbol>
+<symbol id="a-razor" viewBox="0 0 240 140">
+ <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M104 61 C80 68 50 82 24 98 C14 104 15 117 27 115 C53 105 82 91 104 81"/>
+  <path d="M100 68 C76 78 50 92 26 106" stroke-width=".9" opacity=".55"/>
+  <path d="M105 58 C140 56 172 54 198 53 C210 53 216 60 215 70 C214 80 210 87 202 89 L132 92 C124 92 119 88 117 82 C114 80 110 79 105 77 Z"/>
+  <path d="M106 63 C140 61 174 59 211 59" stroke-width="1.1"/>
+  <path d="M132 88 C160 87 184 86 204 85" stroke-width=".9"/>
+  <path d="M122 75 C150 73 180 71 208 72" stroke-width=".8" opacity=".45"/>
+  <path d="M105 58 C96 55 88 55 85 60 C83 65 86 69 91 67"/>
+  <path d="M92 57 v-3 M96 56 v-3 M100 56 v-3" stroke-width="1"/>
+  <circle cx="101" cy="70" r="6" stroke-width="1"/>
+  <circle cx="101" cy="70" r="2.6"/>
+  <circle cx="24" cy="107" r="2.2"/>
+ </g>
+</symbol>
+<symbol id="a-comb" viewBox="0 0 240 140">
+ <g transform="rotate(-4 120 70)" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M30 46 H204 C212 46 216 50 216 54 V56 C216 59 213 60 210 60 H30 C26 60 24 58 24 54 V52 C24 48 26 46 30 46 Z"/>
+  <path d="M30 50 H208" opacity=".45"/>
+  <path d="M36 60 L37.2 86 Q38.2 89 39.2 86 L40.4 60 M45 60 L46.2 86 Q47.2 89 48.2 86 L49.4 60 M54 60 L55.2 86 Q56.2 89 57.2 86 L58.4 60 M63 60 L64.2 86 Q65.2 89 66.2 86 L67.4 60 M72 60 L73.2 86 Q74.2 89 75.2 86 L76.4 60 M81 60 L82.2 86 Q83.2 89 84.2 86 L85.4 60 M90 60 L91.2 86 Q92.2 89 93.2 86 L94.4 60 M99 60 L100.2 86 Q101.2 89 102.2 86 L103.4 60 M108 60 L109.2 86 Q110.2 89 111.2 86 L112.4 60 M117 60 L118.2 86 Q119.2 89 120.2 86 L121.4 60 M124 60 L124.6 80 Q125.3 82.5 126 80 L126.6 60 M129 60 L129.6 80 Q130.3 82.5 131 80 L131.6 60 M134 60 L134.6 80 Q135.3 82.5 136 80 L136.6 60 M139 60 L139.6 80 Q140.3 82.5 141 80 L141.6 60 M144 60 L144.6 80 Q145.3 82.5 146 80 L146.6 60 M149 60 L149.6 80 Q150.3 82.5 151 80 L151.6 60 M154 60 L154.6 80 Q155.3 82.5 156 80 L156.6 60 M159 60 L159.6 80 Q160.3 82.5 161 80 L161.6 60 M164 60 L164.6 80 Q165.3 82.5 166 80 L166.6 60 M169 60 L169.6 80 Q170.3 82.5 171 80 L171.6 60 M174 60 L174.6 80 Q175.3 82.5 176 80 L176.6 60 M179 60 L179.6 80 Q180.3 82.5 181 80 L181.6 60 M184 60 L184.6 80 Q185.3 82.5 186 80 L186.6 60 M189 60 L189.6 80 Q190.3 82.5 191 80 L191.6 60 M194 60 L194.6 80 Q195.3 82.5 196 80 L196.6 60 M199 60 L199.6 80 Q200.3 82.5 201 80 L201.6 60 M204 60 L204.6 80 Q205.3 82.5 206 80 L206.6 60"/>
+  <path d="M120 60 V70" opacity=".5"/>
+ </g>
+</symbol>
+<symbol id="a-brush" viewBox="0 0 240 140">
+ <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M104 66 C96 58 84 50 84 34 C84 17 100 7 120 7 C140 7 156 17 156 34 C156 50 144 58 136 66"/>
+  <path d="M98 22 C104 15 112 12 120 12" opacity=".5"/>
+  <path d="M90 28 q2 -3 4 -1 M146 26 q2 -2 4 1 M110 9 q2 -2 4 0 M128 9 q2 -2 4 0" stroke-width=".9" opacity=".7"/>
+  <path d="M102 66 H138 C141 66 142 68 142 70 V72 C142 74 141 75 138 75 H102 C99 75 98 74 98 72 V70 C98 68 99 66 102 66 Z"/>
+  <path d="M104 75 C102 82 103 88 108 92 C99 98 97 108 101 118 H139 C143 108 141 98 132 92 C137 88 138 82 136 75"/>
+  <path d="M108 92 H132 M102 106 H138" stroke-width="1"/>
+  <path d="M95 118 H145 C147 118 148 120 148 122 V124 C148 126 147 127 145 127 H95 C93 127 92 126 92 124 V122 C92 120 93 118 95 118 Z"/>
+  <path d="M106 98 C104 104 104 110 106 114" opacity=".5"/>
+  <path d="M70 131 H170" opacity=".4"/>
+ </g>
+</symbol>
+<symbol id="a-clipper" viewBox="0 0 240 140">
+ <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M48 50 H166 C188 50 202 61 202 70 C202 79 188 90 166 90 H48 Z"/>
+  <path d="M34 46 H48 V94 H34 Z"/>
+  <path d="M34 52 H24 M34 58 H24 M34 64 H24 M34 70 H24 M34 76 H24 M34 82 H24 M34 88 H24"/>
+  <path d="M112 62 H136 C140 62 142 66 142 70 C142 74 140 78 136 78 H112 C108 78 106 74 106 70 C106 66 108 62 112 62 Z"/>
+  <path d="M120 66 V74"/>
+  <path d="M160 56 V84 M168 56 V84 M176 58 V82"/>
+  <path d="M202 70 C216 70 222 86 228 104"/>
+  <path d="M56 56 H96" opacity=".6"/>
+ </g>
+</symbol>
+<symbol id="a-scissors" viewBox="0 0 240 140">
+ <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M112 64 L210 46 C216 45 219 50 214 53 L128 73 Z"/>
+  <path d="M112 76 L210 94 C216 95 219 90 214 87 L128 67 Z"/>
+  <path d="M130 70 L208 51 M130 70 L208 89" stroke-width=".8" opacity=".5"/>
+  <path d="M79 50 C94 54 104 58 114 65 M80 58 C92 61 102 65 112 70 M79 90 C94 86 104 82 114 75 M80 82 C92 79 102 75 112 70"/>
+  <ellipse cx="62" cy="52" rx="19" ry="13"/><ellipse cx="62" cy="52" rx="12" ry="7"/>
+  <ellipse cx="62" cy="88" rx="19" ry="13"/><ellipse cx="62" cy="88" rx="12" ry="7"/>
+  <path d="M48 98 C42 108 36 112 28 112"/>
+  <circle cx="120" cy="70" r="3.6" fill="var(--washi,#f4f2ed)"/><circle cx="120" cy="70" r="1.2"/>
+ </g>
+</symbol>
+</defs>
+</svg>

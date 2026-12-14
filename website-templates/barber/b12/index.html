@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Синкоп — бръснарница в София</title>
+<meta name="description" content="Бръснарница «Синкоп» — подстригване, фейд, брада и бръснене в духа на джаза от 50-те. ул. „Примерна“ 12, София · 0888 000 000.">
+<meta name="theme-color" content="#1a2a96">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="image" href="poster.webp" media="(min-width:601px)" fetchpriority="high">
+<link rel="preload" as="image" href="poster-m.webp" media="(max-width:600px)" fetchpriority="high">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script>/* PERF3D: preload three.js for the hero tin, except on data saver / weak devices (they keep the poster) */(function(){var n=navigator,c=n.connection;if((c&&c.saveData)||(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2))return;['https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js','https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js'].forEach(function(h){var l=document.createElement('link');l.rel='modulepreload';l.href=h;document.head.appendChild(l)})})()</script>
+<link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Science+Gothic:wdth,wght@50..200,300..900&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  --blue:#1a2a96; --blue2:#13207a; --blue3:#2c41c9; --ink:#0d0e14; --paper:#efe9dc; --paper2:#e4dccb; --yel:#ffd23f; --mut:#c5cbea; --dim:#9aa2cf;
+  --g:"Science Gothic","Arial Narrow",sans-serif; --s:"Old Standard TT",Georgia,serif;
+  --pad:clamp(18px,4vw,56px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--paper);font:400 17px/1.6 var(--s);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+::selection{background:var(--yel);color:var(--ink)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--pad)}
+.g{font-family:var(--g)}
+.x{font-stretch:200%;font-weight:900}          /* extended heavy */
+.c{font-stretch:50%;font-weight:900}           /* ultra-condensed heavy */
+.lbl{font:600 12px/1.2 var(--g);font-stretch:140%;letter-spacing:.16em;text-transform:uppercase}
+.yel{color:var(--yel)}
+.tint{position:relative;overflow:hidden;background:var(--blue)}
+.tint .photo{position:absolute;inset:0;background-size:cover;background-position:center;filter:grayscale(1) contrast(1.15) brightness(1.4);mix-blend-mode:multiply}
+.tint.y{background:var(--yel)}
+.tint.k{background:#d9d4c8}
+.tint.k .photo{mix-blend-mode:normal;filter:grayscale(1) contrast(1.3)}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:60;transition:background .3s;border-bottom:1px solid transparent}
+.top.scrolled{background:rgba(13,14,20,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-color:rgba(239,233,220,.12)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:70px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo i{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,var(--yel) 0 22%,var(--ink) 23% 27%,#24252e 28% 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.logo b{font:900 22px/1 var(--g);font-stretch:200%;letter-spacing:.02em}
+.logo small{display:block;font:600 9.5px/1.2 var(--g);font-stretch:130%;letter-spacing:.2em;color:var(--mut);margin-top:3px}
+.nav{margin-left:auto;display:flex;gap:24px}
+.nav a{font:700 12.5px/1 var(--g);font-stretch:130%;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--mut);padding:8px 0;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--paper);border-color:var(--yel)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 26px;background:var(--yel);color:var(--ink);font:900 14px/1 var(--g);font-stretch:160%;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:5px 5px 0 var(--ink)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.btn.ghost{background:transparent;color:var(--paper);box-shadow:none;border:2px solid var(--paper)}
+.btn.ghost:hover{background:var(--paper);color:var(--ink);transform:none}
+.top .btn{min-height:40px;padding:0 16px;font-size:12px;box-shadow:none;white-space:nowrap}
+.call{display:none;align-items:center;min-height:42px;padding:0 12px;border:2px solid var(--yel);color:var(--yel);font:900 12px/1 var(--g);font-stretch:140%;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.burger{display:none;margin-left:auto;width:46px;height:46px;border:2px solid var(--paper);background:transparent;color:var(--paper);cursor:pointer;position:relative}
+.burger span,.burger span::before,.burger span::after{position:absolute;left:11px;width:20px;height:2px;background:currentColor;content:"";transition:transform .25s}
+.burger span{top:21px}.burger span::before{left:0;top:-7px}.burger span::after{left:0;top:7px}
+.menu-open .burger span{background:transparent}
+.menu-open .burger span::before{transform:translateY(7px) rotate(45deg)}
+.menu-open .burger span::after{transform:translateY(-7px) rotate(-45deg)}
+
+/* hero */
+.hero{position:relative;padding:96px 0 40px;background:var(--ink);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:0;align-items:stretch;position:relative}
+.sleeve{position:relative;aspect-ratio:1;align-self:start;background:var(--blue);container-type:inline-size;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.5);z-index:2}
+.sleeve::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.07),transparent 40%),radial-gradient(120% 90% at 0 100%,rgba(0,0,0,.18),transparent 60%)}
+.sl-photo{position:absolute;right:0;top:0;width:60%;height:57%}
+.sl-cat{position:absolute;right:3.5cqw;top:3.5cqw;z-index:2;color:var(--yel);font:900 3.2cqw/1 var(--g);font-stretch:160%;letter-spacing:.06em}
+.sl-label{position:absolute;left:5cqw;top:5cqw;font:700 2.5cqw/1.25 var(--g);font-stretch:150%;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.sl-label b{display:block;color:var(--paper);font-weight:900}
+.sleeve .sl-name{margin:0;position:absolute;left:4cqw;top:15cqw;line-height:.8;text-transform:uppercase;color:var(--paper)}
+.sleeve .sl-name .w1{display:block;font:900 19.5cqw/.82 var(--g);font-stretch:200%;letter-spacing:-.01em}
+.sleeve .sl-name .w2{display:block;font:900 40cqw/.74 var(--g);font-stretch:50%;color:var(--paper);letter-spacing:-.01em;margin-top:1cqw;text-shadow:0 .4cqw 1.6cqw rgba(13,14,20,.35)}
+.sl-yel{position:absolute;right:0;bottom:0;width:52%;height:32%;background:var(--yel);color:var(--ink);padding:3.6cqw 3.6cqw 3cqw;display:flex;flex-direction:column;justify-content:space-between}
+.sl-yel ol{margin:0;padding:0;list-style:none;font:800 2.9cqw/1.24 var(--g);font-stretch:120%;text-transform:uppercase;letter-spacing:.02em}
+.sl-yel ol li span{display:inline-block;width:5cqw;font-weight:600}
+.sl-yel small{font:700 2.2cqw/1.3 var(--g);font-stretch:140%;letter-spacing:.12em;text-transform:uppercase}
+.sl-side{position:absolute;left:5cqw;bottom:4.2cqw;max-width:36cqw;font:800 2.2cqw/1.5 var(--g);font-stretch:150%;letter-spacing:.2em;color:var(--mut);text-transform:uppercase}
+.sl-side b{display:block;color:var(--yel);font-weight:900}
+.right{position:relative;min-height:100%;display:flex;flex-direction:column}
+.stage{position:relative;flex:1 1 auto;min-height:270px;margin-top:0}
+#tin{position:absolute;left:0;top:0;width:100%;height:100%;display:block;z-index:3;opacity:0;transition:opacity .4s ease}
+.three-on #tin{opacity:1}
+/* poster = the same tin rendered from the live scene, sized the way the 3D camera frames it */
+.tin-post{position:absolute;inset:0;z-index:3;container-type:size;pointer-events:none}
+.tin-post img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:none;height:auto;width:100%;width:219.5cqh}
+@container (max-aspect-ratio:1.8){.tin-post img{width:116.9cqw}}
+@media(max-width:600px){.tin-post img{width:187.8cqh}@container (max-aspect-ratio:1.8){.tin-post img{width:100cqw}}}
+.no-gl .tin-post{display:none}
+.tin-fallback{display:none;position:absolute;left:0;top:0;width:100%;height:100%;z-index:3}
+.no-gl #tin{display:none}
+.no-gl .tin-fallback{display:block}
+.promise{margin:10px 0 0;font:900 clamp(24px,2.4vw,32px)/1.02 var(--g);font-stretch:135%;text-transform:uppercase;color:var(--paper);letter-spacing:-.005em}
+.promise span{display:block;color:var(--yel);font-stretch:60%;font-size:1.32em;line-height:.95}
+.r-copy{position:relative;z-index:4;padding:6px 0 0 clamp(26px,4vw,64px);max-width:640px;margin-left:auto;text-align:right}
+.r-copy .lbl{color:var(--yel)}
+.r-copy p{margin:12px 0 0;color:#d3d7ef;font-size:16.5px}
+.r-copy p.vow{margin-top:8px;font-size:15px;color:var(--mut)}
+.r-copy p.vow b{color:var(--yel);font-weight:400;font-style:italic}
+.r-copy p em{color:var(--paper)}
+.r-foot{position:relative;z-index:4;display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:flex-end;margin-top:22px}
+.r-cap{position:absolute;z-index:4;right:0;bottom:0;color:var(--dim);font:600 11px/1.4 var(--g);font-stretch:130%;letter-spacing:.14em;text-transform:uppercase;max-width:none;margin:0;white-space:nowrap}
+.r-cap b{color:var(--paper)}
+
+/* sections */
+.sec{position:relative;padding:40px 0 44px}
+#sesia{padding-bottom:28px}
+.paper{background:var(--paper);color:var(--ink)}
+.bluebg{background:var(--blue);color:var(--paper)}
+.ttl{margin:0;font:900 clamp(40px,7.4vw,104px)/.86 var(--g);text-transform:uppercase;letter-spacing:-.005em;overflow-wrap:break-word}
+.ttl .x{font-size:.78em}
+.liner-grid .ttl{font-size:clamp(40px,5.6vw,80px)}
+.ttl .c{font-stretch:50%}
+.ttl .x{font-stretch:200%}
+.cat{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.cat b{text-transform:uppercase;background:var(--yel);color:var(--ink);padding:5px 9px;font:900 12px/1 var(--g);font-stretch:150%;letter-spacing:.1em}
+
+/* tracklist */
+.back{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);min-width:0;gap:clamp(26px,4vw,60px);align-items:start;margin-top:30px}
+.tracks{list-style:none;margin:0;padding:0;border-top:4px solid var(--ink)}
+.trk{display:grid;grid-template-columns:52px 1fr auto;gap:4px 16px;padding:16px 0;border-bottom:1px solid rgba(13,14,20,.2);align-items:baseline}
+.trk .n{font:900 30px/1 var(--g);font-stretch:60%;color:var(--blue)}
+.trk h3{margin:0;font:900 clamp(19px,2vw,25px)/1.1 var(--g);font-stretch:150%;text-transform:uppercase;letter-spacing:-.005em}
+.trk h3 small{font:600 15px var(--s);font-style:italic;letter-spacing:0;text-transform:none;color:#454852;margin-left:8px}
+.trk .p{font:900 clamp(24px,2.4vw,30px)/1 var(--g);font-stretch:90%;white-space:nowrap}
+.trk p{grid-column:2/4;margin:0;color:#3b3e48;font-size:15.5px;line-height:1.45}
+.trk:hover .n{color:var(--ink);background:var(--yel)}
+.notes-box{background:var(--blue);color:var(--paper);padding:26px 24px;position:relative}
+.notes-box h4{margin:0 0 12px;font:900 22px/1.1 var(--g);font-stretch:170%;text-transform:uppercase}
+.notes-box dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:15px}
+.notes-box dt{font:700 11px/1.6 var(--g);font-stretch:140%;letter-spacing:.14em;text-transform:uppercase;color:var(--yel)}
+.notes-box dd{margin:0}
+.notes-box .tech{margin-top:18px;padding-top:14px;border-top:1px solid rgba(239,233,220,.3);font:700 11px/1.6 var(--g);font-stretch:140%;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.mini-lp{display:flex;gap:16px;align-items:center;margin-top:18px}
+.mini-lp i{flex:none;width:76px;height:76px;border-radius:50%;background:radial-gradient(circle,var(--ink) 0 3%,var(--yel) 4% 30%,#16171f 31% 33%,transparent 34%),repeating-radial-gradient(circle,#14151c 0 2px,#22232c 2px 3px);box-shadow:0 6px 14px rgba(0,0,0,.35);animation:spin 3.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mini-lp span{font-size:14px;color:var(--mut);font-style:italic}
+
+/* liner notes */
+.liner-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(26px,4vw,60px);align-items:start}
+.liner-ph{aspect-ratio:1;position:relative}
+.liner-ph figcaption{position:absolute;left:0;bottom:0;background:var(--ink);color:var(--paper);padding:8px 12px;font:700 11px/1.3 var(--g);font-stretch:140%;letter-spacing:.14em;text-transform:uppercase;z-index:2}
+.liner-ph .num{position:absolute;left:0;top:0;z-index:2;display:flex;align-items:stretch;background:var(--yel);color:var(--ink);font:900 11px/1.2 var(--g);font-stretch:150%;letter-spacing:.12em;text-transform:uppercase}
+.liner-ph .num b{display:grid;place-items:center;padding:8px 12px;background:var(--ink);color:var(--yel);font-size:24px;letter-spacing:0;font-stretch:80%}
+.liner-ph .num span{display:flex;flex-direction:column;justify-content:center;padding:6px 12px}
+.cols{columns:2;column-gap:36px;margin-top:22px;color:#e6e8f6}
+.cols p{margin:0 0 14px;font-size:16.5px}
+.cols p:first-child::first-letter{float:left;font:900 74px/.8 var(--g);font-stretch:200%;color:var(--yel);margin:6px 10px 0 0}
+.sign{margin-top:8px;font-style:italic;color:var(--mut)}
+.pull{margin:26px 0 0;padding:18px 0 0;border-top:4px solid var(--yel);font:900 clamp(24px,2.6vw,34px)/1.15 var(--g);font-stretch:120%;text-transform:uppercase}
+
+/* personnel */
+.pers-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;border-bottom:4px solid var(--paper);padding-bottom:18px;margin-bottom:28px}
+.pers-head p{max-width:420px;margin:0;color:var(--mut)}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.mus{margin:0}
+.mus .tint{aspect-ratio:1}
+.mus .tint .photo{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.mus:hover .tint .photo{transform:scale(1.06)}
+.mus .tint span{text-transform:uppercase;position:absolute;left:10px;top:10px;z-index:2;background:var(--ink);color:var(--yel);padding:4px 7px;font:900 11px/1 var(--g);font-stretch:150%;letter-spacing:.1em}
+.mus h3{margin:14px 0 2px;font:900 23px/1.05 var(--g);font-stretch:120%;text-transform:uppercase}
+.mus .inst{font-style:italic;color:var(--yel);font-size:16px}
+.mus p{margin:8px 0 0;color:var(--mut);font-size:15px;line-height:1.5}
+
+/* catalogue (gallery) */
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.lp{margin:0;position:relative;aspect-ratio:1;container-type:inline-size;box-shadow:0 14px 30px rgba(13,14,20,.25);transition:transform .35s}
+.lp:hover{transform:translateY(-6px) rotate(-1deg)}
+.lp .tint{position:absolute;inset:0}
+.lp .tint{background:#4058e6}
+.lp .tint.y{background:var(--yel)}
+.lp .tint .photo{filter:grayscale(1) contrast(1) brightness(2.1)}
+.lp .tint.k .photo{filter:grayscale(1) contrast(1.1) brightness(1.3)}
+.lp figcaption{position:absolute;z-index:2;inset:auto 0 0 0;padding:3.6cqw 5cqw;display:flex;justify-content:space-between;align-items:center;gap:4cqw;background:var(--ink);color:var(--paper)}
+.lp figcaption b{font:900 6.8cqw/1 var(--g);font-stretch:190%;text-transform:uppercase;white-space:nowrap}
+.lp figcaption span{font:800 3.4cqw/1.2 var(--g);font-stretch:140%;letter-spacing:.1em;white-space:nowrap;opacity:.9}
+.lp.v2 figcaption{inset:auto auto 0 0;width:auto;max-width:100%;flex-direction:column;align-items:flex-start;gap:1.6cqw;padding:4cqw 5cqw 4.4cqw}
+.lp.v2 figcaption b{font-size:14cqw;font-stretch:50%;line-height:.86}
+.lp.v3 figcaption{inset:38% 0 auto 0}
+.lp.v3 figcaption{flex-direction:column;align-items:flex-start;gap:1.4cqw}
+.lp.v3 figcaption b{font-size:7cqw;font-stretch:100%}
+.lp figcaption b,.lp figcaption span{min-width:0}
+.cy figcaption{background:var(--yel);color:var(--ink)}
+.cb figcaption{background:var(--blue);color:var(--paper)}
+.cb figcaption span{color:var(--yel)}
+.cp figcaption{background:var(--paper);color:var(--ink)}
+.cp figcaption span{color:var(--blue)}
+
+/* reviews */
+.press{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:22px;margin-top:28px}
+.q{margin:0;padding:22px 22px 20px;border-top:5px solid var(--ink);background:var(--paper2);display:flex;flex-direction:column}
+.q:first-child{background:var(--blue);color:var(--paper);border-top-color:var(--yel)}
+.q .stars{font:900 15px var(--g);letter-spacing:.2em;color:var(--blue)}
+.q:first-child .stars{color:var(--yel)}
+.q blockquote{margin:12px 0 18px;font-size:18px;line-height:1.5}
+.q:first-child blockquote{font:900 clamp(22px,2.2vw,28px)/1.2 var(--g);font-stretch:110%;text-transform:uppercase}
+.q figcaption{margin-top:auto;font:800 12px/1.3 var(--g);font-stretch:140%;letter-spacing:.12em;text-transform:uppercase}
+.q figcaption i{display:block;font:italic 400 14px var(--s);letter-spacing:0;text-transform:none;opacity:.8;margin-top:3px}
+
+/* booking coupon */
+.coupon{position:relative;background:var(--paper);color:var(--ink);max-width:1000px;margin:28px auto 0;padding:clamp(22px,3.4vw,40px);border:3px dashed var(--ink);outline:10px solid var(--paper)}
+.coupon .cut{position:absolute;top:-17px;left:28px;background:var(--blue);color:var(--paper);padding:0 8px;font:900 18px/1 var(--g)}
+.coupon-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;border-bottom:4px solid var(--ink);padding-bottom:14px;margin-bottom:22px}
+.coupon-head h3{margin:0;font:900 clamp(26px,3vw,38px)/1 var(--g);font-stretch:170%;text-transform:uppercase}
+.coupon-head{flex-direction:column;gap:6px}
+.coupon-head span{font:italic 400 15px/1.3 var(--s);text-align:left;white-space:nowrap;color:#3b3e48}
+.qf{border:0;margin:0 0 22px;padding:0;min-width:0}
+.qf legend,.qf .lg{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:0;font:900 15px/1 var(--g);font-stretch:150%;letter-spacing:.08em;text-transform:uppercase}
+.qf legend i,.qf .lg i{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;background:var(--blue);color:var(--paper);font-size:13px;letter-spacing:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip label{display:inline-flex;gap:8px;align-items:center;min-height:46px;padding:8px 14px;border:2px solid var(--ink);cursor:pointer;font-size:16px;background:#fff8ea;transition:background .15s}
+.chip label small{font:800 13px var(--g);font-stretch:110%}
+.chip label:hover{background:#fff}
+.chip input:checked + label{background:var(--ink);color:var(--yel)}
+.chip input:focus-visible + label{outline:3px solid var(--blue);outline-offset:2px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day,.slot{border:2px solid var(--ink);background:#fff8ea;color:var(--ink);cursor:pointer;font-family:var(--g)}
+.day{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 2px;min-height:62px}
+.day small{font:800 10.5px var(--g);font-stretch:130%;letter-spacing:.08em;text-transform:uppercase}
+.day b{font:900 22px/1 var(--g);font-stretch:80%}
+.day[aria-pressed="true"],.slot[aria-pressed="true"]{background:var(--blue);color:var(--paper);border-color:var(--blue)}
+.day:disabled,.slot:disabled{opacity:.35;cursor:not-allowed;border-style:dashed}
+.slot:disabled{text-decoration:line-through}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px;margin-top:10px}
+.slot{min-height:44px;font:800 16px var(--g);font-stretch:100%}
+.note{margin:10px 0 0;color:#454852;font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field span{display:block;font:800 12px var(--g);font-stretch:140%;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.field input{width:100%;min-height:50px;padding:10px 12px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:400 17px var(--s);border-radius:0}
+.field input:focus{outline:3px solid var(--blue);outline-offset:0}
+.field.bad input{border-color:#c0261f}
+.err{display:block;color:#b3201a;font:700 13.5px/1.4 var(--s);margin-top:6px}
+.send{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;border-top:2px solid var(--ink);padding-top:20px}
+.send p{margin:0;max-width:440px;font-size:14.5px;color:#454852}
+.done{display:none;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.done.on{display:grid}
+.label45{width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,var(--paper) 0 3.5%,var(--yel) 4% 46%,#15161d 47% 48%,transparent 49%),repeating-radial-gradient(circle,#15161d 0 2px,#262733 2px 3px);display:grid;place-items:center;position:relative;animation:spin 2.4s linear infinite;box-shadow:0 12px 26px rgba(0,0,0,.3)}
+.label45 span{position:absolute;top:31%;font:900 11px/1.1 var(--g);font-stretch:150%;text-align:center;color:var(--ink);letter-spacing:.06em}
+.done h3{margin:0 0 10px;font:900 clamp(28px,3.4vw,42px)/1 var(--g);font-stretch:160%;text-transform:uppercase}
+.done dl{margin:0 0 18px;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:16px}
+.done dt{font:800 11.5px/1.7 var(--g);font-stretch:140%;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.done dd{margin:0}
+
+/* programme */
+.prog-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,4vw,56px);align-items:stretch;margin-top:26px}
+.gig{list-style:none;margin:0;padding:0;border-top:4px solid var(--paper)}
+.gig li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:14px 0;border-bottom:1px solid rgba(239,233,220,.2);align-items:baseline}
+.gig b{font:900 clamp(20px,2.1vw,27px)/1 var(--g);font-stretch:135%;text-transform:uppercase}
+.gig span{text-transform:uppercase;font:900 clamp(22px,2.6vw,32px)/1 var(--g);font-stretch:70%;color:var(--yel)}
+.gig li.off span{color:var(--dim);font-size:20px;font-stretch:120%}
+.gig li.today b{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;min-width:0}
+.gig li.today b::after{content:"днес";background:var(--yel);color:var(--ink);padding:4px 7px;font-size:11px;line-height:1;font-stretch:140%;letter-spacing:.1em}
+.now{margin:12px 0 0;color:var(--mut);font-style:italic}
+.addr{margin:22px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 18px}
+.addr dt{font:800 12px/1.7 var(--g);font-stretch:140%;letter-spacing:.12em;text-transform:uppercase;color:var(--yel)}
+.addr dd{margin:0;font-size:19px}
+.addr a{text-decoration:none;border-bottom:2px solid var(--yel)}
+.map{position:relative;background:var(--blue);min-height:420px;overflow:hidden}
+.map iframe{position:absolute;left:12px;top:12px;width:calc(100% - 24px);height:calc(100% - 96px);border:0;filter:grayscale(.35) contrast(1.05)}
+.map .btn{position:absolute;left:20px;bottom:20px}
+
+/* footer */
+footer{background:var(--ink);padding:30px 0 34px;border-top:1px solid rgba(239,233,220,.12)}
+.runout{position:relative;height:74px;margin:0 0 30px;background:repeating-linear-gradient(180deg,#1b1c25 0 1px,#0d0e14 1px 3px,#262734 3px 4px,#0d0e14 4px 6px);border-top:3px solid var(--yel);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--pad);overflow:hidden}
+.runout i{font:italic 400 15px/1.3 var(--s);color:#b9bfdf;letter-spacing:.06em;white-space:nowrap;background:#0d0e14;padding:2px 10px;box-shadow:0 0 0 1px rgba(239,233,220,.08)}
+.runout i + i{color:var(--dim)}
+.sleeve-back{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:start;border-bottom:1px solid rgba(239,233,220,.16);padding-bottom:26px}
+.sleeve-back h3{margin:0 0 12px;font:900 12px/1.2 var(--g);font-stretch:150%;letter-spacing:.16em;text-transform:uppercase;color:var(--yel)}
+.credits{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:15px;color:#d3d7ef}
+.credits dt{font-style:italic;color:var(--dim)}
+.credits dd{margin:0}
+.catlist{list-style:none;margin:0;padding:0;font:800 13px/1.15 var(--g);font-stretch:115%;letter-spacing:.04em;text-transform:uppercase}
+.catlist li{border-bottom:1px solid rgba(239,233,220,.12)}
+.catlist a{display:flex;gap:14px;padding:10px 0;text-decoration:none;color:var(--paper)}
+.catlist a span{flex:none;white-space:nowrap;color:var(--dim);font-weight:600;min-width:84px}
+.catlist a:hover{color:var(--yel)}
+.side-b p{margin:0 0 16px;color:#d3d7ef;font-size:16px}
+.side-b strong{display:block;margin-bottom:8px;font:900 clamp(26px,2.6vw,34px)/1 var(--g);font-stretch:60%;text-transform:uppercase;color:var(--paper)}
+.f-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:18px;color:var(--mut);font-size:14px}
+.f-row nav{display:flex;gap:18px;flex-wrap:wrap}
+.f-row a{text-decoration:none}
+.f-row a:hover{color:var(--yel)}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+
+@media (max-width:1060px){
+  .nav{gap:14px}.nav a{font-size:11.5px;letter-spacing:.08em}
+  .team{grid-template-columns:repeat(2,1fr)}
+  .press{grid-template-columns:1fr 1fr}.q:first-child{grid-column:1/-1}
+}
+@media (max-width:900px){
+  .nav,.top .btn{display:none}
+  .burger{display:block;margin-left:10px;flex:none}
+  .call{display:inline-flex;margin-left:auto}
+
+  .menu-open .nav{display:flex;position:fixed;inset:70px 0 0;flex-direction:column;gap:0;background:var(--blue);padding:22px var(--pad)}
+  .menu-open .nav a{font-size:28px;font-stretch:150%;color:var(--paper);padding:14px 0;border-bottom:1px solid rgba(239,233,220,.25)}
+  .menu-open .top{background:var(--ink)}
+  .hero{padding-top:84px}
+  .hero-grid{grid-template-columns:1fr}
+  .right{min-height:0}
+  .sleeve{width:100%;max-width:300px;margin:0 auto}
+  .stage{flex:none;height:min(260px,66vw);min-height:0;margin:14px calc(-1 * var(--pad)) 0}
+  #tin{left:0;width:100%}
+  .tin-fallback{left:0;width:100%}
+  .r-copy{text-align:left;margin:18px 0 0;padding:0;max-width:none}
+  .r-foot{position:static;justify-content:flex-start;margin-top:20px}
+  .r-cap{left:auto;right:var(--pad);bottom:8px;text-align:right}
+  .back,.liner-grid,.prog-grid{grid-template-columns:1fr}
+  .sleeve-back{grid-template-columns:1fr 1fr}.side-b{grid-column:1/-1}
+  .cat-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){
+  .top .wrap{gap:10px}
+  .logo{gap:8px}.logo i{width:28px;height:28px;flex:none}
+  .logo b{font-size:17px;font-stretch:150%}.logo small{font-size:8px;font-stretch:100%;letter-spacing:.06em;white-space:nowrap}
+  .call{padding:0 9px;font-size:11px;letter-spacing:.04em;min-height:40px}
+  .burger{width:42px;height:42px}.burger span{left:9px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .ttl{font-size:46px}.ttl .x{font-size:.72em}
+  #belezhki{padding-top:22px}#pesni{padding-bottom:30px}
+  .sleeve-back{grid-template-columns:1fr}
+  .runout{height:64px}.runout i{font-size:13px}.runout i + i{display:none}
+  .cols{columns:1}
+  .team{grid-template-columns:1fr 1fr;gap:18px 12px}
+  .mus h3{font-size:18px}
+  .mus p{font-size:14px}
+  .press{grid-template-columns:1fr}
+  .lp figcaption{flex-direction:column;align-items:flex-start;gap:3px;padding:7px 9px 8px}
+  .lp figcaption b{font-size:10cqw;font-stretch:120%}
+  .lp.v2 figcaption b{font-size:15cqw}
+  .lp.v3 figcaption b{font-size:8.4cqw;font-stretch:100%}
+  .lp figcaption span{font-size:10px;letter-spacing:.06em}
+  .trk{grid-template-columns:44px minmax(0,1fr) auto;gap:4px 12px}
+  .trk .n{font-size:26px}
+  .trk h3{font-size:17px;font-stretch:115%;overflow-wrap:anywhere}
+  .trk .p{font-size:22px}
+  .trk h3 small{display:block;margin:4px 0 0}
+  .two{grid-template-columns:1fr}
+  .days{gap:4px}
+  .day{min-height:56px}.day b{font-size:18px}.day small{font-size:9px}
+  .done{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .done dl{text-align:left}
+  .send .btn{width:100%}
+  .map{min-height:420px}
+  #programa{padding-bottom:16px}
+  .gig b{font-size:20px;font-stretch:120%}.gig span{font-size:22px}
+  .coupon{outline-width:6px}
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="#nachalo" aria-label="Синкоп — към началото"><i aria-hidden="true"></i><span><b>СИНКОП</b><small>БРЪСНАРНИЦА · СОФИЯ</small></span></a>
+    <nav class="nav" id="nav" aria-label="Основна навигация">
+      <a href="#pesni">Цени</a><a href="#belezhki">За нас</a><a href="#personal">Екип</a><a href="#katalog">Галерия</a><a href="#programa">Работно време</a>
+    </nav>
+    <a class="btn" href="#sesia">Запиши час</a>
+    <a class="call" href="tel:0888000000">Обади се</a>
+    <button class="burger" id="burger" aria-label="Отвори менюто" aria-expanded="false" aria-controls="nav"><span></span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="nachalo">
+  <div class="wrap hero-grid">
+    <div class="sleeve" aria-label="Обложка на плочата: Синкоп — бръснарница в София">
+      <div class="sl-photo tint" role="img" aria-label="Бръснар оформя контура на брада"><div class="photo" style="background-image:url(https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=900&q=75&auto=format&fit=crop&h=860&crop=entropy),linear-gradient(160deg,#2c41c9,#13207a)"></div></div>
+      <span class="sl-cat">ОТ 2015</span>
+      <div class="sl-label">Бръснарница · <b style="display:inline">София</b></div>
+      <p class="sl-name" aria-hidden="true"><span class="w1">Син</span><span class="w2">коп</span></p>
+      <span class="sl-side"><b>Пн–Пт 10–20</b>Сб 10–18 ч.</span>
+      <div class="sl-yel">
+        <ol><li><span>1</span>Подстригване</li><li><span>2</span>Фейд</li><li><span>3</span>Брада</li><li><span>4</span>Бръснене</li></ol>
+        <small>ул. „Примерна“ 12, София</small>
+      </div>
+    </div>
+    <div class="right">
+      <div class="r-copy">
+        <span class="lbl">Бръснарница в София</span>
+        <h1 class="promise">Излизате точно<span>както поискахте</span></h1>
+        <p>Фейд, подстригване с ножица, оформяне на брада и бръснене с гореща кърпа. Четирима бръснари, кафе и джаз на грамофон.</p>
+        <div class="r-foot"><a class="btn" href="#sesia">Запиши час</a><a class="btn ghost" href="#pesni">Цени</a></div>
+      </div>
+      <div class="stage" id="stage">
+        <div class="tin-post"><picture><source media="(max-width:600px)" srcset="poster-m.webp" width="487" height="321"><img data-poster src="poster.webp" width="889" height="405" alt="" fetchpriority="high" onerror="document.getElementById('stage').classList.add('no-gl')"></picture></div>
+        <canvas id="tin" aria-hidden="true"></canvas>
+        <p class="r-cap"><b>Помадата, която използваме</b></p>
+        <svg class="tin-fallback" viewBox="20 100 440 246" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="fbAlu" x1="0" x2="1"><stop offset="0" stop-color="#5f6571"/><stop offset=".14" stop-color="#d9dee6"/><stop offset=".3" stop-color="#8d94a0"/><stop offset=".52" stop-color="#f4f6fa"/><stop offset=".72" stop-color="#9097a3"/><stop offset=".9" stop-color="#c6ccd5"/><stop offset="1" stop-color="#555a64"/></linearGradient>
+            <linearGradient id="fbRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2f4f8"/><stop offset=".45" stop-color="#9aa1ad"/><stop offset=".7" stop-color="#e4e8ee"/><stop offset="1" stop-color="#6d7380"/></linearGradient>
+            <linearGradient id="fbBand" x1="0" x2="1"><stop offset="0" stop-color="#0c1458"/><stop offset=".25" stop-color="#1f32b4"/><stop offset=".5" stop-color="#2c41c9"/><stop offset=".78" stop-color="#1a2a96"/><stop offset="1" stop-color="#0a1150"/></linearGradient>
+            <radialGradient id="fbPom" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#5b78ff"/><stop offset=".45" stop-color="#1d3fe0"/><stop offset="1" stop-color="#0a1c7c"/></radialGradient>
+            <linearGradient id="fbShade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset=".75" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>
+            <pattern id="fbKnurl" width="4" height="10" patternUnits="userSpaceOnUse"><rect width="4" height="10" fill="#9aa1ad"/><rect width="1.4" height="10" fill="#eef1f5"/><rect x="2.2" width="1.2" height="10" fill="#4b505a"/></pattern>
+            <filter id="fbBlur" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="7"/></filter>
+            <path id="fbArc" d="M50 240 A100 62 0 0 0 250 240"/>
+          </defs>
+          <ellipse cx="338" cy="214" rx="118" ry="30" fill="#000" opacity=".5" filter="url(#fbBlur)"/>
+          <ellipse cx="160" cy="300" rx="126" ry="36" fill="#000" opacity=".55" filter="url(#fbBlur)"/>
+          <!-- lid lying behind, label up -->
+          <path d="M222 182 V199 A108 67 0 0 0 438 199 V182 A108 67 0 0 1 222 182Z" fill="url(#fbKnurl)"/>
+          <path d="M222 182 V199 A108 67 0 0 0 438 199 V182 A108 67 0 0 1 222 182Z" fill="url(#fbShade)"/>
+          <ellipse cx="330" cy="182" rx="108" ry="67" fill="url(#fbRim)"/>
+          <ellipse cx="330" cy="182" rx="100" ry="62" fill="#111219"/>
+          <g fill="none" stroke="#2b2d3b" stroke-width="1"><ellipse cx="330" cy="182" rx="94" ry="58"/><ellipse cx="330" cy="182" rx="88" ry="54.5"/><ellipse cx="330" cy="182" rx="82" ry="51"/><ellipse cx="330" cy="182" rx="76" ry="47"/><ellipse cx="330" cy="182" rx="70" ry="43.5"/><ellipse cx="330" cy="182" rx="64" ry="39.5"/></g>
+          <g fill="none" stroke="#07080c" stroke-width="2.2"><ellipse cx="330" cy="182" rx="85" ry="52.7"/><ellipse cx="330" cy="182" rx="73" ry="45.3"/></g>
+          <path d="M250 160 A92 57 0 0 1 330 125" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="7" stroke-linecap="round"/>
+          <ellipse cx="330" cy="182" rx="56" ry="34.7" fill="#ffd23f" stroke="#1a2a96" stroke-width="1.5"/>
+          <g transform="translate(330 182) scale(1 .62)" text-anchor="middle" font-family="Science Gothic, Arial Narrow, sans-serif" fill="#0d0e14">
+            <text y="-10" font-size="17" font-weight="900" fill="#1a2a96" textLength="84" lengthAdjust="spacingAndGlyphs">СИНКОП</text>
+            <text y="6" font-size="8" font-weight="800" letter-spacing=".5">ПОМАДА</text>
+            <text y="36" font-size="8" font-weight="800" letter-spacing=".5">СИНКОП · СОФИЯ</text>
+            <circle cy="18" r="3" fill="#0d0e14"/>
+          </g>
+          <!-- tin body -->
+          <path d="M46 204 V262 A104 64 0 0 0 254 262 V204 A104 64 0 0 1 46 204Z" fill="url(#fbAlu)"/>
+          <path d="M48 216 V252 A102 63 0 0 0 252 252 V216 A102 63 0 0 1 48 216Z" fill="url(#fbBand)"/>
+          <g fill="none" stroke="#ffd23f" stroke-width="2.6"><path d="M48 221 A102 63 0 0 0 252 221"/><path d="M48 247 A102 63 0 0 0 252 247"/></g>
+          <text font-family="Science Gothic, Arial Narrow, sans-serif" font-size="17" font-weight="900" fill="#efe9dc" letter-spacing="2" style="font-stretch:170%"><textPath href="#fbArc" startOffset="50%" text-anchor="middle">СИНКОП</textPath></text>
+          <path d="M46 204 V262 A104 64 0 0 0 254 262 V204 A104 64 0 0 1 46 204Z" fill="url(#fbShade)"/>
+          <path d="M70 230 V268" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>
+          <!-- rim, neck, pomade -->
+          <ellipse cx="150" cy="204" rx="104" ry="64" fill="url(#fbRim)"/>
+          <ellipse cx="150" cy="203" rx="96" ry="59" fill="#7d8491"/>
+          <ellipse cx="150" cy="204" rx="92" ry="56.5" fill="url(#fbPom)"/>
+          <path d="M92 190 C110 160 170 152 205 172 C176 160 128 166 104 192Z" fill="#fff" opacity=".28"/>
+          <path d="M118 214 C128 236 178 236 192 214 C200 200 186 186 166 190" fill="none" stroke="#6e88ff" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+          <ellipse cx="176" cy="212" rx="20" ry="10" fill="#0d2390" opacity=".7"/>
+          <path d="M157 214 A20 10 0 0 0 196 214" fill="none" stroke="#7d95ff" stroke-width="2" opacity=".8"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRACKLIST -->
+<section class="sec paper" id="pesni">
+  <div class="wrap">
+    <div class="cat rv"><b>Цени</b></div>
+    <h2 class="ttl rv"><span class="c">Услуги</span> <span class="x" style="color:var(--blue)">и цени</span></h2>
+    <div class="back">
+      <ol class="tracks rv">
+        <li class="trk"><span class="n">01</span><h3>Мъжко подстригване <small>45 мин</small></h3><span class="p">25 €</span><p>Консултация, ножица и машинка, измиване и стайлинг с помада.</p></li>
+        <li class="trk"><span class="n">02</span><h3>Фейд до кожа <small>50 мин</small></h3><span class="p">28 €</span><p>Преливка до кожа с машинка — плавна, без видими стъпки.</p></li>
+        <li class="trk"><span class="n">03</span><h3>Оформяне на брада <small>30 мин</small></h3><span class="p">15 €</span><p>Скъсяване, симетрия, контур, масло и балсам.</p></li>
+        <li class="trk"><span class="n">04</span><h3>Бръснене с гореща кърпа <small>40 мин</small></h3><span class="p">30 €</span><p>Пара, пяна с четка, прав бръснач и студен компрес.</p></li>
+        <li class="trk"><span class="n">05</span><h3>Подстригване и брада <small>75 мин</small></h3><span class="p">38 €</span><p>Подстригване и оформяне на брада в един час.</p></li>
+        <li class="trk"><span class="n">06</span><h3>Машинка на една дължина <small>20 мин</small></h3><span class="p">15 €</span><p>Една дължина навсякъде — бързо и чисто.</p></li>
+        <li class="trk"><span class="n">07</span><h3>Момчешко подстригване <small>30 мин</small></h3><span class="p">18 €</span><p>За момчета до 12 години.</p></li>
+      </ol>
+      <aside class="notes-box rv">
+        <h4>Добре е да знаете</h4>
+        <dl>
+          <dt>Адрес</dt><dd>«Синкоп», ул. „Примерна“ 12, София</dd>
+          <dt>Цени</dt><dd>В евро, с включен ДДС</dd>
+          <dt>Плащане</dt><dd>В брой или с карта</dd>
+          <dt>Ваучери</dt><dd>Подаръчен ваучер за всяка услуга</dd>
+        </dl>
+        <div class="mini-lp"><i aria-hidden="true"></i><span>По време на всеки час върви плоча от колекцията на салона — Колтрейн, Монк, Блейки.</span></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- LINER NOTES -->
+<section class="sec bluebg" id="belezhki">
+  <div class="wrap liner-grid">
+    <figure class="liner-ph tint k rv" style="margin:0" role="img" aria-label="Кожено бръснарско кресло в салона">
+      <div class="photo" style="background-image:url(https://images.unsplash.com/photo-1512690459411-b9245aed614b?w=900&q=75&auto=format&fit=crop&h=900&crop=entropy),linear-gradient(160deg,#888,#333)"></div>
+      <span class="num"><b>2015</b><span>отворихме<br>в София</span></span>
+      <figcaption>Нашата зала</figcaption>
+    </figure>
+    <div class="rv">
+      <div class="cat"><b>За нас</b></div>
+      <h2 class="ttl"><span class="x">Ритъм</span><br><span class="c yel">и ножица</span></h2>
+      <div class="cols">
+        <p>Има бръснарници, в които се чака, и бръснарници, в които се слуша. «Синкоп» е от вторите. Четири кресла, четирима бръснари, грамофон в ъгъла и стена с джаз плочи.</p>
+        <p>Тук никой не бърза. Подстригването е разговор: първо слушаме какво искате, после правим точно това. Фейдът е плавен, контурът е чист, а горещата кърпа идва точно когато трябва.</p>
+        <p>Ако сте нов, седнете и си поръчайте кафе. Ако сте редовен — вече знаете кой е вашият бръснар и коя е вашата прическа.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERSONNEL -->
+<section class="sec" id="personal">
+  <div class="wrap">
+    <div class="pers-head rv">
+      <h2 class="ttl"><span class="x">Екип</span><span class="c yel">ът</span></h2>
+      <p>Четирима бръснари. Изберете майстор при записване или оставете „Без значение“.</p>
+    </div>
+    <div class="team">
+      <figure class="mus rv"><div class="tint" role="img" aria-label="Бръснар подстригва клиент"><div class="photo" style="background-image:url(https://images.unsplash.com/photo-1622287162716-f311baa1a2b8?w=600&q=75&auto=format&fit=crop&h=600&crop=faces),linear-gradient(160deg,#2c41c9,#13207a)"></div><span>Бръснене</span></div>
+        <figcaption><h3>Ангел Петров</h3><span class="inst">ножица, прав бръснач</span><p>16 години в занаята. Класически силуети и бръснене с гореща кърпа.</p></figcaption></figure>
+      <figure class="mus rv"><div class="tint" role="img" aria-label="Бръснар оформя къдрава коса"><div class="photo" style="background-image:url(https://images.unsplash.com/photo-1567894340315-735d7c361db0?w=600&q=75&auto=format&fit=crop&h=600&crop=faces),linear-gradient(160deg,#2c41c9,#13207a)"></div><span>Фейд</span></div>
+        <figcaption><h3>Марио Илиев</h3><span class="inst">машинка, шейвър</span><p>9 години в занаята. Фейдове до кожа и чисти линии. Най-търсеният час в петък.</p></figcaption></figure>
+      <figure class="mus rv"><div class="tint" role="img" aria-label="Бръснар текстурира прическа"><div class="photo" style="background-image:url(https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&q=75&auto=format&fit=crop&h=600&crop=entropy),linear-gradient(160deg,#2c41c9,#13207a)"></div><span>Ножица</span></div>
+        <figcaption><h3>Велин Стоев</h3><span class="inst">ножица, помада</span><p>7 години в занаята. Текстура и кроп, които държат форма и след душа.</p></figcaption></figure>
+      <figure class="mus rv"><div class="tint" role="img" aria-label="Бръснар завършва прическа със спрей"><div class="photo" style="background-image:url(https://images.unsplash.com/photo-1598524374912-6b0b0bab43dd?w=600&q=75&auto=format&fit=crop&h=600&crop=top),linear-gradient(160deg,#2c41c9,#13207a)"></div><span>Брада</span></div>
+        <figcaption><h3>Кристиан Колев</h3><span class="inst">тример, масло за брада</span><p>11 години в занаята. Бради и мустаци с точност до милиметър, восък по рецепта на салона.</p></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- CATALOGUE / GALLERY -->
+<section class="sec paper" id="katalog">
+  <div class="wrap">
+    <div class="cat rv"><b>Галерия</b></div>
+    <h2 class="ttl rv"><span class="x">Нашата</span> <span class="c" style="color:var(--blue)">работа</span></h2>
+    <div class="cat-grid">
+      <figure class="lp v1 cy rv"><div class="tint" role="img" aria-label="Фейд с машинка"><div class="photo" style="background-image:url(https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5?w=700&q=75&auto=format&fit=crop&h=700&crop=entropy),linear-gradient(160deg,#2c41c9,#13207a)"></div></div><figcaption><b>Фейд</b></figcaption></figure>
+      <figure class="lp v2 rv"><div class="tint y" role="img" aria-label="Пяна, нанесена с четка"><div class="photo" style="background-image:url(https://images.unsplash.com/photo-1532710093739-9470acff878f?w=700&q=75&auto=format&fit=crop&h=700&crop=entropy),linear-gradient(160deg,#ffe27a,#c9a01c)"></div></div><figcaption><b>Бръснене</b></figcaption></figure>
+      <figure class="lp v3 cy rv"><div class="tint k" role="img" aria-label="Машинки, гребен и помади на дървен плот"><div class="photo" style="background-image:url(https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=700&q=75&auto=format&fit=crop&h=700&crop=entropy),linear-gradient(160deg,#888,#333)"></div></div><figcaption><b>Инструменти</b></figcaption></figure>
+      <figure class="lp v2 cp rv"><div class="tint" role="img" aria-label="Контур на брадата с ножица"><div class="photo" style="background-image:url(https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=700&q=75&auto=format&fit=crop&h=700&crop=focalpoint&fp-x=.55&fp-y=.5&fp-z=1.5),linear-gradient(160deg,#2c41c9,#13207a)"></div></div><figcaption><b>Брада</b></figcaption></figure>
+      <figure class="lp v1 cb rv"><div class="tint k" role="img" aria-label="Залата с бръснарски кресла"><div class="photo" style="background-image:url(https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=700&q=75&auto=format&fit=crop&h=700&crop=entropy),linear-gradient(160deg,#888,#333)"></div></div><figcaption><b>Залата</b></figcaption></figure>
+      <figure class="lp v2 rv"><div class="tint y" role="img" aria-label="Бръснар подстригва брада с ножица"><div class="photo" style="background-image:url(https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=700&q=75&auto=format&fit=crop&h=700&crop=focalpoint&fp-x=.5&fp-y=.3&fp-z=1.8),linear-gradient(160deg,#ffe27a,#c9a01c)"></div></div><figcaption><b>Ножица</b></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="sec paper" id="recenzii" style="padding-top:8px">
+  <div class="wrap">
+    <div class="cat rv"><b>Отзиви</b><span class="lbl">Какво казват клиентите</span></div>
+    <div class="press">
+      <figure class="q rv"><span class="stars" aria-label="5 от 5">★★★★★</span><blockquote>„Фейдът ми е идентичен всеки път. Като любима плоча — знаеш какво идва и пак се радваш.“</blockquote><figcaption>Любомир Р.<i>клиент от 2017 · фейд</i></figcaption></figure>
+      <figure class="q rv"><span class="stars" aria-label="5 от 5">★★★★★</span><blockquote>„Първото ми бръснене с гореща кърпа. Ангел обясни всяка стъпка, а Монк свиреше на заден план.“</blockquote><figcaption>Пресиян Д.<i>бръснене с кърпа</i></figcaption></figure>
+      <figure class="q rv"><span class="stars" aria-label="4 от 5">★★★★☆</span><blockquote>„Брадата най-после е симетрична. Събота е пълна — записвайте се няколко дни по-рано.“</blockquote><figcaption>Харалан М.<i>оформяне на брада</i></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="sec bluebg" id="sesia">
+  <div class="wrap">
+    <div class="cat rv"><b>Онлайн записване</b></div>
+    <h2 class="ttl rv"><span class="x">Запиши</span> <span class="c yel">час</span></h2>
+    <div class="coupon rv">
+      <span class="cut" aria-hidden="true">✂</span>
+      <div class="coupon-head"><h3>Вашият час</h3><span>„Синкоп“ · ул. „Примерна“ 12, София</span></div>
+      <form id="form" novalidate>
+        <fieldset class="qf"><legend><i>1</i>Услуга</legend><div class="chips" id="svc"></div><span class="err" id="e-svc"></span></fieldset>
+        <fieldset class="qf"><legend><i>2</i>Майстор</legend><div class="chips" id="brb"></div><span class="err" id="e-brb"></span></fieldset>
+        <div class="qf"><div class="lg"><i>3</i>Ден и час</div>
+          <div class="days" id="days" role="group" aria-label="Изберете ден"></div><span class="err" id="e-day"></span>
+          <p class="note">Неделя и официалните празници — почивни дни.</p>
+          <p class="note" id="note">Изберете ден, за да видите свободните часове.</p>
+          <div class="slots" id="slots" role="group" aria-label="Свободни часове"></div><span class="err" id="e-time"></span>
+        </div>
+        <div class="qf"><div class="lg"><i>4</i>Вашите данни</div>
+          <div class="two">
+            <label class="field" id="f-name"><span>Име</span><input id="name" autocomplete="name" placeholder="Вашето име"><em class="err" id="e-name" style="font-style:normal"></em></label>
+            <label class="field" id="f-phone"><span>Телефон</span><input id="phone" type="tel" autocomplete="tel" placeholder="0888 000 000"><em class="err" id="e-phone" style="font-style:normal"></em></label>
+          </div>
+        </div>
+        <div class="send"><p>Демо форма — нищо не се изпраща. В реалния сайт часът влиза направо в графика на бръснаря.</p><button class="btn" type="submit">Запази час</button></div>
+      </form>
+      <div class="done" id="done" tabindex="-1" aria-live="polite">
+        <div class="label45" aria-hidden="true"><span>СИНКОП</span></div>
+        <div><h3>Записано!</h3><dl id="doneList"></dl><button class="btn ghost" type="button" id="again" style="color:var(--ink);border-color:var(--ink)">Нов час</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMME / CONTACTS -->
+<section class="sec" id="programa">
+  <div class="wrap">
+    <div class="cat rv"><b>Работно време</b></div>
+    <h2 class="ttl rv"><span class="c">Кога сме</span> <span class="x yel">отворени</span></h2>
+    <div class="prog-grid">
+      <div class="rv">
+        <ul class="gig" id="hours">
+          <li data-d="1"><b>Понеделник</b><span>10–20 ч.</span></li>
+          <li data-d="2"><b>Вторник</b><span>10–20 ч.</span></li>
+          <li data-d="3"><b>Сряда</b><span>10–20 ч.</span></li>
+          <li data-d="4"><b>Четвъртък</b><span>10–20 ч.</span></li>
+          <li data-d="5"><b>Петък</b><span>10–20 ч.</span></li>
+          <li data-d="6"><b>Събота</b><span>10–18 ч.</span></li>
+          <li data-d="0" class="off"><b>Неделя</b><span>почивка</span></li>
+        </ul>
+        <p class="now" id="now">—</p>
+        <dl class="addr">
+          <dt>Адрес</dt><dd>ул. „Примерна“ 12, София</dd>
+          <dt>Телефон</dt><dd><a href="tel:0888000000">0888 000 000</a></dd>
+          <dt>Вход</dt><dd>от улицата, под синия навес</dd>
+        </dl>
+      </div>
+      <div class="map rv">
+        <iframe src="https://maps.google.com/maps?q=%D1%83%D0%BB.%20%E2%80%9E%D0%9F%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D0%BD%D0%B0%E2%80%9C%2012%2C%20%D0%A1%D0%BE%D1%84%D0%B8%D1%8F&z=17&output=embed" title="Карта: ул. „Примерна“ 12, София" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <a class="btn" href="https://maps.google.com/maps?q=%D1%83%D0%BB.%20%E2%80%9E%D0%9F%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D0%BD%D0%B0%E2%80%9C%2012%2C%20%D0%A1%D0%BE%D1%84%D0%B8%D1%8F" target="_blank" rel="noopener">Отвори картата</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="runout" aria-hidden="true"><i>Бръснарница „Синкоп“ · ул. „Примерна“ 12, София</i><i>Пн–Пт 10–20 · Сб 10–18 ч.</i></div>
+  <div class="wrap">
+    <div class="sleeve-back">
+      <div>
+        <h3>Екипът</h3>
+        <dl class="credits">
+          <dt>ножица, бръснач</dt><dd>Ангел Петров</dd>
+          <dt>машинка, шейвър</dt><dd>Марио Илиев</dd>
+          <dt>ножица, помада</dt><dd>Велин Стоев</dd>
+          <dt>тример, брада</dt><dd>Кристиан Колев</dd>
+          <dt>адрес</dt><dd>ул. „Примерна“ 12, София</dd>
+          <dt>телефон</dt><dd><a href="tel:0888000000">0888 000 000</a></dd>
+        </dl>
+      </div>
+      <nav aria-label="Долна навигация">
+        <h3>Страници</h3>
+        <ul class="catlist">
+          <li><a href="#pesni">Цени</a></li>
+          <li><a href="#belezhki">За нас</a></li>
+          <li><a href="#personal">Екип</a></li>
+          <li><a href="#katalog">Галерия</a></li>
+          <li><a href="#programa">Работно време</a></li>
+        </ul>
+      </nav>
+      <div class="side-b">
+        <h3>Запази час</h3>
+        <strong>Вашият час</strong>
+        <p>Изберете услуга, бръснар и удобен час.</p>
+        <a class="btn" href="#sesia">Запиши час</a>
+      </div>
+    </div>
+    <div class="f-row">
+      <span>© 2026 Бръснарница «Синкоп» · Всички права запазени · Пн–Сб</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const top=document.getElementById('top');const onS=()=>top.classList.toggle('scrolled',scrollY>30);onS();addEventListener('scroll',onS,{passive:true});
+  const bg=document.getElementById('burger');
+  const setM=o=>{document.body.classList.toggle('menu-open',o);bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Затвори менюто':'Отвори менюто');};
+  bg.addEventListener('click',()=>setM(!document.body.classList.contains('menu-open')));
+  document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>setM(false)));
+  addEventListener('keydown',e=>{if(e.key==='Escape')setM(false);});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*60+'ms';io.observe(el);});
+
+  const H={0:null,1:[10,20],2:[10,20],3:[10,20],4:[10,20],5:[10,20],6:[10,18]};
+  const now=new Date(),d=now.getDay(),hh=now.getHours()+now.getMinutes()/60;
+  const li=document.querySelector('#hours li[data-d="'+d+'"]');if(li)li.classList.add('today');
+  document.getElementById('now').textContent=(H[d]&&hh>=H[d][0]&&hh<H[d][1])?'Отворено сега — до '+H[d][1]+':00 ч.':'В момента е затворено — заповядайте в работно време.';
+
+  /* booking */
+  const SV=[['Мъжко подстригване',25],['Фейд до кожа',28],['Оформяне на брада',15],['Бръснене с гореща кърпа',30],['Подстригване и брада',38],['Машинка на една дължина',15],['Момчешко подстригване',18]];
+  const BR=['Без значение','Ангел Петров','Марио Илиев','Велин Стоев','Кристиан Колев'];
+  const chips=(id,list,f)=>{document.getElementById(id).innerHTML=list.map((x,i)=>`<span class="chip"><input type="radio" name="${id}" id="${id}${i}" value="${i}"><label for="${id}${i}">${f(x)}</label></span>`).join('');};
+  chips('svc',SV,x=>`${x[0]} <small>${x[1]} €</small>`);chips('brb',BR,x=>x);
+  const err=(k,m)=>{document.getElementById('e-'+k).textContent=m||'';};
+  const DN=['Нд','Пн','Вт','Ср','Чт','Пт','Сб'],MN=['яну','фев','мар','апр','май','юни','юли','авг','сеп','окт','ное','дек'];
+  const MNF=['януари','февруари','март','април','май','юни','юли','август','септември','октомври','ноември','декември'],WDF=['неделя','понеделник','вторник','сряда','четвъртък','петък','събота'];
+  const daysBox=document.getElementById('days'),slots=document.getElementById('slots'),note=document.getElementById('note');let day=null,time=null;
+  /* official Bulgarian holidays: fixed dates + Orthodox Easter (Good Friday to Easter Monday) */
+  const easter=y=>{const a=y%4,b=y%7,c=y%19,d=(19*c+15)%30,e=(2*a+4*b-d+34)%7,m=Math.floor((d+e+114)/31),dy=(d+e+114)%31+1;const r=new Date(y,m-1,dy);r.setDate(r.getDate()+13);return r;};
+  const isHoliday=dt=>{const k=(dt.getMonth()+1)+'-'+dt.getDate();if(['1-1','3-3','5-1','5-6','5-24','9-6','9-22','12-24','12-25','12-26'].includes(k))return true;
+    const e=easter(dt.getFullYear());for(let o=-2;o<=1;o++){const x=new Date(e);x.setDate(e.getDate()+o);if(x.toDateString()===dt.toDateString())return true;}return false;};
+  for(let i=0,n=0;n<14&&i<40;i++){const dd=new Date();dd.setHours(0,0,0,0);dd.setDate(dd.getDate()+i);
+    if(!H[dd.getDay()]||isHoliday(dd))continue;n++;
+    const b=document.createElement('button');b.type='button';b.className='day';b.setAttribute('aria-pressed','false');
+    b.innerHTML=`<small>${i===0?'днес':DN[dd.getDay()]}</small><b>${dd.getDate()}</b><small>${MN[dd.getMonth()]}</small>`;b.setAttribute('aria-label',WDF[dd.getDay()]+', '+dd.getDate()+' '+MNF[dd.getMonth()]);
+    b.addEventListener('click',()=>{daysBox.querySelectorAll('.day').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');day=dd;err('day');build();});daysBox.appendChild(b);}
+  function build(){slots.innerHTML='';time=null;err('time');if(!day){note.textContent='Изберете ден, за да видите свободните часове.';return;}
+    note.textContent='Свободни часове · задрасканите са заети';const [a,z]=H[day.getDay()];let seed=day.getDate()*11+day.getMonth();const today=day.toDateString()===new Date().toDateString();const nh=new Date().getHours()+new Date().getMinutes()/60;
+    for(let t=a;t<z;t+=.5){seed=(seed*9301+49297)%233280;const busy=seed/233280<.3||(today&&t<=nh+.5);const lab=Math.floor(t)+':'+(t%1?'30':'00');const b=document.createElement('button');b.type='button';b.className='slot';b.textContent=lab;b.setAttribute('aria-pressed','false');
+      if(busy){b.disabled=true;b.setAttribute('aria-label',lab+' — зает');}
+      b.addEventListener('click',()=>{slots.querySelectorAll('.slot').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');time=lab;err('time');});slots.appendChild(b);}}
+  const form=document.getElementById('form'),done=document.getElementById('done');
+  form.addEventListener('change',e=>{if(e.target.name==='svc')err('svc');if(e.target.name==='brb')err('brb');});
+  ['name','phone'].forEach(k=>document.getElementById(k).addEventListener('input',()=>{err(k);document.getElementById('f-'+k).classList.remove('bad');}));
+  form.addEventListener('submit',e=>{e.preventDefault();let ok=true,first=null;const fail=(k,m,el)=>{err(k,m);ok=false;if(!first)first=el;};
+    const s=form.querySelector('input[name=svc]:checked'),b=form.querySelector('input[name=brb]:checked');
+    if(!s)fail('svc','Изберете услуга.',document.getElementById('svc0'));
+    if(!b)fail('brb','Изберете майстор или „Без значение“.',document.getElementById('brb0'));
+    if(!day)fail('day','Изберете ден.',daysBox.querySelector('.day:not(:disabled)'));else if(!time)fail('time','Изберете свободен час.',slots.querySelector('.slot:not(:disabled)'));
+    const nm=document.getElementById('name'),ph=document.getElementById('phone');
+    if(nm.value.trim().length<2){fail('name','Въведете име.',nm);document.getElementById('f-name').classList.add('bad');}
+    if(!/^0\d{9}$/.test(ph.value.replace(/\D/g,''))){fail('phone','Телефонът трябва да е 10 цифри, напр. 0888 000 000.',ph);document.getElementById('f-phone').classList.add('bad');}
+    if(!ok){first&&first.focus();return;}
+    const rows=[['Услуга',SV[s.value][0]+' · '+SV[s.value][1]+' €'],['Майстор',BR[b.value]],['Кога',WDF[day.getDay()]+', '+day.getDate()+' '+MNF[day.getMonth()]+', '+time+' ч.'],['Име',nm.value.trim()]];
+    const dl=document.getElementById('doneList');dl.innerHTML='';rows.forEach(r=>{const dt=document.createElement('dt');dt.textContent=r[0];const dd=document.createElement('dd');dd.textContent=r[1];dl.append(dt,dd);});
+    form.style.display='none';done.classList.add('on');done.focus({preventScroll:true});document.getElementById('sesia').scrollIntoView({behavior:reduce?'auto':'smooth'});});
+  document.getElementById('again').addEventListener('click',()=>{form.reset();day=null;daysBox.querySelectorAll('.day').forEach(x=>x.setAttribute('aria-pressed','false'));build();form.querySelectorAll('.err').forEach(x=>x.textContent='');document.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));done.classList.remove('on');form.style.display='';});
+})();
+</script>
+
+<script type="module">
+const canvas=document.getElementById('tin'),host=document.getElementById('stage');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,html=document.documentElement;
+/* PERF3D: the poster (<img data-poster>) shows the same tin at first paint. Three.js starts only after the page has loaded
+   and gone idle, when the stage is near the viewport and the device is not weak; startup runs in small steps and waits for
+   the GPU without blocking; the live canvas fades in over the poster after its first frame. Labels are baked to tex-*.webp. */
+const tick=()=>new Promise(r=>setTimeout(r));
+const weak=(()=>{const n=navigator,c=n.connection;return !!((c&&c.saveData)||(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2))})();
+/* test for a WebGL context before loading Three.js: no context, no renderer, no console errors */
+let glOK=false;if(!weak){try{const pc=document.createElement('canvas');glOK=!!(pc.getContext('webgl2')||pc.getContext('webgl'));}catch(e){glOK=false;}}
+if(!glOK){html.dataset.three='poster';}else{
+ try{await run();}catch(e){html.dataset.three='poster';canvas.style.display='none';}
+}
+async function run(){
+// after load (at most ~2.5 s after the HTML is parsed, so slow photos never hold the tin back), then idle, then near the viewport
+if(document.readyState!=='complete')await new Promise(r=>{addEventListener('load',r,{once:true});setTimeout(r,2500);});
+await new Promise(r=>'requestIdleCallback' in window?requestIdleCallback(r,{timeout:1200}):setTimeout(r,300));
+await new Promise(r=>{const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();r();}},{rootMargin:'300px 0px'});io.observe(host);});
+const THREE=await import('three');await tick();
+const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+const texL=new THREE.TextureLoader(),texP=n=>texL.loadAsync(new URL('tex-'+n+'.webp',location.href).href);
+const pTex=Promise.all(['label','label-rough','band','knurl','brushed'].map(texP));
+const R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+const gl=R.getContext(),px=new Uint8Array(4);
+// wait for the GPU without blocking the page: a fence polled between tasks (WebGL1: one tiny readPixels)
+const gpuIdle=async()=>{if(!gl.fenceSync){gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);return;}
+ const f=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();
+ while(gl.getSyncParameter(f,gl.SYNC_STATUS)!==gl.SIGNALED)await new Promise(q=>setTimeout(q,20));gl.deleteSync(f);};
+const small=matchMedia('(max-width:600px)').matches;R.setPixelRatio(Math.min(devicePixelRatio,small?1.25:1.5));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.92;R.outputColorSpace=THREE.SRGBColorSpace;
+await tick();
+const scene=new THREE.Scene();const pm=new THREE.PMREMGenerator(R);pm._setSize=function(){THREE.PMREMGenerator.prototype._setSize.call(this,128);}; // 128 px cube: looks the same here, 4x less GPU work than the default 256
+const envScene=new RoomEnvironment(R);scene.environment=pm.fromScene(envScene,.03).texture;
+pm.dispose();envScene.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
+await gpuIdle();
+const cam=new THREE.PerspectiveCamera(30,1,.1,100);
+const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(4,9,6);scene.add(key);
+const rim=new THREE.DirectionalLight(0x6f86ff,2.0);rim.position.set(-6,3,-5);scene.add(rim);
+const warm=new THREE.DirectionalLight(0xffe2a0,.8);warm.position.set(6,2,-2);scene.add(warm);
+
+const cv=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy());return t;};
+/* lid label (grooved 45 with the centred shop label), its groove roughness, the printed band, knurl and brushed aluminium:
+   drawn once in the browser and baked to tex-*.webp (the band and label keep their Science Gothic lettering) */
+const [recMap,recRough,band,knurl,brushed]=await pTex;
+for(const t of [recMap,recRough,band,knurl,brushed])t.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy());
+recMap.colorSpace=THREE.SRGBColorSpace;band.colorSpace=THREE.SRGBColorSpace;
+knurl.wrapS=THREE.RepeatWrapping;knurl.repeat.set(2,1);
+brushed.wrapS=THREE.RepeatWrapping;
+await tick();
+
+const alu=new THREE.MeshStandardMaterial({color:0xb9c0cb,metalness:1,roughness:.18,roughnessMap:brushed,envMapIntensity:1.3,side:THREE.DoubleSide});
+const aluK=new THREE.MeshStandardMaterial({color:0xaeb5c1,metalness:1,roughness:.34,bumpMap:knurl,bumpScale:.3,envMapIntensity:1.2,side:THREE.DoubleSide});
+const bandMat=new THREE.MeshPhysicalMaterial({map:band,metalness:.35,roughness:.32,clearcoat:.8,clearcoatRoughness:.15});
+const recMat=new THREE.MeshPhysicalMaterial({map:recMap,roughnessMap:recRough,roughness:1,metalness:0,clearcoat:.55,clearcoatRoughness:.3,envMapIntensity:.45});
+const pomMat=new THREE.MeshPhysicalMaterial({color:0x1a2696,roughness:.05,metalness:0,clearcoat:1,clearcoatRoughness:.02,specularIntensity:.7,envMapIntensity:.45});
+
+await tick();
+const root=new THREE.Group();scene.add(root);
+/* tin body (lathe profile: base, wall, shoulder, threaded neck, rolled lip) */
+const bodyPts=[[0,0.03],[1.45,0.0],[1.55,0.02],[1.6,0.08],[1.61,0.12],[1.61,0.86],[1.57,0.92],[1.52,0.95],[1.52,1.08],[1.49,1.12],[1.45,1.12],[1.44,1.0],[1.44,0.9]].map(p=>new THREE.Vector2(p[0],p[1]));
+root.add(new THREE.Mesh(new THREE.LatheGeometry(bodyPts,128),alu));
+const bandMesh=new THREE.Mesh(new THREE.CylinderGeometry(1.615,1.615,.66,160,1,true),bandMat);bandMesh.position.y=.48;bandMesh.rotation.y=Math.PI;root.add(bandMesh);
+[0.99,1.04].forEach(y=>{const t=new THREE.Mesh(new THREE.TorusGeometry(1.525,.012,8,128),alu);t.rotation.x=Math.PI/2;t.position.y=y;root.add(t);});
+/* pomade with a finger swirl */
+const pg=new THREE.PlaneGeometry(2.9,2.9,120,120);pg.rotateX(-Math.PI/2);
+{const p=pg.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),r=Math.hypot(x,z);if(r>1.44){const k=1.44/r;p.setX(i,x*k);p.setZ(i,z*k);}const rr=Math.min(r,1.44),a=Math.atan2(z,x);
+  const dome=.06*(1-(rr/1.44)**2);const ph=(((a+Math.PI*2)%(Math.PI*2))-rr*2.6+Math.PI*4)%(Math.PI*2);const swirl=Math.exp(-Math.pow(ph-Math.PI,2)*3)*.085*Math.sin(Math.min(1,rr/1.2)*Math.PI);
+  const dent=-.15*Math.exp(-(((x-.35)**2+(z+.2)**2)/.16));p.setY(i,.98+dome+dent-swirl*.8);}
+ pg.computeVertexNormals();}
+root.add(new THREE.Mesh(pg,pomMat));
+await tick();
+/* lid: knurled shell + record face. Shell spans y 0..0.36, open rim at y=0 */
+const lid=new THREE.Group();lid.rotation.order='XYZ';
+const lidPts=[[0,0.36],[1.45,0.355],[1.6,0.345],[1.66,0.31],[1.68,0.25],[1.68,0.05],[1.65,0.0],[1.6,0.0],[1.59,0.3]].map(p=>new THREE.Vector2(p[0],p[1]));
+lid.add(new THREE.Mesh(new THREE.LatheGeometry(lidPts,128),aluK));
+const rec=new THREE.Mesh(new THREE.CircleGeometry(1.5,128),recMat);rec.rotation.x=-Math.PI/2;rec.position.y=.362;lid.add(rec);
+const rimRing=new THREE.Mesh(new THREE.TorusGeometry(1.52,.025,10,128),alu);rimRing.rotation.x=Math.PI/2;rimRing.position.y=.36;lid.add(rimRing);
+scene.add(lid);
+const LID_Y=1.0;              // closed: lid rim sits on the tin shoulder
+const OPEN=new THREE.Vector3(3.05,0,-1.85);   // open: lid lies label-up on the table, behind-right (centre distance 3.57 > 1.61+1.68)
+/* contact shadows */
+const shTex=cv(256,256,(g,w)=>{const gr=g.createRadialGradient(w/2,w/2,0,w/2,w/2,w/2);gr.addColorStop(0,'rgba(0,0,0,.6)');gr.addColorStop(.6,'rgba(0,0,0,.25)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,w,w);});
+const shadow=new THREE.Mesh(new THREE.PlaneGeometry(5,5),new THREE.MeshBasicMaterial({map:shTex,transparent:true,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-.01;scene.add(shadow);
+const lidShadow=new THREE.Mesh(new THREE.PlaneGeometry(4.6,4.6),new THREE.MeshBasicMaterial({map:shTex,transparent:true,depthWrite:false,opacity:0}));lidShadow.rotation.x=-Math.PI/2;lidShadow.position.y=-.005;scene.add(lidShadow);
+
+const mid=new THREE.Vector3(OPEN.x/2,.45,OPEN.z/2);
+function size(){const b=canvas.getBoundingClientRect();if(!b.width||!b.height)return;R.setSize(b.width,b.height,false);cam.aspect=b.width/b.height;
+ const T=Math.tan(THREE.MathUtils.degToRad(cam.fov/2));const d=Math.max(2.45/T,(cam.aspect<1.8?4.6:3.75)/T/cam.aspect);
+ cam.userData.d=d;cam.updateProjectionMatrix();}
+size();
+
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const cl=x=>Math.min(1,Math.max(0,x));
+/* cycle (s): 0–7.5 open, 7.5–9.5 closing, 9.5–10.6 closed, 10.6–13 opening */
+function lidAt(t){const c=t%13;if(c<7.5)return 1;if(c<9.5)return 1-ease((c-7.5)/2);if(c<10.6)return 0;return ease((c-10.6)/2.4);}
+let vis=true,raf=0,until=0,t0=0,fence=null;
+const wake=()=>{until=performance.now()+14000;if(vis&&!raf&&!reduce)loop();};
+['scroll','pointermove','pointerdown','touchstart'].forEach(ev=>addEventListener(ev,wake,{passive:true}));
+const look=new THREE.Vector3();
+function frame(now){const t=(now-t0)/1000;const u=reduce?1:lidAt(t);
+ root.rotation.y=reduce?.12:Math.sin(t*.45)*.32;          // a slow sway keeps the printed band and label readable
+ // phase 1 (u 0–.4): one full unscrewing turn while the thread climbs; phase 2 (u .4–1): carried over the rim and set down
+ const a=cl(u/.4),f=cl((u-.4)/.6);
+ const spin=a*Math.PI*2;
+ const p=1-Math.pow(1-f,3);                                // horizontal: clears the rim early
+ const y=(LID_Y+a*.24)*(1-Math.pow(f,4))+Math.sin(f*Math.PI)*.55; // vertical: stays high until clear, then lands
+ lid.position.set(OPEN.x*p,y,OPEN.z*p);
+ lid.rotation.set(0,root.rotation.y*(1-p)+spin,0);           // spin ends on a full turn, so the label lands upright
+ lidShadow.position.set(lid.position.x,-.005,lid.position.z);lidShadow.material.opacity=cl(1-y/1.2)*.9;
+ // camera drifts from the tin to the open pair so the composition stays centred
+ const k=ease(cl(u));const d=cam.userData.d||12;
+ look.set(mid.x*k,.55+(-.1)*k,mid.z*k);
+ cam.position.set(look.x,look.y+d*.6,look.z+d*.8);cam.lookAt(look);
+ R.render(scene,cam);}
+// frame pacing: a new frame is drawn only when the GPU has finished the previous one, so a slow GPU lowers the frame rate
+// instead of blocking the page (scrolling, menu and buttons stay responsive)
+const gpuBusy=()=>{if(!fence)return false;if(gl.getSyncParameter(fence,gl.SYNC_STATUS)!==gl.SIGNALED)return true;gl.deleteSync(fence);fence=null;return false;};
+const draw=n=>{frame(n);if(gl.fenceSync){fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();}};
+function loop(){raf=requestAnimationFrame(n=>{raf=0;if(!vis)return;if(!gpuBusy()){draw(n);if(n>until&&lidAt((n-t0)/1000)===1)return;}loop();});}  // idle: stop on the open pose
+// first frame (= the poster's pose): link each material's shader in its own short task, then draw everything
+await tick();
+t0=performance.now();
+const meshes=[];scene.traverse(o=>{if(o.isMesh)meshes.push(o);});
+for(const mt of new Set(meshes.map(m=>m.material))){for(const m of meshes)m.visible=m.material===mt;frame(t0);await gpuIdle();}
+for(const m of meshes)m.visible=true;
+frame(t0);await gpuIdle();
+await new Promise(q=>requestAnimationFrame(()=>requestAnimationFrame(q)));
+host.classList.add('three-on');html.dataset.three='ready';
+const post=host.querySelector('.tin-post');setTimeout(()=>{post.style.visibility='hidden';},450);
+new ResizeObserver(()=>{size();if(reduce||!raf)frame(performance.now());}).observe(canvas);
+let seen=false;new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&seen)wake();seen=true;}).observe(canvas);
+// short intro sway after the fade-in; the first scroll, pointer move or touch plays the full unscrew-and-close cycle (14 s) as before
+if(!reduce){until=performance.now()+1500;t0=performance.now();loop();}
+}
+</script>
+<!--TVBAR-->
+<style>
+.tvb{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;align-items:center;justify-content:space-between;gap:10px;height:60px;padding:0 16px;background:rgba(14,14,15,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,.12);font:500 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#f4f4f5}
+.tvb *{box-sizing:border-box}
+.tvb a.tvb-back{color:#f4f4f5;text-decoration:none;padding:10px 4px;white-space:nowrap}
+.tvb a.tvb-back:hover{text-decoration:underline}
+.tvb-code{color:#b9b9be;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tvb-code b{color:#fff;letter-spacing:.06em}
+.tvb-pick{flex:none;background:#fff;color:#0e0e0f;border:0;border-radius:999px;padding:12px 20px;font:700 14px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;min-height:44px}
+.tvb-pick:hover{background:#e7e7ea}
+.tvb :focus-visible,.tvm :focus-visible{outline:2px solid #4c8dff;outline-offset:2px}
+html body{padding-bottom:60px}
+@media(max-width:520px){.tvb-code span{display:none}.tvb a.tvb-back .tvb-l{display:none}.tvb-pick{padding:12px 16px}}
+.tvm{position:fixed;inset:0;z-index:2147483001;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.6);font:400 16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#17171a}
+.tvm.on{display:flex}
+.tvm-box{width:100%;max-width:440px;max-height:calc(100svh - 32px);overflow:auto;background:#fff;border-radius:14px;padding:26px 22px 22px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.tvm h2{margin:0 0 4px;font:700 22px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#17171a;letter-spacing:0}
+.tvm p.tvm-sub{margin:0 0 18px;color:#5b5b62;font-size:14px}
+.tvm label{display:block;margin:0 0 12px;font-size:13px;font-weight:600;color:#33333a}
+.tvm input,.tvm textarea{display:block;width:100%;margin-top:5px;padding:11px 12px;border:1px solid #cfcfd6;border-radius:8px;font:400 16px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#17171a;background:#fff}
+.tvm textarea{min-height:76px;resize:vertical}
+.tvm .tvm-hp{position:absolute;left:-9999px}
+.tvm-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;background:none;font-size:26px;line-height:1;color:#555;cursor:pointer}
+.tvm-send{width:100%;min-height:48px;border:0;border-radius:10px;background:#17171a;color:#fff;font:700 16px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;margin-top:4px}
+.tvm-send:disabled{opacity:.6}
+.tvm-msg{margin-top:12px;font-size:14px}
+.tvm-msg.err{color:#b42318}
+.tvm-ok{text-align:center;padding:10px 0}
+.tvm-ok b{display:block;font-size:20px;margin-bottom:6px}
+</style>
+<div class="tvb" role="region" aria-label="Избор на стил">
+  <a class="tvb-back" href="/">← <span class="tvb-l">Всички стилове</span></a>
+  <div class="tvb-code"><b>B12</b><span> · Синкоп</span></div>
+  <button class="tvb-pick" type="button">Избирам този стил</button>
+</div>
+<div class="tvm" role="dialog" aria-modal="true" aria-labelledby="tvm-t">
+  <div class="tvm-box">
+    <button class="tvm-x" type="button" aria-label="Затвори">×</button>
+    <form class="tvm-f" novalidate>
+      <h2 id="tvm-t">Избирам стил B12</h2>
+      <p class="tvm-sub">Оставете данните си и ще се свържем с вас, за да направим този сайт за вашата бръснарница.</p>
+      <input type="hidden" name="code" value="B12"><input type="hidden" name="tname" value="Синкоп">
+      <label>Вашето име<input name="name" autocomplete="name" required></label>
+      <label>Име на бръснарницата<input name="shop" autocomplete="organization"></label>
+      <label>Телефон<input name="phone" type="tel" autocomplete="tel" required></label>
+      <label>Имейл<input name="email" type="email" autocomplete="email"></label>
+      <label>Град<input name="city" autocomplete="address-level2"></label>
+      <label>Бележка (по желание)<textarea name="note"></textarea></label>
+      <label class="tvm-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <button class="tvm-send" type="submit">Изпрати</button>
+      <div class="tvm-msg" aria-live="polite"></div>
+    </form>
+  </div>
+</div>
+<script>
+(function(){var m=document.querySelector('.tvm'),f=m.querySelector('form'),msg=m.querySelector('.tvm-msg'),last;
+function open(){last=document.activeElement;m.classList.add('on');setTimeout(function(){f.name.focus()},30)}
+function close(){m.classList.remove('on');last&&last.focus&&last.focus()}
+document.querySelector('.tvb-pick').addEventListener('click',open);
+m.querySelector('.tvm-x').addEventListener('click',close);
+m.addEventListener('click',function(e){if(e.target===m)close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('on'))close()});
+f.addEventListener('submit',function(e){e.preventDefault();msg.className='tvm-msg';
+ if(f.name.value.trim().length<2){msg.className+=' err';msg.textContent='Моля, въведете вашето име.';f.name.focus();return}
+ if(f.phone.value.replace(/\D/g,'').length<6){msg.className+=' err';msg.textContent='Моля, въведете телефон за връзка.';f.phone.focus();return}
+ var b=f.querySelector('.tvm-send');b.disabled=true;b.textContent='Изпращане…';
+ fetch('/izbor.php',{method:'POST',body:new FormData(f)}).then(function(r){return r.json()}).then(function(j){
+  if(j&&j.ok){f.innerHTML='<div class="tvm-ok"><b>Благодарим!</b>Получихме избора ви за стил B12. Ще се свържем с вас скоро.</div>'}
+  else{throw new Error(j&&j.error||'')}
+ }).catch(function(err){b.disabled=false;b.textContent='Изпрати';msg.className+=' err';msg.textContent=(err&&err.message)||'Не успяхме да изпратим формата. Обадете ни се или опитайте отново.'})});
+})();
+</script>
+<!--/TVBAR-->
+</body>
+</html>

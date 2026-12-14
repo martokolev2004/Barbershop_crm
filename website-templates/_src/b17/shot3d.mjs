@@ -1,0 +1,10 @@
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
+import { chromium } from '/home/support/shabloni/_kit/node_modules/playwright-core/index.mjs';
+const ROOT='/home/support/shabloni';
+const server=http.createServer((q,r)=>{let f=path.join(ROOT,decodeURIComponent(new URL(q.url,'http://x').pathname));if(!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':f.endsWith('.js')||f.endsWith('.mjs')?'text/javascript':'text/html'});fs.createReadStream(f).pipe(r);});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true, args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const [w,h,out,page_]=[+process.argv[2]||900,+process.argv[3]||900,process.argv[4]||'/tmp/claude-1001/s/373374073707/scratchpad/st.png',process.argv[5]||'/_src/b17/test.html#r'];
+const p=await b.newPage({viewport:{width:w,height:h}});p.on('console',m=>console.log('console',m.type(),m.text()));p.on('pageerror',e=>console.log('err',e));
+await p.goto(`http://127.0.0.1:${server.address().port}${page_}`,{waitUntil:'networkidle'});await p.waitForTimeout(2500);
+await p.screenshot({path:out,timeout:150000});await b.close();server.close();

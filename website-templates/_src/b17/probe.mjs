@@ -1,0 +1,11 @@
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
+import { chromium } from '/home/support/shabloni/_kit/node_modules/playwright-core/index.mjs';
+const ROOT='/home/support/shabloni';
+const MIME={'.js':'text/javascript','.html':'text/html; charset=utf-8'};
+const server=http.createServer((q,r)=>{let f=path.join(ROOT,decodeURIComponent(new URL(q.url,'http://x').pathname));if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,'index.html');if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':MIME[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r);});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true});
+const p=await b.newPage({viewport:{width:1280,height:800}});
+await p.goto(`http://127.0.0.1:${server.address().port}/barber/b17/`,{waitUntil:'networkidle'});
+console.log(await p.evaluate(()=>[...document.querySelectorAll("section,footer,.tags,.crew,.glass,.desk,.dep-grid,.about-grid,.teakboard")].map(e=>e.className+" "+Math.round(e.getBoundingClientRect().top+scrollY)+"-"+Math.round(e.getBoundingClientRect().bottom+scrollY)).join("\n")));
+await b.close();server.close();
